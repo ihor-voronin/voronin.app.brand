@@ -25,7 +25,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
 .vo-full { width: 100%; }
 .vo-btn:focus-visible, .vo-idp:focus-visible, .vo-login a:focus-visible, .vo-footer a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-/* Provider buttons: Google's dark/light spec, Telegram in the same neutral form. */
+/* Provider buttons: Google's dark button, Telegram in the same neutral form. */
 .vo-idp { height: var(--control-height); padding: 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--idp-line);
   background: var(--idp-bg); color: var(--idp-ink); font: 500 14px/20px var(--font-provider); display: inline-flex; align-items: center;
   justify-content: center; gap: var(--space-3); cursor: pointer; }

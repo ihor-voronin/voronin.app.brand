@@ -7,18 +7,3 @@
   --accent-soft: #241f45;
   --font-display: "Unbounded", "Onest", "Segoe UI", sans-serif;
 }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --accent: #5a43d1;
-    --accent-text: #5a43d1;
-    --on-accent: #ffffff;
-    --accent-soft: #ece8ff;
-  }
-}
-[data-theme="light"] {
-  --accent: #5a43d1;
-  --accent-text: #5a43d1;
-  --on-accent: #ffffff;
-  --accent-soft: #ece8ff;
-}

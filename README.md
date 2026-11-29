@@ -10,14 +10,14 @@
 
 | Шлях | Що |
 | --- | --- |
-| `tokens/tokens.json` | джерело всіх значень: кольори для темної (основна) і світлої теми, шрифти, відступи, радіуси, тіні, розміри |
-| `css/tokens.css` | CSS-змінні, згенеровані з `tokens/tokens.json` (`npm run build`). Темна тема типова, світла за системним налаштуванням або `data-theme="light"` на `<html>` |
+| `tokens/tokens.json` | джерело всіх значень: кольори (лише темна тема), шрифти, відступи, радіуси, тіні, розміри |
+| `css/tokens.css` | CSS-змінні, згенеровані з `tokens/tokens.json` (`npm run build`). Лише темна тема |
 | `tokens/projects.json` | проєкти сім'ї: акцент для обох тем, шрифт заголовків, бот, де лежать іконки |
 | `css/projects/<slug>.css` | акцент проєкту, згенерований з `tokens/projects.json`; підключається після `css/tokens.css` |
 | `css/components.css` | стилі компонентів (класи `vo-*`) |
 | `css/fonts.css` | Onest, JetBrains Mono і Roboto 500 з Google Fonts |
 | `components/voronin.js` | компоненти React 18 як `window.Voronin`: Mark, Button, ProviderButton, Notice, ServiceBadge, MethodRow, LoginCard, SiteFooter; типи в `components/index.d.ts` |
-| `assets/logos/` | логотип, напис, одноколірна монограма (SVG, для темного й світлого тла) |
+| `assets/logos/` | логотип, напис, одноколірна монограма (SVG; варіанти `-light` лише для друку й чужого світлого тла) |
 | `assets/icons/` | іконка IV (voronin.app, id), favicon 16/32, PNG 192/512/180, аватар Telegram 640×640 і маска обрізання, `site.webmanifest` |
 | `assets/projects/<slug>/` | те саме для кожного проєкту: `icon.svg`, `icon-square.svg`, favicon 16/32, PNG 192/512/180, аватар Telegram |
 
@@ -39,13 +39,13 @@ npm install github:ihor-voronin/voronin.app.brand
 
 Без збирача: скопіюйте `css/` і потрібні файли з `assets/` у статику сервісу. Favicon і маніфест для спільних модулів описані в кінці брендбуку.
 
-Для ZITADEL (id.voronin.app) значення беруться з `tokens/tokens.json` вручну в налаштуваннях брендингу: primary = `accent`, background = `bg`, warn = `danger`, font = `ink` для обох тем; logo `assets/logos/voronin-app-logo-dark.svg` і `assets/logos/voronin-app-logo-light.svg`, icon `assets/icons/iv-app-icon.svg`.
+Для ZITADEL (id.voronin.app) значення беруться з `tokens/tokens.json` вручну в налаштуваннях брендингу: primary = `accent`, background = `bg`, warn = `danger`, font = `ink`, ті самі значення для світлого варіанта ZITADEL; logo `assets/logos/voronin-app-logo-dark.svg` для обох варіантів, icon `assets/icons/iv-app-icon.svg`.
 
 ## Як змінювати
 
 1. Значення міняються лише в `tokens/tokens.json` і `tokens/projects.json`; потім `npm run build` перегенерує `css/tokens.css` і `css/projects/`.
    Знаки проєктів малює `python scripts/project_icons.py`; PNG (192, 512, 180, аватар 640) з них робить будь-який браузер у headless-режимі, наприклад `msedge --headless=new --screenshot`.
-2. `npm run check` перевіряє, що згенерований CSS актуальний, компоненти компілюються, SVG цілі, шляхи з документації існують і пари кольорів з брендбуку тримають контраст WCAG в обох темах для основи й кожного проєкту. Те саме запускає CI.
+2. `npm run check` перевіряє, що згенерований CSS актуальний, компоненти компілюються, SVG цілі, шляхи з документації існують і пари кольорів з брендбуку тримають контраст WCAG для основи й кожного проєкту. Те саме запускає CI.
 3. Зміни в `main` лише через pull request.
 
 Знак IV, логотип і напис «voronin.app» особисті: не використовуйте їх у сторонніх проєктах.

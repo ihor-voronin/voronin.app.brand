@@ -1,4 +1,4 @@
-// Generates css/tokens.css from tokens/tokens.json and css/projects/<slug>.css from tokens/projects.json.
+// Generates css/tokens.css from tokens/tokens.json (dark only: the brand has no light theme) and css/projects/<slug>.css from tokens/projects.json.
 //   node scripts/build.mjs          write the file
 //   node scripts/build.mjs --check  fail if the committed file is out of date (CI)
 // No dependencies: plain Node 20+.
@@ -94,7 +94,8 @@ for (const p of family.projects) {
   const names = Object.keys(p.colors);
   if (!names.length && !p.display) continue;
   for (const n of names) if (!ACCENT_TOKENS.includes(n)) throw new Error(`${p.slug}: may override only ${ACCENT_TOKENS.join(", ")}, not ${n}`);
-  const decl = (theme) => names.map((n) => `  ${cssName(n)}: ${p.colors[n][theme] ?? p.colors[n][primary]};`);
+  const pick = (v, theme) => (typeof v === "string" ? v : v[theme] ?? v[primary]);
+  const decl = (theme) => names.map((n) => `  ${cssName(n)}: ${pick(p.colors[n], theme)};`);
   const pl = [`/* ${p.host}: accent of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */`, ""];
   pl.push(`:root, [data-theme="${primary}"] {`, ...decl(primary));
   if (p.display) pl.push(`  --font-display: ${p.display};`);
@@ -105,6 +106,10 @@ for (const p of family.projects) {
     pl.push(`[data-theme="${theme}"] {`, ...decl(theme), "}");
   }
   outputs.push([`css/projects/${p.slug}.css`, pl.join("\n") + "\n"]);
+}
+
+for (const [path, text] of outputs) {
+  if (/undefined|null;/.test(text)) throw new Error(`${path}: a token has no value`);
 }
 
 if (process.argv.includes("--check")) {

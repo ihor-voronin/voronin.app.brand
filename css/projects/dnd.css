@@ -7,18 +7,3 @@
   --accent-soft: #3a1c22;
   --font-display: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --accent: #b3242e;
-    --accent-text: #b3242e;
-    --on-accent: #ffffff;
-    --accent-soft: #f8e4e5;
-  }
-}
-[data-theme="light"] {
-  --accent: #b3242e;
-  --accent-text: #b3242e;
-  --on-accent: #ffffff;
-  --accent-soft: #f8e4e5;
-}
