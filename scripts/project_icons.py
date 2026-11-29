@@ -12,23 +12,24 @@ ROOT = Path(__file__).resolve().parent.parent
 FROST = "#e6ecf5"
 TILE = '<rect width="512" height="512" rx="112" fill="#0c111b"/><rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#243046" stroke-width="4"/>'
 TILE16 = '<rect width="16" height="16" rx="3" fill="#0c111b"/>'
-HEX = "256,106 386,181 386,331 256,406 126,331 126,181"
-HEX16 = "8,2.2 13.1,5.1 13.1,10.9 8,13.8 2.9,10.9 2.9,5.1"
+# Optical size: the same width as IV (about 265 of 512), the same stroke.
+HEX = "256,128 366.9,192 366.9,320 256,384 145.1,320 145.1,192"
+HEX16 = "8,3 12.33,5.5 12.33,10.5 8,13 3.67,10.5 3.67,5.5"
 
 PROJECTS = {
     "dnd": {
         "accent": "#c2323d",
         "glyph": lambda a: f'<polygon points="{HEX}" fill="none" stroke="{FROST}" stroke-width="44" stroke-linejoin="miter"/>'
-                           f'<polygon points="256,190 179,322 333,322" fill="{a}"/>',
+                           f'<polygon points="256,200 190,312 322,312" fill="{a}"/>',
         "glyph16": lambda a: f'<polygon points="{HEX16}" fill="none" stroke="{FROST}" stroke-width="1.5"/>'
-                             f'<polygon points="8,5.4 5.1,10.3 10.9,10.3" fill="{a}"/>',
+                             f'<polygon points="8,5.8 5.5,10 10.5,10" fill="{a}"/>',
     },
     "homebrew": {
         "accent": "#d1a654",
         "glyph": lambda a: f'<polygon points="{HEX}" fill="none" stroke="{FROST}" stroke-width="44" stroke-linejoin="miter"/>'
-                           f'<rect x="236" y="184" width="40" height="144" fill="{a}"/><rect x="184" y="236" width="144" height="40" fill="{a}"/>',
+                           f'<rect x="236" y="196" width="40" height="120" fill="{a}"/><rect x="196" y="236" width="120" height="40" fill="{a}"/>',
         "glyph16": lambda a: f'<polygon points="{HEX16}" fill="none" stroke="{FROST}" stroke-width="1.5"/>'
-                             f'<rect x="7.25" y="5.2" width="1.5" height="5.6" fill="{a}"/><rect x="5.2" y="7.25" width="5.6" height="1.5" fill="{a}"/>',
+                             f'<rect x="7.25" y="5.7" width="1.5" height="4.6" fill="{a}"/><rect x="5.7" y="7.25" width="4.6" height="1.5" fill="{a}"/>',
     },
     "lol": {
         "accent": "#a99bff",
@@ -40,8 +41,8 @@ PROJECTS = {
     },
     "media": {
         "accent": "#ff9a62",
-        "glyph": lambda a: f'<rect x="130" y="156" width="252" height="200" fill="none" stroke="{FROST}" stroke-width="44"/>'
-                           f'<polygon points="152,334 230,236 282,298 310,268 360,334" fill="{a}"/><rect x="298" y="194" width="34" height="34" fill="{a}"/>',
+        "glyph": lambda a: f'<rect x="150" y="172" width="212" height="168" fill="none" stroke="{FROST}" stroke-width="44"/>'
+                           f'<polygon points="172,318 236,236 280,290 304,264 340,318" fill="{a}"/><rect x="290" y="206" width="28" height="28" fill="{a}"/>',
         "glyph16": lambda a: f'<rect x="2.75" y="3.75" width="10.5" height="8.5" fill="none" stroke="{FROST}" stroke-width="1.5"/>'
                              f'<polygon points="3.5,11.5 6.6,7.6 8.7,10 9.9,8.8 12.5,11.5" fill="{a}"/><rect x="9.6" y="5" width="1.6" height="1.6" fill="{a}"/>',
     },
