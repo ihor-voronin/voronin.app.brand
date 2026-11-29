@@ -1,0 +1,75 @@
+{
+  "note": "Projects of the voronin.app family. Each overrides only these tokens of tokens.json; everything else (neutrals, status colours, spacing, radii, Onest) is shared. accent = fills (primary button, the coloured part of the mark); accent-text = accent as text, links and the focus ring; on-accent = text on an accent fill; accent-soft = tinted ground.",
+  "projects": [
+    {
+      "slug": "id",
+      "name": "Вхід",
+      "host": "id.voronin.app",
+      "bot": "voronin_id_bot",
+      "glyph": "IV, the personal mark",
+      "icons": "assets/icons",
+      "display": null,
+      "colors": {}
+    },
+    {
+      "slug": "dnd",
+      "name": "Лист персонажа",
+      "host": "dnd.voronin.app",
+      "bot": "voronin_dnd_bot",
+      "glyph": "d20: hexagon outline, crimson face",
+      "icons": "assets/projects/dnd",
+      "display": "\"Alegreya\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "colors": {
+        "accent": { "dark": "#c2323d", "light": "#b3242e" },
+        "accent-text": { "dark": "#f47c84", "light": "#b3242e" },
+        "on-accent": { "dark": "#ffffff", "light": "#ffffff" },
+        "accent-soft": { "dark": "#3a1c22", "light": "#f8e4e5" }
+      }
+    },
+    {
+      "slug": "homebrew",
+      "name": "Homebrew",
+      "host": "homebrew.voronin.app",
+      "bot": "voronin_homebrew_bot",
+      "glyph": "d20 outline with a brass plus",
+      "icons": "assets/projects/homebrew",
+      "display": "\"Alegreya\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "colors": {
+        "accent": { "dark": "#d1a654", "light": "#7f5c1c" },
+        "accent-text": { "dark": "#d1a654", "light": "#7f5c1c" },
+        "on-accent": { "dark": "#231a06", "light": "#ffffff" },
+        "accent-soft": { "dark": "#3a3020", "light": "#f2e8d4" }
+      }
+    },
+    {
+      "slug": "lol",
+      "name": "Арена",
+      "host": "lol.voronin.app",
+      "bot": "voronin_lol_bot",
+      "glyph": "tilted crown on a violet base",
+      "icons": "assets/projects/lol",
+      "display": "\"Unbounded\", \"Onest\", \"Segoe UI\", sans-serif",
+      "colors": {
+        "accent": { "dark": "#a99bff", "light": "#5a43d1" },
+        "accent-text": { "dark": "#a99bff", "light": "#5a43d1" },
+        "on-accent": { "dark": "#160f33", "light": "#ffffff" },
+        "accent-soft": { "dark": "#241f45", "light": "#ece8ff" }
+      }
+    },
+    {
+      "slug": "media",
+      "name": "Сховище",
+      "host": "media.voronin.app",
+      "bot": "voronin_media_bot",
+      "glyph": "photo frame, coral mountain and sun",
+      "icons": "assets/projects/media",
+      "display": null,
+      "colors": {
+        "accent": { "dark": "#ff9a62", "light": "#a5431a" },
+        "accent-text": { "dark": "#ff9a62", "light": "#a5431a" },
+        "on-accent": { "dark": "#2b1203", "light": "#ffffff" },
+        "accent-soft": { "dark": "#3a2215", "light": "#fde9dd" }
+      }
+    }
+  ]
+}

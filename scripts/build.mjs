@@ -1,14 +1,14 @@
-// Generates css/tokens.css from tokens/tokens.json.
+// Generates css/tokens.css from tokens/tokens.json and css/projects/<slug>.css from tokens/projects.json.
 //   node scripts/build.mjs          write the file
 //   node scripts/build.mjs --check  fail if the committed file is out of date (CI)
 // No dependencies: plain Node 20+.
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const tokens = JSON.parse(readFileSync(join(root, "tokens/tokens.json"), "utf8"));
-const out = join(root, "css/tokens.css");
+
 
 const themes = tokens.color.themes.map((t) => t.id); // first = primary (dark)
 const [primary, ...others] = themes;
@@ -86,15 +86,37 @@ for (const group of tokens.type.groups) {
 }
 const css = lines.join("\n") + "\n";
 
-if (process.argv.includes("--check")) {
-  let current = "";
-  try { current = readFileSync(out, "utf8"); } catch {}
-  if (current !== css) {
-    console.error("css/tokens.css is out of date: run `node scripts/build.mjs` and commit the result.");
-    process.exit(1);
+// One override file per project of the family: only the accent tokens and the display face.
+const outputs = [["css/tokens.css", css]];
+const family = JSON.parse(readFileSync(join(root, "tokens/projects.json"), "utf8"));
+const ACCENT_TOKENS = ["accent", "accent-text", "on-accent", "accent-soft"];
+for (const p of family.projects) {
+  const names = Object.keys(p.colors);
+  if (!names.length && !p.display) continue;
+  for (const n of names) if (!ACCENT_TOKENS.includes(n)) throw new Error(`${p.slug}: may override only ${ACCENT_TOKENS.join(", ")}, not ${n}`);
+  const decl = (theme) => names.map((n) => `  ${cssName(n)}: ${p.colors[n][theme] ?? p.colors[n][primary]};`);
+  const pl = [`/* ${p.host}: accent of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */`, ""];
+  pl.push(`:root, [data-theme="${primary}"] {`, ...decl(primary));
+  if (p.display) pl.push(`  --font-display: ${p.display};`);
+  pl.push("}");
+  for (const theme of others) {
+    if (!names.length) break;
+    pl.push("", `@media (prefers-color-scheme: ${theme}) {`, `  :root:not([data-theme="${primary}"]) {`, ...decl(theme).map((l) => "  " + l), "  }", "}");
+    pl.push(`[data-theme="${theme}"] {`, ...decl(theme), "}");
   }
-  console.log("css/tokens.css is up to date.");
+  outputs.push([`css/projects/${p.slug}.css`, pl.join("\n") + "\n"]);
+}
+
+if (process.argv.includes("--check")) {
+  let stale = false;
+  for (const [path, text] of outputs) {
+    let current = "";
+    try { current = readFileSync(join(root, path), "utf8"); } catch {}
+    if (current !== text) { console.error(`${path} is out of date: run \`node scripts/build.mjs\` and commit the result.`); stale = true; }
+  }
+  if (stale) process.exit(1);
+  console.log(`${outputs.length} generated CSS files are up to date.`);
 } else {
-  writeFileSync(out, css);
-  console.log("wrote css/tokens.css");
+  mkdirSync(join(root, "css/projects"), { recursive: true });
+  for (const [path, text] of outputs) { writeFileSync(join(root, path), text); console.log("wrote", path); }
 }

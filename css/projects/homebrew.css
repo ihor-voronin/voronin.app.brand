@@ -1,0 +1,24 @@
+/* homebrew.voronin.app: accent of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */
+
+:root, [data-theme="dark"] {
+  --accent: #d1a654;
+  --accent-text: #d1a654;
+  --on-accent: #231a06;
+  --accent-soft: #3a3020;
+  --font-display: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --accent: #7f5c1c;
+    --accent-text: #7f5c1c;
+    --on-accent: #ffffff;
+    --accent-soft: #f2e8d4;
+  }
+}
+[data-theme="light"] {
+  --accent: #7f5c1c;
+  --accent-text: #7f5c1c;
+  --on-accent: #ffffff;
+  --accent-soft: #f2e8d4;
+}

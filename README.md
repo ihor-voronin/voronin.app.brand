@@ -1,6 +1,6 @@
 # voronin.app.brand
 
-Особистий бренд voronin.app, напрямок «Сигнал»: знак IV, токени кольорів і типографіки, CSS і компоненти входу для спільних модулів (id.voronin.app, головна voronin.app, бот `@voronin_id_bot`, підпис у футерах). Проєкти (dnd, homebrew, lol, сховище) мають власні бренди й беруть звідси лише те, що описано в брендбуку в розділі «Правила для піддоменів».
+Особистий бренд voronin.app, напрямок «Сигнал»: знак IV, токени кольорів і типографіки, CSS і компоненти входу для спільних модулів (id.voronin.app, головна voronin.app, бот `@voronin_id_bot`, підпис у футерах). Проєкти (dnd, homebrew, lol, media) входять у сім'ю брендів: свій символ на спільній плитці й свій акцент, решта спільна. Правила сім'ї: [`docs/family.md`](docs/family.md).
 
 - Брендбук: [`docs/brand-book.md`](docs/brand-book.md)
 - Компоненти: [`docs/components/`](docs/components)
@@ -12,11 +12,14 @@
 | --- | --- |
 | `tokens/tokens.json` | джерело всіх значень: кольори для темної (основна) і світлої теми, шрифти, відступи, радіуси, тіні, розміри |
 | `css/tokens.css` | CSS-змінні, згенеровані з `tokens/tokens.json` (`npm run build`). Темна тема типова, світла за системним налаштуванням або `data-theme="light"` на `<html>` |
+| `tokens/projects.json` | проєкти сім'ї: акцент для обох тем, шрифт заголовків, бот, де лежать іконки |
+| `css/projects/<slug>.css` | акцент проєкту, згенерований з `tokens/projects.json`; підключається після `css/tokens.css` |
 | `css/components.css` | стилі компонентів (класи `vo-*`) |
 | `css/fonts.css` | Onest, JetBrains Mono і Roboto 500 з Google Fonts |
 | `components/voronin.js` | компоненти React 18 як `window.Voronin`: Mark, Button, ProviderButton, Notice, ServiceBadge, MethodRow, LoginCard, SiteFooter; типи в `components/index.d.ts` |
 | `assets/logos/` | логотип, напис, одноколірна монограма (SVG, для темного й світлого тла) |
-| `assets/icons/` | іконка IV, favicon 16/32, PNG 192/512/180, аватар Telegram 640×640 і маска обрізання, `site.webmanifest` |
+| `assets/icons/` | іконка IV (voronin.app, id), favicon 16/32, PNG 192/512/180, аватар Telegram 640×640 і маска обрізання, `site.webmanifest` |
+| `assets/projects/<slug>/` | те саме для кожного проєкту: `icon.svg`, `icon-square.svg`, favicon 16/32, PNG 192/512/180, аватар Telegram |
 
 ## Як підключити
 
@@ -30,6 +33,8 @@ npm install github:ihor-voronin/voronin.app.brand
 @import "voronin.app.brand/fonts.css";
 @import "voronin.app.brand/tokens.css";
 @import "voronin.app.brand/components.css";
+/* у проєкті сім'ї, наприклад dnd: */
+@import "voronin.app.brand/projects/dnd.css";
 ```
 
 Без збирача: скопіюйте `css/` і потрібні файли з `assets/` у статику сервісу. Favicon і маніфест для спільних модулів описані в кінці брендбуку.
@@ -38,8 +43,9 @@ npm install github:ihor-voronin/voronin.app.brand
 
 ## Як змінювати
 
-1. Значення міняються лише в `tokens/tokens.json`; потім `npm run build` перегенерує `css/tokens.css`.
-2. `npm run check` перевіряє, що `css/tokens.css` актуальний, компоненти компілюються, SVG цілі, шляхи з документації існують і пари кольорів з брендбуку тримають контраст WCAG в обох темах. Те саме запускає CI.
+1. Значення міняються лише в `tokens/tokens.json` і `tokens/projects.json`; потім `npm run build` перегенерує `css/tokens.css` і `css/projects/`.
+   Знаки проєктів малює `python scripts/project_icons.py`; PNG (192, 512, 180, аватар 640) з них робить будь-який браузер у headless-режимі, наприклад `msedge --headless=new --screenshot`.
+2. `npm run check` перевіряє, що згенерований CSS актуальний, компоненти компілюються, SVG цілі, шляхи з документації існують і пари кольорів з брендбуку тримають контраст WCAG в обох темах для основи й кожного проєкту. Те саме запускає CI.
 3. Зміни в `main` лише через pull request.
 
 Знак IV, логотип і напис «voronin.app» особисті: не використовуйте їх у сторонніх проєктах.

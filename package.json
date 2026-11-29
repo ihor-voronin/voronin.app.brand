@@ -1,6 +1,6 @@
 {
   "name": "voronin.app.brand",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Personal brand of voronin.app: IV mark, tokens, CSS and sign-in components for the shared modules.",
   "type": "module",
@@ -10,6 +10,7 @@
     "./tokens.css": "./css/tokens.css",
     "./components.css": "./css/components.css",
     "./fonts.css": "./css/fonts.css",
+    "./projects/*.css": "./css/projects/*.css",
     "./components": "./components/voronin.js",
     "./assets/*": "./assets/*"
   },
