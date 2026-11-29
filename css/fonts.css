@@ -1,0 +1,4 @@
+/* Fonts of the voronin.app brand from Google Fonts: Onest (text, headings), JetBrains Mono (labels,
+ * addresses), Roboto 500 (only the Google and Telegram sign-in buttons). All have Cyrillic.
+ * For production prefer self-hosting: @fontsource/onest, @fontsource/jetbrains-mono, @fontsource/roboto. */
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@500&display=swap");

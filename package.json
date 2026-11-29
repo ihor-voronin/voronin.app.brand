@@ -1,0 +1,21 @@
+{
+  "name": "voronin.app.brand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal brand of voronin.app: IV mark, tokens, CSS and sign-in components for the shared modules.",
+  "type": "module",
+  "files": ["tokens", "css", "components", "assets", "docs"],
+  "exports": {
+    "./tokens.json": "./tokens/tokens.json",
+    "./tokens.css": "./css/tokens.css",
+    "./components.css": "./css/components.css",
+    "./fonts.css": "./css/fonts.css",
+    "./components": "./components/voronin.js",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
