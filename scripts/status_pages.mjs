@@ -4,8 +4,9 @@
 //
 // Each page is one self-contained HTML file: tokens.css, components.css and the project's CSS
 // inlined, the project's mark and favicon inlined, a few lines of JS. Nothing is fetched from the
-// service itself, so edge Caddy can serve 502/503/504/deploy while the app is down. Fonts come
-// from Google Fonts and fall back to system fonts offline. Texts: tokens/status-pages.json.
+// service itself, so edge Caddy can serve 502/503/504/deploy while the app is down. No web fonts and
+// no external requests either: the font stacks fall back to system fonts
+// (a service that renders 4xx/500 itself may add its own self-hosted fonts). Texts: tokens/status-pages.json.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -20,7 +21,6 @@ const svg = (p) => read(p).trim().replace(/<\?xml[^>]*>/, "").replace(/<title>[^
 const dataUri = (p) => "data:image/svg+xml," + encodeURIComponent(read(p).trim());
 const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*\n/g, "\n").trim();
 
-const FONTS = "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap";
 const SCRIPT = `
 (function () {
   var $ = function (s) { return document.querySelector(s); };
@@ -66,7 +66,6 @@ function page(slug, code) {
 
   let css = strip(read("css/tokens.css")) + "\n" + strip(read("css/components.css"));
   if (existsSync(join(root, `css/projects/${slug}.css`))) css += "\n" + strip(read(`css/projects/${slug}.css`));
-  const fonts = fam?.fonts ? `\n<link rel="stylesheet" href="${esc(fam.fonts)}">` : "";
 
   const href = { home: "/", login: "/login", account: "https://id.voronin.app/account" };
   const actions = (text.actions ?? []).map((a, i) => {
@@ -98,7 +97,6 @@ function page(slug, code) {
 <title>${fill(text.title)} · ${esc(host)}</title>
 <link rel="icon" type="image/svg+xml" href="${dataUri(`${icons}/favicon-32.svg`)}">${meta.retry ? `
 <noscript><meta http-equiv="refresh" content="15"></noscript>` : ""}
-<link rel="stylesheet" href="${FONTS}">${fonts}
 <style>
 ${css}
 </style>

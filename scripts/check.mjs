@@ -61,6 +61,19 @@ for (const file of users) {
   }
 }
 
+// Fonts: every url() in the font stylesheets exists, and nothing the kit ships loads Google Fonts
+// (self-hosted only: a visitor's IP must not go to a third party, docs/guide/analytics.md).
+const fontCss = ["css/fonts.css", ...readdirSync(join(root, "css/projects")).filter((f) => f.endsWith("-fonts.css")).map((f) => "css/projects/" + f)];
+for (const f of fontCss) {
+  for (const m of readFileSync(join(root, f), "utf8").matchAll(/url\("([^"]+)"\)/g)) {
+    if (!existsSync(join(root, dirname(f), m[1]))) errors.push(`${f}: font ${m[1]} is missing`);
+  }
+}
+const shipped = [...fontCss, "css/components.css", "css/tokens.css", ...users.filter((u) => !u.endsWith(".md"))];
+for (const f of shipped) {
+  if (/fonts\.(googleapis|gstatic)\.com/.test(readFileSync(join(root, f), "utf8"))) errors.push(`${f}: loads Google Fonts; use the self-hosted css/fonts.css`);
+}
+
 const tokens = JSON.parse(readFileSync(join(root, "tokens/tokens.json"), "utf8"));
 const byName = Object.fromEntries(tokens.color.tokens.map((t) => [t.name, t]));
 const themes = tokens.color.themes.map((t) => t.id);

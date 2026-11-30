@@ -55,13 +55,13 @@
 
 ## Типографіка
 
-Два вільні шрифти з Google Fonts, обидва з повною кирилицею (є «ї», «є», «ґ», апостроф):
+Вільні шрифти (SIL OFL 1.1) з повною кирилицею (є «ї», «є», «ґ», апостроф), які ми віддаємо зі своїх доменів:
 
 - **Onest** (`sans`): заголовки й текст. Стилі `hero`, `h1`–`h3` (600), `body`, `body-sm`, `label`, `button`.
 - **JetBrains Mono** (`mono`): мітки `eyebrow` (ВЕЛИКИМИ, 0.08em), адреси піддоменів і імена ботів `address`, код `code`.
 - **Roboto Medium** (`provider`): лише текст кнопок Google і Telegram (`idp-label`), бо так вимагають правила Google.
 
-Підключення: `https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@500&display=swap`. Для продакшну краще віддавати їх зі свого домену (пакети `@fontsource/onest`, `@fontsource/jetbrains-mono`), як dnd-sheet робить з Alegreya. Рядок тексту не ширший за `measure` (65ch). Заголовки з `text-wrap: balance`. Цифри в таблицях `tabular-nums`.
+Підключення: `css/fonts.css` — `@font-face` для файлів у `assets/fonts/` (woff2 з fontsource, підмножини кирилиця й латиниця, `font-display: swap`); шрифт заголовків проєкту — `css/projects/<slug>-fonts.css`. Google Fonts не підключаємо: кожне завантаження сторінки віддавало б IP відвідувача Google, а аналітика обіцяє, що дані не йдуть третім сторонам. Копіюючи CSS у сервіс, беріть `assets/fonts/` разом, щоб відносні шляхи працювали. Рядок тексту не ширший за `measure` (65ch). Заголовки з `text-wrap: balance`. Цифри в таблицях `tabular-nums`.
 
 ## Відступи, радіуси, глибина
 
