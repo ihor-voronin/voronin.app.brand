@@ -19,5 +19,6 @@
 <button class="vo-footer-btn" type="button" data-consent-open>Налаштування cookies</button>
 ```
 
+- Перегляди: після згоди скрипт надсилає перший `page_view` без рядка запиту. `data-path="/characters/:id"` — шаблон шляху замість справжнього; `data-pageview="manual"` — без автоматичного перегляду (SPA надсилає `page_view` сама на кожен маршрут, `docs/guide/analytics.md`).
 - JS: `window.VoConsent.get()` → `"granted" | "denied" | null`, `.open()`, `.set("granted" | "denied")`; подія `vo:consent` на `document` з вибором у `detail` (SPA може слухати, щоб надсилати події лише після згоди).
 - CSP сайту з аналітикою: `script-src` і `connect-src` для `https://www.googletagmanager.com` і `https://*.google-analytics.com`.

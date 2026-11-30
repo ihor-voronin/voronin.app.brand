@@ -1,7 +1,9 @@
 /* voronin.app consent banner for analytics (Google Analytics 4, Consent Mode v2, basic mode).
  *
  *   <script defer src="/static/consent.js" data-ga="G-XXXXXXX" data-privacy="https://id.voronin.app/privacy"></script>
- *   optional: data-voice="ty" (lol: «ти»), data-domain="voronin.app" (shared choice, default on *.voronin.app)
+ *   optional: data-voice="ty" (lol: «ти»), data-domain="voronin.app" (shared choice, default on *.voronin.app),
+ *             data-path="/characters/:id" (page template instead of the real path), data-pageview="manual"
+ *             (no automatic page view: the SPA sends page_view itself on every route, see docs/guide/analytics.md)
  *
  * Until the person chooses «Дозволити аналітику», gtag.js is NOT loaded: no request goes to Google.
  * The choice is a cookie `vo_consent=granted|denied` on .voronin.app for 365 days, so one answer
@@ -49,7 +51,13 @@
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
     window.gtag("js", new Date());
-    window.gtag("config", cfg.ga, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    // The first page view goes without the query string; data-path gives a template for paths with ids
+    // («/characters/:id»); data-pageview="manual" leaves page views to the service (SPA routes).
+    var manual = cfg.pageview === "manual";
+    window.gtag("config", cfg.ga, {
+      allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: !manual,
+      page_location: location.origin + (cfg.path || location.pathname)
+    });
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.ga);
