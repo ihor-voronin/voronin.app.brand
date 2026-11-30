@@ -19,6 +19,9 @@
 <button class="vo-footer-btn" type="button" data-consent-open>Налаштування cookies</button>
 ```
 
-- Перегляди: після згоди скрипт надсилає перший `page_view` без рядка запиту. `data-path="/characters/:id"` — шаблон шляху замість справжнього; `data-pageview="manual"` — без автоматичного перегляду (SPA надсилає `page_view` сама на кожен маршрут, `docs/guide/analytics.md`).
-- JS: `window.VoConsent.get()` → `"granted" | "denied" | null`, `.open()`, `.set("granted" | "denied")`; подія `vo:consent` на `document` з вибором у `detail` (SPA може слухати, щоб надсилати події лише після згоди).
+- Перегляди: після згоди скрипт надсилає перший `page_view` без рядка запиту.
+  - `data-path="/characters/:id"` і `data-title="Лист персонажа"` — шаблон шляху й назва замість справжніх (сторінки з ідентифікатором чи іменем).
+  - `data-pageview="manual"` (SPA) — без автоматичного перегляду; на кожен маршрут `VoConsent.page("/e/:id", "Картка")`, події — `VoConsent.event("entry_publish", { kind })`. Обидва нічого не роблять до згоди.
+  - Важливо: gtag бере `page_location`, `page_title` і `page_referrer` з налаштування як типові для **всіх** наступних подій. Тому скрипт ніколи не ставить туди справжню адресу з ідентифікатором чи заголовок з іменем: у ручному режимі типові — «/» і назва сайту, доки сервіс не викличе `page()`; джерело переходу обрізається до домену. Сервіс не викликає `gtag("config", …)` сам.
+- JS: `window.VoConsent.get()` → `"granted" | "denied" | null`, `.open()`, `.set("granted" | "denied")`, `.page(path, title)`, `.event(name, params)`; подія `vo:consent` на `document` з вибором у `detail` (SPA може слухати, щоб надсилати події лише після згоди).
 - CSP сайту з аналітикою: `script-src` і `connect-src` для `https://www.googletagmanager.com` і `https://*.google-analytics.com`.
