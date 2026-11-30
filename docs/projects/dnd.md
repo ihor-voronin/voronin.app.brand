@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | Адреса | `dnd.voronin.app`; репозиторій `dnd-sheet` |
-| Бот | зараз `@DnD_Sheet_VoroninAppBot` (вхід, Mini App, вебхук); цільова назва за правилом сім'ї — `@voronin_dnd_bot`: новий бот у BotFather і заміна токена, рішення власника |
+| Бот | `@voronin_dnd_bot` («D&D · voronin.app», аватар з `assets/projects/dnd/`); старий `@DnD_Sheet_VoroninAppBot` лишається лише для давніх спільних посилань |
 | Знак | d20: шестикутник і малинова грань, `assets/projects/dnd/` |
 | Акцент | малиновий #C2323D (заливка), текст #F47C84; друга барва латунь #D1A654 (`accent-2`) |
 | Шрифт | Alegreya 700 для h1/h2 (`css/projects/dnd-fonts.css`), Onest в інтерфейсі |
