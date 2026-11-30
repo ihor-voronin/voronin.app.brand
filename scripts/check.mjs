@@ -46,7 +46,8 @@ for (const doc of docs) {
 // Classes: what the docs, the specimen and voronin.js write must exist in components.css (generated .vo-text-* in tokens.css).
 const styles = readFileSync(join(root, "css/components.css"), "utf8") + readFileSync(join(root, "css/tokens.css"), "utf8");
 const defined = new Set([...styles.matchAll(/\.(vo-[a-z0-9-]+)/g)].map((m) => m[1]));
-const users = [...docs, "docs/specimen.html", "components/voronin.js"];
+const users = [...docs, "docs/specimen.html", "components/voronin.js",
+  ...readdirSync(join(root, "pages")).flatMap((s) => readdirSync(join(root, "pages", s)).map((f) => `pages/${s}/${f}`))];
 let classes = 0;
 for (const file of users) {
   const text = readFileSync(join(root, file), "utf8");
