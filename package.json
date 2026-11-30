@@ -1,10 +1,17 @@
 {
   "name": "voronin.app.brand",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Personal brand of voronin.app: IV mark, tokens, CSS and sign-in components for the shared modules.",
   "type": "module",
-  "files": ["tokens", "css", "components", "assets", "docs"],
+  "files": [
+    "tokens",
+    "css",
+    "components",
+    "assets",
+    "docs",
+    "pages"
+  ],
   "exports": {
     "./tokens.json": "./tokens/tokens.json",
     "./tokens.css": "./css/tokens.css",
@@ -12,11 +19,14 @@
     "./fonts.css": "./css/fonts.css",
     "./projects/*.css": "./css/projects/*.css",
     "./components": "./components/voronin.js",
-    "./assets/*": "./assets/*"
+    "./assets/*": "./assets/*",
+    "./pages/*": "./pages/*"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check && node scripts/check.mjs"
+    "build": "node scripts/build.mjs && node scripts/status_pages.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/status_pages.mjs --check && node scripts/check.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
