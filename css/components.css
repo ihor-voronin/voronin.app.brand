@@ -25,7 +25,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
 .vo-full { width: 100%; }
 .vo-btn:focus-visible, .vo-idp:focus-visible, .vo-login a:focus-visible, .vo-footer a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-/* Provider buttons: Google's dark/light spec, Telegram in the same neutral form. */
+/* Provider buttons: Google's dark button, Telegram in the same neutral form. */
 .vo-idp { height: var(--control-height); padding: 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--idp-line);
   background: var(--idp-bg); color: var(--idp-ink); font: 500 14px/20px var(--font-provider); display: inline-flex; align-items: center;
   justify-content: center; gap: var(--space-3); cursor: pointer; }
@@ -38,7 +38,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
 .vo-notice-body { display: grid; gap: var(--space-1); min-width: 0; font-size: 14px; line-height: 20px; color: var(--ink); }
 .vo-notice-title { margin: 0; font-weight: 600; }
 .vo-notice-text p { margin: 0; }
-.vo-notice-info { background: var(--accent-soft); } .vo-notice-info .vo-notice-icon { stroke: var(--accent); } .vo-notice-info .vo-notice-title { color: var(--ink); }
+.vo-notice-info { background: var(--accent-soft); } .vo-notice-info .vo-notice-icon { stroke: var(--accent-text); } .vo-notice-info .vo-notice-title { color: var(--ink); }
 .vo-notice-error { background: var(--danger-soft); } .vo-notice-error .vo-notice-icon { stroke: var(--danger); } .vo-notice-error .vo-notice-title { color: var(--danger); }
 .vo-notice-ok { background: var(--ok-soft); } .vo-notice-ok .vo-notice-icon { stroke: var(--ok); } .vo-notice-ok .vo-notice-title { color: var(--ok); }
 .vo-notice-warn { background: var(--warn-soft); } .vo-notice-warn .vo-notice-icon { stroke: var(--warn); } .vo-notice-warn .vo-notice-title { color: var(--warn); }

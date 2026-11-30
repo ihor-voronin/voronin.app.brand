@@ -1,0 +1,8 @@
+/* media.voronin.app: accent of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */
+
+:root, [data-theme="dark"] {
+  --accent: #ff9a62;
+  --accent-text: #ff9a62;
+  --on-accent: #2b1203;
+  --accent-soft: #3a2215;
+}

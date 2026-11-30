@@ -1,0 +1,9 @@
+/* dnd.voronin.app: accent of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */
+
+:root, [data-theme="dark"] {
+  --accent: #c2323d;
+  --accent-text: #f47c84;
+  --on-accent: #ffffff;
+  --accent-soft: #3a1c22;
+  --font-display: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}

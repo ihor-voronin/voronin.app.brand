@@ -14,7 +14,7 @@ const errors = [];
 new Script(readFileSync(join(root, "components/voronin.js"), "utf8"), { filename: "components/voronin.js" });
 JSON.parse(readFileSync(join(root, "assets/icons/site.webmanifest"), "utf8"));
 
-for (const dir of ["assets/logos", "assets/icons"]) {
+for (const dir of ["assets/logos", "assets/icons", ...readdirSync(join(root, "assets/projects")).map((p) => "assets/projects/" + p)]) {
   for (const f of readdirSync(join(root, dir)).filter((f) => f.endsWith(".svg"))) {
     const s = readFileSync(join(root, dir, f), "utf8").trim();
     if (!s.startsWith("<svg") || !s.endsWith("</svg>") || !s.includes('xmlns="http://www.w3.org/2000/svg"')) {
@@ -36,6 +36,7 @@ const docs = ["README.md", "docs/brand-book.md", ...readdirSync(join(root, "docs
 for (const doc of docs) {
   const text = readFileSync(join(root, doc), "utf8");
   for (const m of text.matchAll(/`((?:assets|css|components|tokens|scripts)\/[^`*\s]+)`/g)) {
+    if (m[1].includes("<")) continue; // a pattern such as css/projects/<slug>.css
     if (!existsSync(join(root, m[1]))) errors.push(`${doc}: names ${m[1]}, which does not exist`);
   }
 }
@@ -43,11 +44,11 @@ for (const doc of docs) {
 const tokens = JSON.parse(readFileSync(join(root, "tokens/tokens.json"), "utf8"));
 const byName = Object.fromEntries(tokens.color.tokens.map((t) => [t.name, t]));
 const themes = tokens.color.themes.map((t) => t.id);
-function color(name, theme) {
-  const t = byName[name];
+function color(name, theme, over = {}) {
+  const t = over[name] ? { value: over[name] } : byName[name];
   const v = typeof t.value === "string" ? t.value : t.value[theme] ?? t.value[themes[0]];
   const alias = /^\{(.+)\}$/.exec(v);
-  return alias ? color(alias[1], theme) : v;
+  return alias ? color(alias[1], theme, over) : v;
 }
 function lum(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -60,18 +61,31 @@ function ratio(a, b) {
 }
 const SURFACES = ["bg", "surface", "surface-raised"];
 const pairs = [
-  ...["ink", "ink-muted", "accent", "danger", "ok", "warn"].flatMap((fg) => SURFACES.map((bg) => [fg, bg, 4.5])),
+  ...["ink", "ink-muted", "danger", "ok", "warn"].flatMap((fg) => SURFACES.map((bg) => [fg, bg, 4.5])),
+  ...SURFACES.map((bg) => ["accent-text", bg, 4.5]),
   ["ink-muted", "accent-soft", 4.5],
+  ["accent-text", "accent-soft", 4.5],
   ["on-accent", "accent", 4.5],
   ["danger", "danger-soft", 4.5], ["ok", "ok-soft", 4.5], ["warn", "warn-soft", 4.5],
   ["idp-ink", "idp-bg", 4.5],
   ...SURFACES.map((bg) => ["field-line", bg, 3]),
   ...SURFACES.map((bg) => ["focus-ring", bg, 3]),
 ];
-for (const theme of themes) {
-  for (const [fg, bg, min] of pairs) {
-    const r = ratio(color(fg, theme), color(bg, theme));
-    if (r < min) errors.push(`contrast ${fg} on ${bg} in ${theme}: ${r.toFixed(2)} < ${min}`);
+const family = JSON.parse(readFileSync(join(root, "tokens/projects.json"), "utf8")).projects;
+let checked = 0;
+for (const project of [{ slug: "base", colors: {} }, ...family]) {
+  for (const theme of themes) {
+    for (const [fg, bg, min] of pairs) {
+      const r = ratio(color(fg, theme, project.colors), color(bg, theme, project.colors));
+      checked++;
+      if (r < min) errors.push(`contrast ${fg} on ${bg} in ${project.slug}/${theme}: ${r.toFixed(2)} < ${min}`);
+    }
+  }
+  if (project.icons && !existsSync(join(root, project.icons))) errors.push(`${project.slug}: icons folder ${project.icons} is missing`);
+}
+for (const p of family.filter((p) => p.icons !== "assets/icons")) {
+  for (const f of ["icon.svg", "icon-square.svg", "favicon-16.svg", "favicon-32.svg", "telegram-avatar.svg", "telegram-avatar.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]) {
+    if (!existsSync(join(root, p.icons, f))) errors.push(`${p.slug}: ${p.icons}/${f} is missing`);
   }
 }
 
@@ -79,4 +93,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`ok: ${pairs.length * themes.length} contrast pairs, SVGs, doc links, components compile.`);
+console.log(`ok: ${checked} contrast pairs, SVGs, doc links, components compile.`);

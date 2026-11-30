@@ -1,0 +1,9 @@
+/* lol.voronin.app: accent of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */
+
+:root, [data-theme="dark"] {
+  --accent: #a99bff;
+  --accent-text: #a99bff;
+  --on-accent: #160f33;
+  --accent-soft: #241f45;
+  --font-display: "Unbounded", "Onest", "Segoe UI", sans-serif;
+}

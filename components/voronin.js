@@ -144,7 +144,7 @@
     return h("section", { className: cx("vo-login", props.className), "aria-labelledby": "vo-login-h" },
       h("div", { className: "vo-login-brand" }, h(Mark, { variant: "logo", size: 28 })),
       svc ? h("div", { className: "vo-login-for" },
-        h("span", { className: "vo-eyebrow" }, "Вхід у сервіс"),
+        h("span", { className: "vo-eyebrow" }, "Після входу повернетесь на"),
         h(ServiceBadge, svc)) : null,
       h("h1", { id: "vo-login-h", className: "vo-login-title" }, props.title || "Вхід"),
       h("p", { className: "vo-login-lead" }, props.lead || "Один акаунт для всіх сервісів voronin.app. Пароль не потрібен."),
