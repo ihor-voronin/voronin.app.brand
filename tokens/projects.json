@@ -16,7 +16,6 @@
       "name": "Лист персонажа",
       "host": "dnd.voronin.app",
       "bot": "voronin_dnd_bot",
-      "botNow": "DnD_Sheet_VoroninAppBot",
       "glyph": "d20: hexagon outline, crimson face",
       "icons": "assets/projects/dnd",
       "display": "\"Alegreya\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
