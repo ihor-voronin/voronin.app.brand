@@ -6,6 +6,7 @@
 | --- | --- |
 | Адреса | `home.voronin.app`; репозиторій `voronin.app.home`; slug `home` |
 | Бот | `@voronin_home_bot` («Дім · voronin.app», аватар `assets/projects/home/telegram-avatar.png`) |
+| Сімейна група | аватар `assets/projects/home/telegram-group-avatar.png`: той самий будиночок навпаки — поле accent, суцільний дім, світле вікно на чотири шибки; у списку чатів група й бот не плутаються |
 | Знак | контур будиночка й віконце, що світиться синім, `assets/projects/home/` |
 | Акцент | синій «вечірнє віконце» #7AA7FF (заливка й текст), `on-accent` #0A1A33, `accent-soft` #172540 |
 | Шрифт | Onest скрізь, і заголовки: простий і читабельний для 11-річної |

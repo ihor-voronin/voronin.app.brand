@@ -5,7 +5,8 @@
 
 Writes into assets/projects/<slug>/: icon-192.png and icon-512.png (icon.svg, rounded tile,
 transparent corners), apple-touch-icon.png 180 (icon-square.svg: iOS applies its own mask),
-telegram-avatar.png 640 (telegram-avatar.svg: Telegram crops it to a circle).
+telegram-avatar.png 640 (telegram-avatar.svg: Telegram crops it to a circle); telegram-group-avatar.png 640
+where the project has a group avatar (home).
 """
 import subprocess
 import sys
@@ -34,7 +35,9 @@ def main() -> None:
     exe = browser()
     for slug in sys.argv[1:] or sys.exit(__doc__):
         d = ROOT / "assets" / "projects" / slug
-        for src, name, size in JOBS:
+        for src, name, size in JOBS + [("telegram-group-avatar.svg", "telegram-group-avatar.png", 640)]:
+            if not (d / src).exists():
+                continue
             render(exe, d / src, d / name, size)
             print("wrote", (d / name).relative_to(ROOT).as_posix())
 

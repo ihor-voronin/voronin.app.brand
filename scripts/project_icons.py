@@ -79,3 +79,13 @@ for slug, p in PROJECTS.items():
     (d / "favicon-32.svg").write_text(svg("0 0 32 32", f'<rect width="32" height="32" rx="7" fill="#0c111b"/><g transform="scale(2)">{g16}</g>'), encoding="utf-8", newline="\n")
     (d / "telegram-avatar.svg").write_text(svg("0 0 640 640", f'<rect width="640" height="640" fill="#0c111b"/><circle cx="320" cy="320" r="232" fill="none" stroke="#243046" stroke-width="4"/><g transform="translate(64 64)">{g}</g>'), encoding="utf-8", newline="\n")
     print("wrote", d.relative_to(ROOT))
+
+# «Дім» family group in Telegram: the bot's house inverted (accent field, solid house, a lit four-pane
+# window), so the group and the bot are told apart in the chat list but read as one family.
+home = ROOT / "assets" / "projects" / "home"
+(home / "telegram-group-avatar.svg").write_text(svg("0 0 640 640",
+    '<rect width="640" height="640" fill="#7aa7ff"/><circle cx="320" cy="320" r="232" fill="none" stroke="#0a1a33" stroke-opacity=".22" stroke-width="4"/>'
+    '<g transform="translate(64 64)"><path d="M134 384V226L256 121L378 226V384Z" fill="#0a1a33"/><g fill="#e6ecf5">'
+    '<rect x="215" y="257" width="36" height="36"/><rect x="261" y="257" width="36" height="36"/>'
+    '<rect x="215" y="303" width="36" height="36"/><rect x="261" y="303" width="36" height="36"/></g></g>'), encoding="utf-8", newline="\n")
+print("wrote", (home / "telegram-group-avatar.svg").relative_to(ROOT))
