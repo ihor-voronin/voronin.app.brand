@@ -3,6 +3,8 @@
 Особистий бренд voronin.app, напрямок «Сигнал»: знак IV, токени кольорів і типографіки, CSS і компоненти входу для спільних модулів (id.voronin.app, головна voronin.app, бот `@voronin_id_bot`, підпис у футерах). Проєкти (dnd, homebrew, lol, media) входять у сім'ю брендів: свій символ на спільній плитці й свій акцент, решта спільна. Правила сім'ї: [`docs/family.md`](docs/family.md).
 
 - Брендбук: [`docs/brand-book.md`](docs/brand-book.md)
+- Правила для сайтів (макет, фони, рух, елементи, якість, SEO, аналітика): [`docs/guide/`](docs/guide/README.md)
+- Кожен сервіс окремо: [`docs/projects/`](docs/projects)
 - Компоненти: [`docs/components/`](docs/components)
 - Жива дизайн-система (приватний artifact): https://claude.ai/artifact/9SV1FNoU7uti3zAjyMBzj5
 
@@ -21,7 +23,9 @@
 | `components/voronin.js` | компоненти React 18 як `window.Voronin`: Mark, Button, ProviderButton, Notice, ServiceBadge, MethodRow, LoginCard, SiteFooter, SiteHeader, Section, SectionNav, Field, Checkbox, Radio, Switch, Tag, OwnerTag, Status, Rows, Row, Card, Tabs, Dialog, EmptyState, Avatar, Spinner, Toast; типи в `components/index.d.ts` |
 | `assets/logos/` | логотип, напис, одноколірна монограма (SVG; варіанти `-light` лише для друку й чужого світлого тла) |
 | `assets/icons/` | іконка IV (voronin.app, id), favicon 16/32, PNG 192/512/180, аватар Telegram 640×640 і маска обрізання, `site.webmanifest` |
-| `assets/projects/<slug>/` | те саме для кожного проєкту: `icon.svg`, `icon-square.svg`, favicon 16/32, PNG 192/512/180, аватар Telegram |
+| `assets/projects/<slug>/` | те саме для кожного проєкту: `icon.svg`, `icon-square.svg`, favicon 16/32, PNG 192/512/180, аватар Telegram, превʼю посилань `og.png` 1200×630 |
+| `assets/providers/` | офіційні знаки Google, Telegram, Discord для входу й сторінки акаунта |
+| `scripts/og_images.py` | малює `og.png` (`assets/icons/` і кожного проєкту) з токенів і знака через headless Edge/Chromium |
 
 ## Як підключити
 
