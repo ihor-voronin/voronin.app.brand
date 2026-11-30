@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI kit · voronin.app</title>
+<!-- Specimen of the UI kit in plain HTML (no React): every class from css/components.css, the way a
+     server-rendered page (Jinja, Go templates) writes it. Open from a checkout: docs/specimen.html.
+     The switch at the bottom right loads css/projects/<slug>.css to show each service's variant. -->
+<link rel="icon" href="../assets/icons/favicon-32.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" id="project-css" href="data:text/css,">
+<link rel="stylesheet" id="project-fonts" href="data:text/css,">
+<style>
+  .sp-switch { position: fixed; right: 16px; bottom: 16px; z-index: 60; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .sp-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  .sp-menu-demo { position: relative; }
+  .sp-toasts-demo { position: static; transform: none; width: auto; }
+</style>
+</head>
+<body>
+
+<header class="vo-header vo-header-sticky">
+  <a class="vo-header-brand" href="#top">
+    <img id="sp-mark" src="../assets/icons/iv-app-icon.svg" alt="" width="28" height="28">
+    <span class="vo-header-name" id="sp-name">id</span><span class="vo-header-domain">.voronin.app</span>
+  </a>
+  <nav class="vo-nav" aria-label="Розділи сайту">
+    <a href="#top" aria-current="page">Акаунт</a>
+    <a href="#kit">Елементи</a>
+  </nav>
+  <div class="vo-header-end">
+    <span class="vo-avatar" role="img" aria-label="Ігор Воронін">ІВ</span>
+  </div>
+</header>
+
+<main class="vo-page" id="top">
+  <div class="vo-page-head">
+    <ol class="vo-crumbs" aria-label="Шлях">
+      <li><a href="#top">voronin.app</a></li>
+      <li><span aria-current="page">Акаунт</span></li>
+    </ol>
+    <h1 class="vo-h1">Акаунт</h1>
+    <p class="vo-lead">Один акаунт для всіх сервісів voronin.app: способи входу, пароль і ваші ролі.</p>
+  </div>
+
+  <div class="vo-with-toc">
+    <nav class="vo-toc" aria-label="Розділи сторінки">
+      <a href="#linked" aria-current="true">Прив'язані акаунти</a>
+      <a href="#security">Пароль та безпека</a>
+      <a href="#roles">Ролі</a>
+      <a href="#admin">Адміністрування</a>
+      <a href="#kit">Інші елементи</a>
+    </nav>
+
+    <div>
+      <section class="vo-section" id="linked" aria-labelledby="linked-h">
+        <div class="vo-section-head">
+          <h2 class="vo-h2" id="linked-h">Прив'язані акаунти</h2>
+          <p class="vo-lead">Входьте будь-яким з них: це той самий акаунт.</p>
+        </div>
+        <ul class="vo-rows">
+          <li class="vo-row">
+            <span class="vo-row-lead" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+            <span class="vo-row-main"><span class="vo-row-title">Google</span><span class="vo-row-detail">ihor@example.com</span></span>
+            <span class="vo-row-end"><span class="vo-status vo-status-ok">Прив'язано</span><button class="vo-btn vo-btn-ghost vo-btn-sm" type="button">Відв'язати</button></span>
+          </li>
+          <li class="vo-row">
+            <span class="vo-row-lead" aria-hidden="true"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="120" fill="#2AABEE"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3s.4 3.1.2 4.7c-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.9 11.4-50.6 33.5-4.8 3.3-9.1 4.9-13 4.8-4.3-.1-12.5-2.4-18.7-4.4-7.5-2.4-13.5-3.7-13-7.9.3-2.2 3.3-4.4 8.9-6.7z"/></svg></span>
+            <span class="vo-row-main"><span class="vo-row-title">Telegram</span><span class="vo-row-detail">@ihor</span></span>
+            <span class="vo-row-end"><span class="vo-status vo-status-ok">Прив'язано</span><button class="vo-btn vo-btn-ghost vo-btn-sm" type="button">Відв'язати</button></span>
+          </li>
+          <li class="vo-row">
+            <span class="vo-row-lead" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2.5" y="4.5" width="15" height="11"/><path d="M6 9h1M13 9h1"/></svg></span>
+            <span class="vo-row-main"><span class="vo-row-title">Discord</span><span class="vo-row-text">Не прив'язано</span></span>
+            <span class="vo-row-end"><button class="vo-btn vo-btn-secondary vo-btn-sm" type="button">Прив'язати</button></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="vo-section" id="security" aria-labelledby="security-h">
+        <div class="vo-section-head">
+          <h2 class="vo-h2" id="security-h">Пароль та безпека</h2>
+          <p class="vo-lead">Пароль потрібен лише для входу в консоль. Google і Telegram працюють без нього.</p>
+        </div>
+        <div class="vo-stack-lg vo-stack">
+          <form class="vo-card vo-form" style="max-width:none" onsubmit="return false">
+            <div class="vo-card-head"><h3 class="vo-h3">Змінити пароль</h3></div>
+            <div class="vo-field">
+              <label class="vo-label" for="pw-current">Поточний пароль</label>
+              <div class="vo-input-wrap">
+                <input class="vo-input" id="pw-current" type="password" autocomplete="current-password" aria-invalid="true" aria-describedby="pw-current-err" value="hunter22">
+                <button class="vo-input-btn" type="button" aria-pressed="false" aria-label="Показати пароль" data-toggle="pw-current"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M1.8 10S5 4.2 10 4.2 18.2 10 18.2 10 15 15.8 10 15.8 1.8 10 1.8 10z"/><path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></button>
+              </div>
+              <p class="vo-error" id="pw-current-err">Поточний пароль не підходить. Перевірте розкладку і спробуйте ще раз.</p>
+            </div>
+            <div class="vo-field">
+              <label class="vo-label" for="pw-new">Новий пароль</label>
+              <div class="vo-input-wrap">
+                <input class="vo-input" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-hint">
+                <button class="vo-input-btn" type="button" aria-pressed="false" aria-label="Показати пароль" data-toggle="pw-new"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M1.8 10S5 4.2 10 4.2 18.2 10 18.2 10 15 15.8 10 15.8 1.8 10 1.8 10z"/><path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></button>
+              </div>
+              <p class="vo-hint" id="pw-new-hint">Від 12 знаків. Довга фраза надійніша за складні символи.</p>
+            </div>
+            <div class="vo-field">
+              <label class="vo-label" for="pw-repeat">Новий пароль ще раз</label>
+              <input class="vo-input" id="pw-repeat" type="password" autocomplete="new-password">
+            </div>
+            <div class="vo-actions"><button class="vo-btn vo-btn-primary" type="submit">Змінити пароль</button></div>
+          </form>
+
+          <ul class="vo-rows" aria-label="Інші способи захисту">
+            <li class="vo-row">
+              <span class="vo-row-main"><span class="vo-row-title">Ключі доступу</span><span class="vo-row-text">Вхід відбитком чи обличчям, без пароля.</span></span>
+              <span class="vo-row-end"><span class="vo-status">2 ключі</span><a class="vo-link" href="#admin">Керувати в консолі</a></span>
+            </li>
+            <li class="vo-row">
+              <span class="vo-row-main"><span class="vo-row-title">Двофакторна автентифікація</span><span class="vo-row-text">Код із застосунку після пароля.</span></span>
+              <span class="vo-row-end"><span class="vo-status vo-status-off">Не налаштовано</span><a class="vo-link" href="#admin">Керувати в консолі</a></span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="vo-section" id="roles" aria-labelledby="roles-h">
+        <div class="vo-section-head">
+          <h2 class="vo-h2" id="roles-h">Ролі</h2>
+          <p class="vo-lead">Що вам можна в кожному сервісі. Ролі видає власник.</p>
+        </div>
+        <ul class="vo-rows">
+          <li class="vo-row">
+            <span class="vo-row-lead"><img src="../assets/projects/dnd/favicon-32.svg" alt=""></span>
+            <span class="vo-row-main"><span class="vo-row-title">Лист персонажа</span><span class="vo-row-detail">dnd.voronin.app</span></span>
+            <span class="vo-row-end"><ul class="vo-tags"><li class="vo-tag vo-tag-accent">Майстер</li><li class="vo-tag">Гравець</li></ul></span>
+          </li>
+          <li class="vo-row">
+            <span class="vo-row-lead"><img src="../assets/projects/lol/favicon-32.svg" alt=""></span>
+            <span class="vo-row-main"><span class="vo-row-title">Арена</span><span class="vo-row-detail">lol.voronin.app</span></span>
+            <span class="vo-row-end"><span class="vo-tag vo-tag-quiet">Звичайний користувач</span></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="vo-section" id="admin" aria-labelledby="admin-h">
+        <div class="vo-section-head">
+          <div class="vo-cluster"><h2 class="vo-h2" id="admin-h">Адміністрування</h2><span class="vo-tag vo-tag-owner">лише власник</span></div>
+        </div>
+        <div class="vo-card vo-card-owner">
+          <div class="vo-card-head"><h3 class="vo-h3">Консоль ZITADEL</h3></div>
+          <p class="vo-lead">Користувачі, ролі, способи входу й брендинг. Інші люди консолі не бачать.</p>
+          <div class="vo-actions"><a class="vo-btn vo-btn-secondary" href="#admin">Відкрити консоль</a></div>
+        </div>
+        <div class="vo-notice vo-notice-warn" role="status" style="margin-top:var(--space-4)">
+          <svg class="vo-notice-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2.5L18 17H2z" fill="none" stroke-width="1.75" stroke-linejoin="round"/><path d="M10 7v4M10 13.8v.1" fill="none" stroke-width="1.75"/></svg>
+          <div class="vo-notice-body"><p class="vo-notice-title">Консоль доступна лише адміністратору</p><div class="vo-notice-text"><p>Так бачить сторінку /ui/console людина без ролі власника.</p></div></div>
+        </div>
+      </section>
+
+      <section class="vo-section" id="kit" aria-labelledby="kit-h">
+        <div class="vo-section-head">
+          <h2 class="vo-h2" id="kit-h">Інші елементи</h2>
+          <p class="vo-lead">Те, чого немає на сторінці акаунта, але є в сервісах: вкладки, фільтри, таблиці, діалоги, меню.</p>
+        </div>
+
+        <div class="vo-tabs" role="tablist" aria-label="Персонажі">
+          <button class="vo-tab" role="tab" aria-selected="true" type="button">Мої <span class="vo-tab-count">3</span></button>
+          <button class="vo-tab" role="tab" aria-selected="false" tabindex="-1" type="button">Спільні <span class="vo-tab-count">1</span></button>
+          <button class="vo-tab" role="tab" aria-selected="false" tabindex="-1" type="button">Архів</button>
+        </div>
+        <div class="vo-tabpanel vo-stack">
+          <div class="vo-cluster" style="justify-content:space-between">
+            <div class="vo-cluster" role="group" aria-label="Фільтр за класом">
+              <button class="vo-chip" type="button" aria-pressed="true">Чарівник</button>
+              <button class="vo-chip" type="button" aria-pressed="false">Воїн</button>
+              <button class="vo-chip" type="button" aria-pressed="false">Плут</button>
+            </div>
+            <div class="vo-seg" role="group" aria-label="Вигляд">
+              <button type="button" aria-pressed="true">Список</button>
+              <button type="button" aria-pressed="false">Таблиця</button>
+            </div>
+          </div>
+          <div class="vo-table-wrap">
+            <table class="vo-table">
+              <thead><tr><th>Персонаж</th><th>Клас</th><th class="vo-num">Рівень</th><th class="vo-num">Хіти</th><th>Стан</th></tr></thead>
+              <tbody>
+                <tr><td>Еліра Тінь</td><td>Чарівниця</td><td class="vo-num">5</td><td class="vo-num">27 / 32</td><td><span class="vo-tag vo-tag-ok">У грі</span></td></tr>
+                <tr><td>Борн Залізний</td><td>Воїн</td><td class="vo-num">4</td><td class="vo-num">44 / 44</td><td><span class="vo-tag vo-tag-term">Змінено</span></td></tr>
+                <tr><td>Кіт</td><td>Плут</td><td class="vo-num">1</td><td class="vo-num">0 / 9</td><td><span class="vo-tag vo-tag-danger">Без тями</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sp-grid" style="margin-top:var(--space-7)">
+          <div class="vo-card vo-stack">
+            <h3 class="vo-h3">Поля</h3>
+            <div class="vo-field">
+              <label class="vo-label" for="f-name">Ім'я персонажа</label>
+              <input class="vo-input" id="f-name" value="Еліра Тінь">
+            </div>
+            <div class="vo-field">
+              <label class="vo-label" for="f-class">Клас</label>
+              <select class="vo-select" id="f-class"><option>Чарівник</option><option>Воїн</option></select>
+            </div>
+            <div class="vo-field">
+              <label class="vo-label" for="f-notes">Нотатки <span class="vo-label-note">необов'язково</span></label>
+              <textarea class="vo-textarea" id="f-notes" placeholder="Що важливо пам'ятати майстру"></textarea>
+            </div>
+            <div class="vo-field">
+              <label class="vo-label" for="f-id">Ідентифікатор</label>
+              <input class="vo-input vo-input-mono" id="f-id" value="318420117" readonly>
+              <p class="vo-hint">Тільки для читання: його видає id.voronin.app.</p>
+            </div>
+          </div>
+
+          <div class="vo-card vo-stack-sm vo-stack">
+            <h3 class="vo-h3">Вибір</h3>
+            <fieldset class="vo-fieldset">
+              <legend>Сповіщення</legend>
+              <label class="vo-check"><input class="vo-checkbox" type="checkbox" checked><span class="vo-check-text"><span>Нова сесія</span><span class="vo-hint">Коли майстер призначає гру.</span></span></label>
+              <label class="vo-check"><input class="vo-checkbox" type="checkbox"><span class="vo-check-text"><span>Зміни в листі</span></span></label>
+            </fieldset>
+            <fieldset class="vo-fieldset">
+              <legend>Кидки</legend>
+              <label class="vo-check"><input class="vo-radio" type="radio" name="roll" checked><span class="vo-check-text"><span>Відкрито для всіх</span></span></label>
+              <label class="vo-check"><input class="vo-radio" type="radio" name="roll"><span class="vo-check-text"><span>Лише майстру</span></span></label>
+            </fieldset>
+            <label class="vo-check"><input class="vo-switch" type="checkbox" role="switch" checked><span class="vo-check-text"><span>Показувати підказки правил</span></span></label>
+          </div>
+
+          <div class="vo-card vo-stack">
+            <h3 class="vo-h3">Дії</h3>
+            <div class="vo-actions">
+              <button class="vo-btn vo-btn-primary" type="button">Зберегти</button>
+              <button class="vo-btn vo-btn-secondary" type="button">Експорт</button>
+              <button class="vo-btn vo-btn-ghost" type="button">Скасувати</button>
+            </div>
+            <div class="vo-actions">
+              <button class="vo-btn vo-btn-primary" type="button" aria-busy="true">Зберігаємо</button>
+              <button class="vo-btn vo-btn-secondary vo-btn-sm" type="button">Мала</button>
+              <button class="vo-btn vo-btn-secondary vo-btn-icon" type="button" aria-label="Ще дії"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="4" y="9" width="2.2" height="2.2"/><rect x="9" y="9" width="2.2" height="2.2"/><rect x="14" y="9" width="2.2" height="2.2"/></svg></button>
+              <button class="vo-btn vo-btn-danger" type="button" id="open-dialog">Видалити</button>
+            </div>
+            <ul class="vo-menu sp-menu-demo" role="menu" aria-label="Дії з персонажем">
+              <li class="vo-menu-label" role="presentation">Еліра Тінь</li>
+              <li role="none"><button class="vo-menu-item" role="menuitem" type="button">Перейменувати</button></li>
+              <li role="none"><button class="vo-menu-item" role="menuitem" type="button">Поділитися з майстром</button></li>
+              <li role="separator" class="vo-menu-sep"></li>
+              <li role="none"><button class="vo-menu-item vo-menu-item-danger" role="menuitem" type="button">Видалити</button></li>
+            </ul>
+          </div>
+
+          <div class="vo-card vo-stack">
+            <h3 class="vo-h3">Стани</h3>
+            <div class="vo-cluster">
+              <span class="vo-status vo-status-ok">Готово</span>
+              <span class="vo-status vo-status-warn">Чекає</span>
+              <span class="vo-status vo-status-danger">Помилка</span>
+              <span class="vo-status vo-status-off">Вимкнено</span>
+            </div>
+            <div class="vo-cluster">
+              <span class="vo-tag">Гравець</span><span class="vo-tag vo-tag-accent">Майстер</span><span class="vo-tag vo-tag-term">Перевага</span>
+              <span class="vo-tag vo-tag-warn">Чернетка</span><span class="vo-tag vo-tag-quiet">Архів</span>
+            </div>
+            <div class="vo-cluster"><span class="vo-spinner" role="status" aria-label="Завантаження"></span><span class="vo-muted">Завантажуємо персонажів</span></div>
+            <progress class="vo-progress" value="62" max="100" aria-label="Завантажено 62%">62%</progress>
+            <div class="vo-stack-sm vo-stack"><span class="vo-skel" style="width:60%"></span><span class="vo-skel" style="width:85%"></span></div>
+            <div class="vo-cluster">
+              <span class="vo-avatar vo-avatar-sm" role="img" aria-label="Кіт">К</span>
+              <span class="vo-avatar" role="img" aria-label="Еліра Тінь">ЕТ</span>
+              <span class="vo-avatar vo-avatar-lg" role="img" aria-label="Борн Залізний">БЗ</span>
+            </div>
+          </div>
+
+          <div class="vo-empty">
+            <svg class="vo-empty-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 3 28 10v12L16 29 4 22V10z"/><path d="M16 10v12M10 16h12"/></svg>
+            <h3 class="vo-h3">Ще немає персонажів</h3>
+            <p class="vo-lead">Створіть першого: майстер-клас проведе крок за кроком.</p>
+            <div class="vo-actions"><button class="vo-btn vo-btn-primary" type="button">Створити персонажа</button></div>
+          </div>
+
+          <ul class="vo-toasts sp-toasts-demo" aria-live="polite">
+            <li class="vo-toast" role="status"><span class="vo-status vo-status-ok"></span><span class="vo-toast-text">Пароль змінено.</span></li>
+            <li class="vo-toast" role="status"><span class="vo-toast-text">Персонажа видалено.</span><button class="vo-btn vo-btn-ghost vo-btn-sm" type="button">Повернути</button></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="vo-footer vo-footer-sig">
+  <a class="vo-footer-sig-link" href="https://voronin.app"><img src="../assets/icons/favicon-16.svg" alt="" width="16" height="16"><span>частина voronin.app</span></a>
+</footer>
+
+<dialog class="vo-dialog" id="dlg" aria-labelledby="dlg-h">
+  <div class="vo-dialog-head">
+    <h2 class="vo-h2" id="dlg-h">Видалити Еліру Тінь?</h2>
+  </div>
+  <div class="vo-dialog-body"><p>Лист, інвентар і нотатки зникнуть. Повернути їх буде неможливо.</p></div>
+  <div class="vo-dialog-actions">
+    <button class="vo-btn vo-btn-ghost" type="button" data-close>Скасувати</button>
+    <button class="vo-btn vo-btn-danger" type="button" data-close>Видалити назавжди</button>
+  </div>
+</dialog>
+
+<div class="vo-seg sp-switch" role="group" aria-label="Сервіс">
+  <button type="button" aria-pressed="true" data-project="">id</button>
+  <button type="button" aria-pressed="false" data-project="dnd">dnd</button>
+  <button type="button" aria-pressed="false" data-project="homebrew">homebrew</button>
+  <button type="button" aria-pressed="false" data-project="lol">lol</button>
+  <button type="button" aria-pressed="false" data-project="media">media</button>
+</div>
+
+<script>
+  var FONTS = { dnd: 1, homebrew: 1, lol: 1 };
+  document.querySelectorAll("[data-project]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.dataset.project;
+      document.getElementById("project-css").href = p ? "../css/projects/" + p + ".css" : "data:text/css,";
+      document.getElementById("project-fonts").href = FONTS[p] ? "../css/projects/" + p + "-fonts.css" : "data:text/css,";
+      document.getElementById("sp-mark").src = p ? "../assets/projects/" + p + "/icon.svg" : "../assets/icons/iv-app-icon.svg";
+      document.getElementById("sp-name").textContent = p || "id";
+      document.querySelectorAll("[data-project]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    });
+  });
+  document.querySelectorAll("[data-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = document.getElementById(b.dataset.toggle), on = i.type === "password";
+      i.type = on ? "text" : "password";
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "Сховати пароль" : "Показати пароль");
+    });
+  });
+  document.querySelectorAll(".vo-chip, .vo-seg:not(.sp-switch) button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.classList.contains("vo-chip")) { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); return; }
+      b.parentNode.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    });
+  });
+  document.querySelectorAll(".vo-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      t.parentNode.querySelectorAll(".vo-tab").forEach(function (o) { o.setAttribute("aria-selected", String(o === t)); o.tabIndex = o === t ? 0 : -1; });
+    });
+  });
+  var dlg = document.getElementById("dlg");
+  document.getElementById("open-dialog").addEventListener("click", function () { dlg.showModal(); });
+  dlg.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
+  var links = document.querySelectorAll(".vo-toc a");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id); if (a.hasAttribute("aria-current")) a.setAttribute("aria-current", "true"); });
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll(".vo-section").forEach(function (s) { io.observe(s); });
+</script>
+</body>
+</html>

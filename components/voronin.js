@@ -179,8 +179,223 @@
       h("span", { className: "vo-footer-owner" }, "© " + year + " " + (props.owner || "Ігор Воронін")));
   }
 
+  /* ───────── UI kit (css/components.css, «UI kit») ───────── */
+  var useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
+  /* React 18: useId gives stable ids for label/hint/error wiring. */
+  function useAutoId(given, prefix) {
+    var rid = React.useId();
+    return given || prefix + rid.replace(/:/g, "");
+  }
+  function omit(props, keys) {
+    var rest = Object.assign({}, props);
+    keys.forEach(function (k) { delete rest[k]; });
+    return rest;
+  }
+  function Icon(props) {
+    return h("svg", { viewBox: "0 0 20 20", width: 20, height: 20, "aria-hidden": true, fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "square" },
+      props.d.map(function (d, i) { return h("path", { key: i, d: d }); }));
+  }
+  var EYE = ["M1.8 10S5 4.2 10 4.2 18.2 10 18.2 10 15 15.8 10 15.8 1.8 10 1.8 10z", "M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"];
+  var EYE_OFF = ["M3 3l14 14", "M8.2 4.4A8 8 0 0 1 10 4.2c5 0 8.2 5.8 8.2 5.8a14 14 0 0 1-2.3 3", "M5.4 6A14 14 0 0 0 1.8 10S5 15.8 10 15.8a8 8 0 0 0 3.4-.8", "M8.3 8.3a2.5 2.5 0 0 0 3.4 3.4"];
+
+  function SiteHeader(props) {
+    var links = props.links || [];
+    var mark = props.mark
+      ? (typeof props.mark === "string" ? h("img", { src: props.mark, alt: "", width: 28, height: 28 }) : props.mark)
+      : h(Mark, { variant: "icon", size: 28, title: "" });
+    return h("header", { className: cx("vo-header", props.sticky !== false && "vo-header-sticky", props.className) },
+      h("a", { className: "vo-header-brand", href: props.homeHref || "/" },
+        mark,
+        h("span", { className: "vo-header-name" }, props.name || "voronin.app"),
+        props.name ? h("span", { className: "vo-header-domain" }, props.domain || ".voronin.app") : null),
+      links.length ? h("nav", { className: "vo-nav", "aria-label": props.navLabel || "Розділи сайту" }, links.map(function (l) {
+        return h("a", { key: l.href, href: l.href, "aria-current": l.current ? "page" : undefined }, l.label);
+      })) : null,
+      props.end ? h("div", { className: "vo-header-end" }, props.end) : null);
+  }
+
+  function Section(props) {
+    return h("section", { id: props.id, className: cx("vo-section", props.className), "aria-labelledby": props.id ? props.id + "-h" : undefined },
+      h("div", { className: "vo-section-head" },
+        h("div", { className: "vo-cluster" },
+          h("h2", { className: "vo-h2", id: props.id ? props.id + "-h" : undefined }, props.title),
+          props.aside || null),
+        props.lead ? h("p", { className: "vo-lead" }, props.lead) : null),
+      props.children);
+  }
+
+  /* Anchors to the sections of one page; marks the section in view unless `current` is given. */
+  function SectionNav(props) {
+    var items = props.items || [];
+    var st = useState(items.length ? items[0].id : null), seen = st[0], setSeen = st[1];
+    useEffect(function () {
+      if (props.current || typeof IntersectionObserver === "undefined") return;
+      var els = items.map(function (it) { return document.getElementById(it.id); }).filter(Boolean);
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setSeen(e.target.id); });
+      }, { rootMargin: "-20% 0px -70% 0px" });
+      els.forEach(function (el) { io.observe(el); });
+      return function () { io.disconnect(); };
+    }, [items.map(function (i) { return i.id; }).join(","), props.current]);
+    var current = props.current || seen;
+    return h("nav", { className: cx("vo-toc", props.className), "aria-label": props.label || "Розділи сторінки" }, items.map(function (it) {
+      return h("a", { key: it.id, href: "#" + it.id, "aria-current": it.id === current ? "true" : undefined }, it.label);
+    }));
+  }
+
+  /* Label + control + hint + error, wired with ids. type="password" gets a show/hide button. */
+  function Field(props) {
+    var id = useAutoId(props.id, "vo-f");
+    var shown = useState(false), show = shown[0], setShow = shown[1];
+    var hintId = props.hint ? id + "-hint" : null, errId = props.error ? id + "-err" : null;
+    var described = [errId, hintId].filter(Boolean).join(" ") || undefined;
+    var control = omit(props, ["label", "note", "hint", "error", "as", "options", "className", "mono", "children"]);
+    var common = Object.assign(control, { id: id, "aria-describedby": described, "aria-invalid": props.error ? "true" : undefined });
+    var input;
+    if (props.as === "textarea") input = h("textarea", Object.assign(common, { className: "vo-textarea" }));
+    else if (props.as === "select") input = h("select", Object.assign(common, { className: "vo-select" }),
+      (props.options || []).map(function (o) { var v = typeof o === "string" ? { value: o, label: o } : o; return h("option", { key: v.value, value: v.value }, v.label); }));
+    else if (props.type === "password") input = h("div", { className: "vo-input-wrap" },
+      h("input", Object.assign(common, { className: "vo-input", type: show ? "text" : "password" })),
+      h("button", { type: "button", className: "vo-input-btn", "aria-pressed": show, "aria-label": show ? "Сховати пароль" : "Показати пароль",
+        onClick: function () { setShow(!show); } }, h(Icon, { d: show ? EYE_OFF : EYE })));
+    else input = h("input", Object.assign(common, { className: cx("vo-input", props.mono && "vo-input-mono"), type: props.type || "text" }));
+    return h("div", { className: cx("vo-field", props.className) },
+      h("label", { className: "vo-label", htmlFor: id }, props.label, props.note ? h("span", { className: "vo-label-note" }, " " + props.note) : null),
+      input,
+      props.error ? h("p", { className: "vo-error", id: errId }, props.error) : null,
+      props.hint ? h("p", { className: "vo-hint", id: hintId }, props.hint) : null);
+  }
+
+  function choice(kind) {
+    return function (props) {
+      var rest = omit(props, ["label", "hint", "className"]);
+      var input = h("input", Object.assign(rest, {
+        type: kind === "radio" ? "radio" : "checkbox", role: kind === "switch" ? "switch" : undefined, className: "vo-" + kind
+      }));
+      return h("label", { className: cx("vo-check", props.className) }, input,
+        h("span", { className: "vo-check-text" }, h("span", null, props.label), props.hint ? h("span", { className: "vo-hint" }, props.hint) : null));
+    };
+  }
+  var Checkbox = choice("checkbox"), Radio = choice("radio"), Switch = choice("switch");
+
+  function Tag(props) {
+    return h("span", { className: cx("vo-tag", props.tone && "vo-tag-" + props.tone, props.className) }, props.children);
+  }
+  /* Marks what only the owner (instance admin) sees. */
+  function OwnerTag(props) {
+    return h("span", { className: cx("vo-tag", "vo-tag-owner", props.className) }, props.children || "лише власник");
+  }
+  function Status(props) {
+    return h("span", { className: cx("vo-status", props.tone && "vo-status-" + props.tone, props.className) }, props.children);
+  }
+
+  function Rows(props) {
+    return h("ul", { className: cx("vo-rows", props.className), "aria-label": props.label }, props.children);
+  }
+  function Row(props) {
+    var body = [
+      props.lead ? h("span", { key: "l", className: "vo-row-lead", "aria-hidden": true }, props.lead) : null,
+      h("span", { key: "m", className: "vo-row-main" },
+        h("span", { className: "vo-row-title" }, props.title),
+        props.text ? h("span", { className: "vo-row-text" }, props.text) : null,
+        props.detail ? h("span", { className: "vo-row-detail" }, props.detail) : null),
+      props.end ? h("span", { key: "e", className: "vo-row-end" }, props.end) : null
+    ];
+    var cur = props.current ? "true" : undefined;
+    if (props.href) return h("li", null, h("a", { className: cx("vo-row", props.className), href: props.href, "aria-current": cur }, body));
+    return h("li", { className: cx("vo-row", props.className), "aria-current": cur }, body);
+  }
+
+  function Card(props) {
+    return h("section", { className: cx("vo-card", props.owner && "vo-card-owner", props.className) },
+      props.title || props.aside ? h("div", { className: "vo-card-head" },
+        props.title ? h("h3", { className: "vo-h3" }, props.title) : null,
+        props.owner && !props.aside ? h(OwnerTag) : (props.aside || null)) : null,
+      props.children);
+  }
+
+  /* Tabs with arrow-key navigation. tabs: [{ id, label, count?, content }]. */
+  function Tabs(props) {
+    var tabs = props.tabs || [];
+    var own = useState(tabs.length ? tabs[0].id : null);
+    var value = props.value != null ? props.value : own[0];
+    var base = useAutoId(props.id, "vo-tabs");
+    function pick(id) { if (props.value == null) own[1](id); if (props.onChange) props.onChange(id); }
+    function onKey(e) {
+      var i = tabs.findIndex(function (t) { return t.id === value; });
+      var n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+      if (n == null) return;
+      e.preventDefault();
+      var t = tabs[(n + tabs.length) % tabs.length];
+      pick(t.id);
+      var el = document.getElementById(base + "-t-" + t.id);
+      if (el) el.focus();
+    }
+    var active = tabs.find(function (t) { return t.id === value; });
+    return h("div", { className: props.className },
+      h("div", { className: "vo-tabs", role: "tablist", "aria-label": props.label, onKeyDown: onKey }, tabs.map(function (t) {
+        var sel = t.id === value;
+        return h("button", { key: t.id, id: base + "-t-" + t.id, type: "button", role: "tab", className: "vo-tab", "aria-selected": sel,
+          "aria-controls": base + "-p", tabIndex: sel ? 0 : -1, onClick: function () { pick(t.id); } },
+          t.label, t.count != null ? h("span", { className: "vo-tab-count" }, t.count) : null);
+      })),
+      active ? h("div", { className: "vo-tabpanel", role: "tabpanel", id: base + "-p", "aria-labelledby": base + "-t-" + active.id, tabIndex: 0 }, active.content) : null);
+  }
+
+  /* Native <dialog> opened with showModal(); Esc and the backdrop close it. */
+  function Dialog(props) {
+    var ref = useRef(null);
+    var hid = useAutoId(null, "vo-dlg");
+    useEffect(function () {
+      var d = ref.current;
+      if (!d) return;
+      if (props.open && !d.open) d.showModal();
+      if (!props.open && d.open) d.close();
+    }, [props.open]);
+    return h("dialog", {
+      ref: ref, className: cx("vo-dialog", props.className), "aria-labelledby": hid + "-h",
+      onClose: props.onClose, onCancel: props.onClose,
+      onClick: function (e) { if (e.target === ref.current && props.onClose) props.onClose(); }
+    },
+      h("div", { className: "vo-dialog-head" },
+        h("h2", { className: "vo-h2", id: hid + "-h" }, props.title),
+        props.lead ? h("p", { className: "vo-lead" }, props.lead) : null),
+      props.children ? h("div", { className: "vo-dialog-body" }, props.children) : null,
+      props.actions ? h("div", { className: "vo-dialog-actions" }, props.actions) : null);
+  }
+
+  function EmptyState(props) {
+    return h("div", { className: cx("vo-empty", props.className) },
+      props.icon ? h("span", { className: "vo-empty-icon", "aria-hidden": true }, props.icon) : null,
+      h("h3", { className: "vo-h3" }, props.title),
+      props.text ? h("p", { className: "vo-lead" }, props.text) : null,
+      props.action ? h("div", { className: "vo-actions" }, props.action) : null);
+  }
+
+  function Avatar(props) {
+    var size = props.size === "sm" || props.size === "lg" ? "vo-avatar-" + props.size : null;
+    var initials = (props.name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join("");
+    return h("span", { className: cx("vo-avatar", size, props.className), role: "img", "aria-label": props.name || undefined },
+      props.src ? h("img", { src: props.src, alt: "" }) : initials);
+  }
+
+  function Spinner(props) {
+    return h("span", { className: cx("vo-spinner", props.size === "lg" && "vo-spinner-lg", props.className), role: "status", "aria-label": props.label || "Завантаження" });
+  }
+
+  function Toast(props) {
+    return h("li", { className: cx("vo-toast", props.className), role: props.tone === "danger" ? "alert" : "status" },
+      props.tone ? h(Status, { tone: props.tone }, props.status || "") : null,
+      h("span", { className: "vo-toast-text" }, props.children),
+      props.action || null);
+  }
+
   window.Voronin = Object.assign(window.Voronin || {}, {
     Mark: Mark, Button: Button, ProviderButton: ProviderButton, Notice: Notice,
-    ServiceBadge: ServiceBadge, MethodRow: MethodRow, LoginCard: LoginCard, SiteFooter: SiteFooter
+    ServiceBadge: ServiceBadge, MethodRow: MethodRow, LoginCard: LoginCard, SiteFooter: SiteFooter,
+    SiteHeader: SiteHeader, Section: Section, SectionNav: SectionNav, Field: Field, Checkbox: Checkbox, Radio: Radio, Switch: Switch,
+    Tag: Tag, OwnerTag: OwnerTag, Status: Status, Rows: Rows, Row: Row, Card: Card, Tabs: Tabs, Dialog: Dialog,
+    EmptyState: EmptyState, Avatar: Avatar, Spinner: Spinner, Toast: Toast
   });
 })();

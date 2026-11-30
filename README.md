@@ -12,11 +12,13 @@
 | --- | --- |
 | `tokens/tokens.json` | джерело всіх значень: кольори (лише темна тема), шрифти, відступи, радіуси, тіні, розміри |
 | `css/tokens.css` | CSS-змінні, згенеровані з `tokens/tokens.json` (`npm run build`). Лише темна тема |
-| `tokens/projects.json` | проєкти сім'ї: акцент для обох тем, шрифт заголовків, бот, де лежать іконки |
-| `css/projects/<slug>.css` | акцент проєкту, згенерований з `tokens/projects.json`; підключається після `css/tokens.css` |
-| `css/components.css` | стилі компонентів (класи `vo-*`) |
+| `tokens/projects.json` | проєкти сім'ї: акцент, друга барва, форма (радіуси), шрифт заголовків, бот, де лежать іконки |
+| `css/projects/<slug>.css` | варіація проєкту, згенерована з `tokens/projects.json`; підключається після `css/tokens.css` |
+| `css/components.css` | стилі компонентів (класи `vo-*`): вхід, а також набір інтерфейсу — шапка, розділи, поля, вкладки, теги, рядки, картки, таблиці, діалоги, меню, тости |
+| `css/projects/<slug>-fonts.css` | шрифт заголовків проєкту з Google Fonts (dnd, homebrew, lol) |
+| `docs/specimen.html` | усі компоненти на одній сторінці з перемикачем сервісів; розмітка без React, як у серверних шаблонах |
 | `css/fonts.css` | Onest, JetBrains Mono і Roboto 500 з Google Fonts |
-| `components/voronin.js` | компоненти React 18 як `window.Voronin`: Mark, Button, ProviderButton, Notice, ServiceBadge, MethodRow, LoginCard, SiteFooter; типи в `components/index.d.ts` |
+| `components/voronin.js` | компоненти React 18 як `window.Voronin`: Mark, Button, ProviderButton, Notice, ServiceBadge, MethodRow, LoginCard, SiteFooter, SiteHeader, Section, SectionNav, Field, Checkbox, Radio, Switch, Tag, OwnerTag, Status, Rows, Row, Card, Tabs, Dialog, EmptyState, Avatar, Spinner, Toast; типи в `components/index.d.ts` |
 | `assets/logos/` | логотип, напис, одноколірна монограма (SVG; варіанти `-light` лише для друку й чужого світлого тла) |
 | `assets/icons/` | іконка IV (voronin.app, id), favicon 16/32, PNG 192/512/180, аватар Telegram 640×640 і маска обрізання, `site.webmanifest` |
 | `assets/projects/<slug>/` | те саме для кожного проєкту: `icon.svg`, `icon-square.svg`, favicon 16/32, PNG 192/512/180, аватар Telegram |
@@ -33,7 +35,8 @@ npm install github:ihor-voronin/voronin.app.brand
 @import "voronin.app.brand/fonts.css";
 @import "voronin.app.brand/tokens.css";
 @import "voronin.app.brand/components.css";
-/* у проєкті сім'ї, наприклад dnd: */
+/* у проєкті сім'ї, наприклад dnd: акцент, форма, шрифт заголовків */
+@import "voronin.app.brand/projects/dnd-fonts.css";
 @import "voronin.app.brand/projects/dnd.css";
 ```
 
@@ -45,7 +48,8 @@ npm install github:ihor-voronin/voronin.app.brand
 
 1. Значення міняються лише в `tokens/tokens.json` і `tokens/projects.json`; потім `npm run build` перегенерує `css/tokens.css` і `css/projects/`.
    Знаки проєктів малює `python scripts/project_icons.py`; PNG (192, 512, 180, аватар 640) з них робить будь-який браузер у headless-режимі, наприклад `msedge --headless=new --screenshot`.
-2. `npm run check` перевіряє, що згенерований CSS актуальний, компоненти компілюються, SVG цілі, шляхи з документації існують і пари кольорів з брендбуку тримають контраст WCAG для основи й кожного проєкту. Те саме запускає CI.
+2. `npm run check` перевіряє, що згенерований CSS актуальний, компоненти компілюються, SVG цілі, шляхи з документації існують, кожен клас `vo-*` з документації й specimen є в `css/components.css`, і пари кольорів з брендбуку тримають контраст WCAG для основи й кожного проєкту. Те саме запускає CI.
+   Подивитися всі компоненти: `python -m http.server` у корені репозиторію й відкрити `/docs/specimen.html`.
 3. Зміни в `main` лише через pull request.
 
 Знак IV, логотип і напис «voronin.app» особисті: не використовуйте їх у сторонніх проєктах.
