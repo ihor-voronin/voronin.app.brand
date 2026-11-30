@@ -483,6 +483,20 @@ button.vo-avatar { padding: 0; border: 0; cursor: pointer; }
 .vo-status-details dt { color: var(--ink-muted); }
 .vo-status-details dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
 
+/* Consent: the analytics cookie banner (components/consent.js). Bottom of the screen, not a modal;
+ * both choices look the same — saying no is as easy as saying yes. Reopened from the footer. */
+.vo-consent { position: fixed; z-index: 60; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); box-sizing: border-box;
+  max-width: 560px; margin: 0 auto; padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-3);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
+.vo-consent[hidden] { display: none; }
+.vo-consent-text { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+@media (max-width: 480px) { .vo-consent .vo-actions > * { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: no-preference) { .vo-consent:not([hidden]) { animation: vo-rise var(--motion-base) var(--ease-out); } }
+.vo-footer-btn { padding: 0; border: 0; background: none; color: var(--ink-muted); font: inherit; cursor: pointer; text-decoration: none; }
+.vo-footer-btn:hover { color: var(--ink); text-decoration: underline; }
+.vo-footer-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.vo-footer-sig .vo-footer-btn { font: 400 13px/18px var(--font-mono); }
+
 /* Backgrounds. The page is flat `bg`; depth comes from surfaces and lines. One exception per page:
  * the project's glow at the top of a landing or hero area (docs/guide/layout.md). */
 .vo-glow { background: radial-gradient(900px 320px at 50% -120px, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%), var(--bg); }

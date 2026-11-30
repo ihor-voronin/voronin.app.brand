@@ -44,4 +44,4 @@
 
 ## Аналітика
 
-Перегляди (довідник і SPA) і події: `wizard-step` (`step`), `character-create`, `pdf-export`, `share-create`, `kb-search` (без тексту). Питання: на якому кроці майстра кидають, які розділи довідника читають.
+Перегляди (довідник і SPA) і події: `wizard_step` (`step`), `character_create`, `pdf_export`, `share_create`, `kb_search` (без тексту). Питання: на якому кроці майстра кидають, які розділи довідника читають. Google Analytics 4 лише після згоди: `consent.js` і «Налаштування cookies» у футері (`docs/components/Consent.md`); помилки — Sentry.

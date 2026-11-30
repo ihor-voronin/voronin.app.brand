@@ -36,4 +36,4 @@
 
 ## Аналітика
 
-Перегляди і події `entry-create` (`kind`), `entry-publish` (`kind`), `library-add`. Питання: що створюють найчастіше і чи доходять до публікації.
+Перегляди і події `entry_create` (`kind`), `entry_publish` (`kind`), `library_add`. Питання: що створюють найчастіше і чи доходять до публікації. Google Analytics 4 лише після згоди: `consent.js` і «Налаштування cookies» у футері (`docs/components/Consent.md`); помилки — Sentry.
