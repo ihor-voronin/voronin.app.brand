@@ -14,9 +14,18 @@
 
 ## Інструмент
 
-**Google Analytics 4**: один property «voronin.app», окремий web stream на кожен сервіс з аналітикою (voronin.app, dnd, homebrew, lol).
+**Google Analytics 4**: один property «voronin.app», окремий web stream на кожен сервіс з аналітикою.
 
-- Enhanced measurement: перегляди сторінок, прокрутка, вихідні посилання, завантаження файлів — так; **site search і form interactions — ні** (там тексти й поля людей).
+| Сервіс | Measurement ID |
+| --- | --- |
+| voronin.app | `G-LSRFLNR8EX` |
+| dnd.voronin.app | `G-R4FJXTZ27P` |
+| homebrew.voronin.app | `G-GPPV5V3XB1` |
+| lol.voronin.app | `G-4ZB8NMPYG0` |
+
+Ідентифікатори публічні (вони є в коді сторінки), тому лежать тут; створює й змінює їх власник через панель stats.
+
+- Enhanced measurement у кожному stream: усе вимкнено, крім page views, і в них вимкнено «Page changes based on browser history events». Прокрутка, вихідні посилання, site search, form interactions, відео, завантаження файлів — ні: там тексти й поля людей, а сервіси надсилають потрібне самі.
 - Підключення лише через `consent.js` (він же вантажить GA4 після згоди):
 
 ```html
@@ -24,7 +33,10 @@
 ```
 
 - Події з коду — тільки після згоди: `if (window.VoConsent && VoConsent.get() === "granted") gtag("event", "character_create")`. У GA4 назви подій — `snake_case` (див. нижче).
-- SPA: `page_view` при зміні маршруту, без рядка запиту (`page_location` = `location.origin + location.pathname`).
+- **Перегляди сторінок надсилає сервіс сам**, з шаблоном шляху замість ідентифікаторів і без рядка запиту:
+  - серверна сторінка без ідентифікаторів у шляху — нічого робити не треба: `consent.js` після згоди надсилає перший `page_view` з `page_location` = `origin + pathname`;
+  - сторінка з ідентифікатором у шляху — `data-path="/characters/:id"` на тезі скрипта;
+  - SPA — `data-pageview="manual"` і на кожну зміну маршруту `gtag("event", "page_view", { page_location: location.origin + "/characters/:id", page_title: "Лист персонажа" })`, лише коли `VoConsent.get() === "granted"`. Назва сторінки — загальна («Лист персонажа»), не ім'я персонажа.
 
 **Помилки — Sentry** (SaaS, регіон EU): проєкт на кожен сервіс, scrubbing персональних даних увімкнено на рівні організації (IP не зберігаємо, `sendDefaultPii: false`), session replay вимкнено. Помилки не залежать від згоди: це технічні дані без cookies, але без даних людей.
 
