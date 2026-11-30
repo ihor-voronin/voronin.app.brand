@@ -2,7 +2,7 @@
 
 Міряємо, щоб відповідати на конкретні питання про сервіси, а не щоб знати все про людей. Сервіси зроблені для себе й друзів, тому довіра важливіша за дані.
 
-**Стан (листопад 2026):** аналітики на жодному сервісі ще немає. Нижче — правила й рекомендований інструмент; розгортання — окреме рішення власника і задача для vps-infra.
+**Стан (листопад 2026):** Umami розгортається на `stats.voronin.app` (панель власника, `voronin.app.stats`). Тут — правила для всіх сервісів; як підключити сервіс (ідентифікатор сайту, CSP, події, SPA) — у [`voronin.app.stats/docs/analytics.md`](https://github.com/ihor-voronin/voronin.app.stats/blob/main/docs/analytics.md).
 
 ## Принципи
 
@@ -14,22 +14,23 @@
 
 ## Інструмент
 
-Рекомендація: **[Umami](https://umami.is)**, самостійно розміщений на `stats.voronin.app`.
+**[Umami](https://umami.is)**, самостійно розміщений на `stats.voronin.app`.
 
 - Не ставить cookies, не зберігає IP; скрипт близько 2 KB, `defer`.
-- Працює на PostgreSQL — на спільному Postgres 18 сервера, окрема база `umami` (як інші сервіси за правилом назв).
+- Працює на PostgreSQL — на спільному Postgres 18 сервера, у схемі `umami` бази `stats` (за правилом назв база одна на slug).
 - Один інстанс, окремий «сайт» на кожен сервіс; доступ до панелі — лише власник.
 - Поважаємо Do Not Track: `data-do-not-track="true"`.
-
-Альтернативи, якщо Umami не підійде: GoatCounter (ще простіший, лише перегляди) або Plausible CE (потребує ClickHouse — заважкий для нашого сервера).
 
 Підключення (лише на сторінках, де аналітика дозволена за таблицею нижче):
 
 ```html
 <script defer src="https://stats.voronin.app/script.js"
         data-website-id="<id сервісу>" data-domains="dnd.voronin.app"
-        data-do-not-track="true" data-exclude-search="false"></script>
+        data-do-not-track="true" data-exclude-search="true"></script>
 ```
+
+- `data-exclude-search="true"`: рядок запиту (`?…`) не надсилається — у ньому бувають тексти пошуку й ідентифікатори.
+- `recorder.js` Umami (записи сесій, теплові карти) не підключаємо: він бачить текст на сторінці.
 
 ## Що міряємо в кожному сервісі
 
