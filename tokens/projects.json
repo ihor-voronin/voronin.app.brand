@@ -109,6 +109,16 @@
       }
     },
     {
+      "slug": "stats",
+      "name": "Панель",
+      "host": "stats.voronin.app",
+      "bot": null,
+      "glyph": "three bars, the tallest in ice",
+      "icons": "assets/projects/stats",
+      "display": null,
+      "colors": {}
+    },
+    {
       "slug": "home",
       "name": "Дім",
       "host": "home.voronin.app",
