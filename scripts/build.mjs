@@ -41,7 +41,7 @@ const colors = tokens.color.tokens;
 colors.forEach((t) => check(t.name));
 const shadows = tokens.shadow?.tokens ?? [];
 shadows.forEach((t) => check(t.name));
-const flat = ["spacing", "radius", "size", "font"].flatMap((k) => tokens[k]?.tokens ?? []);
+const flat = ["spacing", "radius", "size", "font", "motion"].flatMap((k) => tokens[k]?.tokens ?? []);
 flat.forEach((t) => check(t.name));
 
 const lines = [];

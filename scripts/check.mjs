@@ -15,7 +15,7 @@ const errors = [];
 new Script(readFileSync(join(root, "components/voronin.js"), "utf8"), { filename: "components/voronin.js" });
 JSON.parse(readFileSync(join(root, "assets/icons/site.webmanifest"), "utf8"));
 
-for (const dir of ["assets/logos", "assets/icons", ...readdirSync(join(root, "assets/projects")).map((p) => "assets/projects/" + p)]) {
+for (const dir of ["assets/logos", "assets/icons", "assets/providers", ...readdirSync(join(root, "assets/projects")).map((p) => "assets/projects/" + p)]) {
   for (const f of readdirSync(join(root, dir)).filter((f) => f.endsWith(".svg"))) {
     const s = readFileSync(join(root, dir, f), "utf8").trim();
     if (!s.startsWith("<svg") || !s.endsWith("</svg>") || !s.includes('xmlns="http://www.w3.org/2000/svg"')) {
@@ -33,7 +33,8 @@ for (const dir of ["assets/logos", "assets/icons", ...readdirSync(join(root, "as
   }
 }
 
-const docs = ["README.md", "docs/brand-book.md", "docs/family.md", ...readdirSync(join(root, "docs/components")).map((f) => "docs/components/" + f)];
+const docs = ["README.md", "docs/brand-book.md", "docs/family.md", "assets/providers/README.md",
+  ...["components", "guide", "projects"].flatMap((d) => readdirSync(join(root, "docs", d)).map((f) => `docs/${d}/${f}`))];
 for (const doc of docs) {
   const text = readFileSync(join(root, doc), "utf8");
   for (const m of text.matchAll(/`((?:assets|css|components|tokens|scripts)\/[^`*\s]+)`/g)) {
@@ -103,8 +104,11 @@ for (const project of [{ slug: "base", colors: {} }, ...family]) {
   }
   if (project.icons && !existsSync(join(root, project.icons))) errors.push(`${project.slug}: icons folder ${project.icons} is missing`);
 }
+// Every project has its guide (docs/projects/<slug>.md) and a link-preview image; voronin.app too.
+for (const f of ["docs/projects/voronin.md", "assets/icons/og.png", "assets/providers/discord.svg"]) if (!existsSync(join(root, f))) errors.push(`${f} is missing`);
+for (const p of family) if (!existsSync(join(root, `docs/projects/${p.slug}.md`))) errors.push(`${p.slug}: docs/projects/${p.slug}.md is missing`);
 for (const p of family.filter((p) => p.icons !== "assets/icons")) {
-  for (const f of ["icon.svg", "icon-square.svg", "favicon-16.svg", "favicon-32.svg", "telegram-avatar.svg", "telegram-avatar.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]) {
+  for (const f of ["og.png", "icon.svg", "icon-square.svg", "favicon-16.svg", "favicon-32.svg", "telegram-avatar.svg", "telegram-avatar.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]) {
     if (!existsSync(join(root, p.icons, f))) errors.push(`${p.slug}: ${p.icons}/${f} is missing`);
   }
 }
