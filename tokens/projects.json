@@ -1,5 +1,5 @@
 {
-  "note": "Projects of the voronin.app family. Each overrides only these tokens of tokens.json; everything else (neutrals, status colours, spacing, Onest for UI) is shared. colors: accent = fills (primary button, the coloured part of the mark); accent-text = accent as text, links and the focus ring; on-accent = text on an accent fill; accent-soft = tinted ground; accent-2 / accent-2-soft = an optional second colour (text only). shape: radius-sm, radius-md, radius-lg. display + displayStyle: the face of h1/h2 and its weight and tracking. fonts: stylesheet URL for the display face (css/projects/<slug>-fonts.css).",
+  "note": "Projects of the voronin.app family. Each overrides only these tokens of tokens.json; everything else (neutrals, status colours, spacing, Onest for UI) is shared. colors: accent = fills (primary button, the coloured part of the mark); accent-text = accent as text, links and the focus ring; on-accent = text on an accent fill; accent-soft = tinted ground; accent-2 / accent-2-soft = an optional second colour (text only). shape: radius-sm, radius-md, radius-lg. display + displayStyle: the face of h1/h2 and its weight and tracking. fonts: the display face, self-hosted from assets/fonts/<dir>/ (css/projects/<slug>-fonts.css).",
   "projects": [
     {
       "slug": "id",
@@ -36,7 +36,7 @@
         "display-weight": "700",
         "display-tracking": "0"
       },
-      "fonts": "https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&display=swap"
+      "fonts": { "family": "Alegreya", "dir": "alegreya", "weights": [500, 700] }
     },
     {
       "slug": "homebrew",
@@ -61,7 +61,7 @@
         "display-weight": "700",
         "display-tracking": "0"
       },
-      "fonts": "https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&display=swap"
+      "fonts": { "family": "Alegreya", "dir": "alegreya", "weights": [500, 700] }
     },
     {
       "slug": "lol",
@@ -86,7 +86,7 @@
         "display-weight": "600",
         "display-tracking": "-0.02em"
       },
-      "fonts": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&display=swap"
+      "fonts": { "family": "Unbounded", "dir": "unbounded", "weights": [500, 600] }
     },
     {
       "slug": "media",

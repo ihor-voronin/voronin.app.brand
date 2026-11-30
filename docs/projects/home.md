@@ -151,7 +151,7 @@ EcoFlow: вистачить до 23:40
 
 ## Що покласти в репозиторій voronin.app.home
 
-- `css/tokens.css`, `css/components.css`, `css/projects/home.css`, `css/fonts.css` (або свій хостинг Onest і JetBrains Mono).
+- `css/tokens.css`, `css/components.css`, `css/projects/home.css`, `css/fonts.css` разом з `assets/fonts/onest/` і `assets/fonts/jetbrains-mono/` (шрифти лише свої, без Google Fonts).
 - З `assets/projects/home/`: `favicon-16.svg`, `favicon-32.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `icon.svg` (шапка), `og.png`; `telegram-avatar.png` — для BotFather (`/setuserpic`).
 - `site.webmanifest`: назва «Дім», `background_color` і `theme_color` `#0c111b`, іконки 192/512.
 - `pages/home/{400,401,403,404,410,413,429,500}.html` — для помилок застосунку.

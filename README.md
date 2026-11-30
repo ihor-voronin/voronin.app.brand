@@ -17,10 +17,11 @@
 | `tokens/projects.json` | проєкти сім'ї: акцент, друга барва, форма (радіуси), шрифт заголовків, бот, де лежать іконки |
 | `css/projects/<slug>.css` | варіація проєкту, згенерована з `tokens/projects.json`; підключається після `css/tokens.css` |
 | `css/components.css` | стилі компонентів (класи `vo-*`): вхід, а також набір інтерфейсу — шапка, розділи, поля, вкладки, теги, рядки, картки, таблиці, діалоги, меню, тости |
-| `css/projects/<slug>-fonts.css` | шрифт заголовків проєкту з Google Fonts (dnd, homebrew, lol) |
+| `css/projects/<slug>-fonts.css` | шрифт заголовків проєкту (Alegreya для dnd і homebrew, Unbounded для lol) з `assets/fonts/` |
 | `pages/<slug>/<code>.html` | готові сторінки помилок (400–504) і «оновлюється» для кожного сервісу, самодостатні; тексти в `tokens/status-pages.json`, генерує `scripts/status_pages.mjs` |
 | `docs/specimen.html` | усі компоненти на одній сторінці з перемикачем сервісів; розмітка без React, як у серверних шаблонах |
-| `css/fonts.css` | Onest, JetBrains Mono і Roboto 500 з Google Fonts |
+| `css/fonts.css` | Onest, JetBrains Mono і Roboto 500 з власних файлів `assets/fonts/` (fontsource woff2, OFL); Google Fonts не підключаємо |
+| `assets/fonts/<face>/` | woff2 (кирилиця й латиниця) і ліцензія `OFL.txt` кожного шрифту |
 | `components/voronin.js` | компоненти React 18 як `window.Voronin`: Mark, Button, ProviderButton, Notice, ServiceBadge, MethodRow, LoginCard, SiteFooter, SiteHeader, Section, SectionNav, Field, Checkbox, Radio, Switch, Tag, OwnerTag, Status, Rows, Row, Card, Tabs, Dialog, EmptyState, Avatar, Spinner, Toast; типи в `components/index.d.ts` |
 | `assets/logos/` | логотип, напис, одноколірна монограма (SVG; варіанти `-light` лише для друку й чужого світлого тла) |
 | `assets/icons/` | іконка IV (voronin.app, id), favicon 16/32, PNG 192/512/180, аватар Telegram 640×640 і маска обрізання, `site.webmanifest` |

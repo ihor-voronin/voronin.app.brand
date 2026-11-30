@@ -4,8 +4,8 @@
 
 Each image is a small HTML page drawn with the brand's own CSS (tokens, the project's accent,
 shape and display face) and the project's mark, screenshotted by a headless Chromium browser
-(Microsoft Edge on Windows, chromium/google-chrome elsewhere). Fonts come from Google Fonts,
-so the machine needs network access. No Python dependencies.
+(Microsoft Edge on Windows, chromium/google-chrome elsewhere). Fonts are the brand's own files
+(css/fonts.css, assets/fonts/), so no network is needed. No Python dependencies.
 """
 import json
 import os
