@@ -1,0 +1,82 @@
+# State, Countdown, Stats, Meter, Timeline, Bars
+
+Живий стан і дані в часі. Уперше для home.voronin.app (світло, графік, EcoFlow, тривоги), але загальні: стан сервісу на stats, ліміти media теж сюди. Живий приклад: `docs/examples/home.html`.
+
+Кольори станів тримають своє значення в усій сім'ї: `ok` — працює / є, `warn` — скоро / за планом, `danger` — тривога, нейтральний `ink` — вимкнено без тривоги. Колір проєкту (`accent`) стан не позначає ніколи.
+
+## State — картка «що зараз»
+
+Одна відповідь на головне питання сторінки, перша на екрані. Слово стану великим (32 px, на телефоні 28), квадрат кольору стану перед ним, під ним — відколи, внизу — наступна подія з відліком.
+
+| Клас | Коли | Вигляд |
+| --- | --- | --- |
+| `vo-state-on` | є, працює | тло `ok-soft`, слово `ok` |
+| `vo-state-soon` | скоро зміниться | тло `warn-soft`, слово `warn` |
+| `vo-state-off` | вимкнено, без тривоги | тло `surface`, порожній квадрат |
+| `vo-state-alert` | тривога, небезпека | тло `danger-soft`, слово `danger` |
+| `vo-state-unknown` | даних нема чи застаріли | `ink-muted`, порожнє коло |
+
+Картка має `aria-live="polite"`, якщо сторінка оновлює її сама. Слово стану — `h1`, коли картка головна на сторінці.
+
+```html
+<section class="vo-state vo-state-on" aria-labelledby="state-h" aria-live="polite">
+  <h1 class="vo-state-word" id="state-h">Світло є</h1>
+  <p class="vo-state-since">з 14:20, вже 3 год 05 хв</p>
+  <div class="vo-state-next">
+    <span class="vo-countdown-label">вимкнуть о 18:00, за графіком</span>
+    <span class="vo-countdown vo-countdown-lg">через 1 год 20 хв</span>
+  </div>
+</section>
+```
+
+## Countdown
+
+Час до події словами, як кажуть люди: «через 1 год 20 хв», «14 хв», «менше хвилини». Не `01:20:00`. Табличні цифри; `vo-countdown-lg` (40 px, на телефоні 30) — у картці стану, звичайний (24 px) — у рядках. Поруч завжди `vo-countdown-label` з точним часом: «вимкнуть о 18:00».
+
+## Stats
+
+`<dl class="vo-stats">` з `vo-stat`: велике значення (`dd.vo-stat-value`, 28 px) і короткий підпис (`dt.vo-stat-label`). Одиниці в значенні: «180 Вт», «4 год 10 хв», «+4 год».
+
+## Meter
+
+Рівень: заряд батареї, зайняте місце. `role="meter"` з `aria-valuemin/max/now` і `aria-label`, заповнення через `style="--value: 72%"`. Колір за рівнем: `vo-meter-ok` (від 30 %), `vo-meter-warn` (15–30 %), `vo-meter-danger` (до 15 %). Під смугою `vo-meter-text`: число й що воно означає («вистачить до 23:40»).
+
+```html
+<div class="vo-meter vo-meter-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Заряд EcoFlow" style="--value: 72%">
+  <div class="vo-meter-bar"></div>
+  <div class="vo-meter-text"><span><strong>72 %</strong> заряд</span><span>вистачить до <strong>23:40</strong></span></div>
+</div>
+```
+
+## Timeline — доба
+
+24 години, кілька рядів на одній шкалі: план, факт, події. Відрізок — `vo-span` з `style="--from: 6; --to: 9.5"` у годинах.
+
+| Клас | Що |
+| --- | --- |
+| `vo-span-on` | є (суцільний `ok`) |
+| `vo-span-off` | нема (тло `bg` з рамкою `field-line`: «темне вікно») |
+| `vo-span-plan` | за планом (штрихування `warn`) |
+| `vo-span-alert` | тривога (суцільний `danger`) |
+| без відрізка | даних нема (доріжка `surface-raised`) |
+
+`vo-timeline-today` з `style="--now: 16.67"` малює «зараз» вертикальною лінією `ink`. Вісь годин — `vo-timeline-axis`. Під графіком — `vo-legend`. Для читачів екрана — опис інтервалів словами в `figcaption class="vo-sr"`, кожен відрізок має `title`. На телефоні (до 480 px) підписи рядів стають над доріжкою.
+
+```html
+<figure class="vo-timeline vo-timeline-today" style="--now: 16.67">
+  <figcaption class="vo-sr">Сьогодні за графіком без світла 18:00–21:00; насправді без світла 06:04–09:20.</figcaption>
+  <div class="vo-timeline-row"><span class="vo-timeline-label">Графік</span>
+    <div class="vo-timeline-track"><span class="vo-span vo-span-plan" style="--from: 18; --to: 21" title="За графіком без світла 18:00–21:00"></span></div></div>
+  <div class="vo-timeline-row"><span class="vo-timeline-label">Насправді</span>
+    <div class="vo-timeline-track"><span class="vo-span vo-span-off" style="--from: 6.07; --to: 9.33" title="Без світла 06:04–09:20"></span></div></div>
+  <div class="vo-timeline-axis"><span></span><ol aria-hidden="true"><li>0</li><li>6</li><li>12</li><li>18</li><li>24</li></ol></div>
+</figure>
+```
+
+## Bars — план і факт по днях
+
+`vo-bars` з `style="--max: 12"`, у кожного `vo-bars-item` — `--plan` і `--fact` у тих самих одиницях. План — штрихування `warn`, факт — суцільний `ink-muted`. Під стовпчиками день і значення факту. Опис словами — у `figcaption class="vo-sr"`, сам графік `aria-hidden`.
+
+## Legend і vo-sr
+
+`vo-legend` — список зразків (`vo-span` 16×12) з підписами. `vo-sr` — візуально прихований текст для читачів екрана.
