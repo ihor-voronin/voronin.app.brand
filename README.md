@@ -22,6 +22,7 @@
 | `docs/specimen.html` | усі компоненти на одній сторінці з перемикачем сервісів; розмітка без React, як у серверних шаблонах |
 | `css/fonts.css` | Onest, JetBrains Mono і Roboto 500 з власних файлів `assets/fonts/` (fontsource woff2, OFL); Google Fonts не підключаємо |
 | `assets/fonts/<face>/` | woff2 (кирилиця й латиниця) і ліцензія `OFL.txt` кожного шрифту |
+| `components/consent.js` | банер згоди на cookies аналітики: вантажить Google Analytics 4 лише після «Дозволити аналітику», вибір на всіх сайтах voronin.app рік |
 | `components/voronin.js` | компоненти React 18 як `window.Voronin`: Mark, Button, ProviderButton, Notice, ServiceBadge, MethodRow, LoginCard, SiteFooter, SiteHeader, Section, SectionNav, Field, Checkbox, Radio, Switch, Tag, OwnerTag, Status, Rows, Row, Card, Tabs, Dialog, EmptyState, Avatar, Spinner, Toast; типи в `components/index.d.ts` |
 | `assets/logos/` | логотип, напис, одноколірна монограма (SVG; варіанти `-light` лише для друку й чужого світлого тла) |
 | `assets/icons/` | іконка IV (voronin.app, id), favicon 16/32, PNG 192/512/180, аватар Telegram 640×640 і маска обрізання, `site.webmanifest` |

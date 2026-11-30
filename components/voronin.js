@@ -156,26 +156,29 @@
         "Входячи, ви погоджуєтесь з ",
         h("a", { href: props.termsHref || "https://voronin.app/terms" }, "умовами"),
         " і ",
-        h("a", { href: props.privacyHref || "https://voronin.app/privacy" }, "політикою конфіденційності"),
+        h("a", { href: props.privacyHref || "https://id.voronin.app/privacy" }, "політикою конфіденційності"),
         "."));
   }
 
   function SiteFooter(props) {
     var year = props.year || new Date().getFullYear();
+    /* consent: true on sites with analytics (consent.js) adds «Налаштування cookies», which reopens the banner. */
+    var cookies = props.consent ? h("button", { key: "c", type: "button", className: "vo-footer-btn", "data-consent-open": "" }, "Налаштування cookies") : null;
     if (props.variant === "signature") {
       return h("footer", { className: cx("vo-footer", "vo-footer-sig", props.className) },
         h("a", { href: "https://voronin.app", className: "vo-footer-sig-link" },
-          h(Mark, { variant: "icon", size: 16, title: "" }), h("span", null, "частина voronin.app")));
+          h(Mark, { variant: "icon", size: 16, title: "" }), h("span", null, "частина voronin.app")),
+        cookies);
     }
     var links = props.links || [
       { label: "Акаунт", href: "https://id.voronin.app/account" },
-      { label: "Конфіденційність", href: "https://voronin.app/privacy" }
+      { label: "Конфіденційність", href: "https://id.voronin.app/privacy" }
     ];
     return h("footer", { className: cx("vo-footer", props.className) },
       h("a", { href: "https://voronin.app", className: "vo-footer-home" }, h(Mark, { variant: "icon", size: 20, title: "" }), h("span", null, "voronin.app")),
       h("nav", { className: "vo-footer-links", "aria-label": "Посилання voronin.app" }, links.map(function (l) {
         return h("a", { key: l.href, href: l.href }, l.label);
-      })),
+      }), cookies),
       h("span", { className: "vo-footer-owner" }, "© " + year + " " + (props.owner || "Ігор Воронін")));
   }
 

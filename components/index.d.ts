@@ -14,7 +14,7 @@ export interface MethodRowProps { provider: 'google' | 'telegram'; linked?: bool
 export declare function MethodRow(props: MethodRowProps): React.ReactElement;
 export interface LoginCardProps { service?: ServiceBadgeProps; providers?: Array<'google' | 'telegram'>; onSelect?: (provider: 'google' | 'telegram') => void; error?: { title: string; text?: React.ReactNode }; title?: string; lead?: string; termsHref?: string; privacyHref?: string; className?: string }
 export declare function LoginCard(props: LoginCardProps): React.ReactElement;
-export interface SiteFooterProps { variant?: 'full' | 'signature'; links?: Array<{ label: string; href: string }>; owner?: string; year?: number; className?: string }
+export interface SiteFooterProps { variant?: 'full' | 'signature'; consent?: boolean; links?: Array<{ label: string; href: string }>; owner?: string; year?: number; className?: string }
 export declare function SiteFooter(props: SiteFooterProps): React.ReactElement;
 /* UI kit: classes in css/components.css («UI kit»); docs in docs/components/. */
 export interface SiteHeaderProps { name?: string; domain?: string; mark?: string | React.ReactElement; homeHref?: string; links?: Array<{ label: string; href: string; current?: boolean }>; navLabel?: string; end?: React.ReactNode; sticky?: boolean; className?: string }

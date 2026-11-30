@@ -1,6 +1,6 @@
 # stats.voronin.app — Панель
 
-Закрита панель власника: стан сервісів, ресурси VPS у реальному часі, споживання кожного проєкту, аналітика сайтів, помилки. Збирає її окремий агент за брифом `MY_stuff/stats-voronin-app-brief.md` (Grafana, VictoriaMetrics, Umami, GlitchTip). Бачать лише адміністратори, вхід через id.voronin.app.
+Закрита панель власника: стан сервісів, ресурси VPS у реальному часі, споживання кожного проєкту, аналітика сайтів, помилки. Збирає її окремий агент за брифом `MY_stuff/stats-voronin-app-brief.md` (Grafana, VictoriaMetrics; аналітика сайтів — Google Analytics 4, помилки — Sentry, `docs/guide/analytics.md`). Бачать лише адміністратори, вхід через id.voronin.app.
 
 | | |
 | --- | --- |

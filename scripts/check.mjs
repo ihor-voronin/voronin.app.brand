@@ -13,6 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 
 new Script(readFileSync(join(root, "components/voronin.js"), "utf8"), { filename: "components/voronin.js" });
+new Script(readFileSync(join(root, "components/consent.js"), "utf8"), { filename: "components/consent.js" });
 JSON.parse(readFileSync(join(root, "assets/icons/site.webmanifest"), "utf8"));
 
 for (const dir of ["assets/logos", "assets/icons", "assets/providers", ...readdirSync(join(root, "assets/projects")).map((p) => "assets/projects/" + p)]) {
