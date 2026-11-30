@@ -1,9 +1,16 @@
-/* dnd.voronin.app: accent of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */
+/* dnd.voronin.app: Лист персонажа, a project of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */
 
-:root, [data-theme="dark"] {
+:root, [data-project="dnd"] {
   --accent: #c2323d;
   --accent-text: #f47c84;
   --on-accent: #ffffff;
   --accent-soft: #3a1c22;
+  --accent-2: #d1a654;
+  --accent-2-soft: #3a3020;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
   --font-display: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --display-weight: 700;
+  --display-tracking: 0;
 }

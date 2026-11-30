@@ -41,7 +41,7 @@ const colors = tokens.color.tokens;
 colors.forEach((t) => check(t.name));
 const shadows = tokens.shadow?.tokens ?? [];
 shadows.forEach((t) => check(t.name));
-const flat = ["spacing", "radius", "size"].flatMap((k) => tokens[k]?.tokens ?? []);
+const flat = ["spacing", "radius", "size", "font"].flatMap((k) => tokens[k]?.tokens ?? []);
 flat.forEach((t) => check(t.name));
 
 const lines = [];
@@ -86,26 +86,36 @@ for (const group of tokens.type.groups) {
 }
 const css = lines.join("\n") + "\n";
 
-// One override file per project of the family: only the accent tokens and the display face.
+// One override file per project of the family: accent colours, shape (radii), the display face and its style.
 const outputs = [["css/tokens.css", css]];
 const family = JSON.parse(readFileSync(join(root, "tokens/projects.json"), "utf8"));
-const ACCENT_TOKENS = ["accent", "accent-text", "on-accent", "accent-soft"];
+const ACCENT_TOKENS = ["accent", "accent-text", "on-accent", "accent-soft", "accent-2", "accent-2-soft"];
+const SHAPE_TOKENS = ["radius-sm", "radius-md", "radius-lg"];
+const STYLE_TOKENS = ["display-weight", "display-tracking"];
+const only = (slug, what, names, allowed) => {
+  for (const n of names) if (!allowed.includes(n)) throw new Error(`${slug}: ${what} may set only ${allowed.join(", ")}, not ${n}`);
+};
+const FONT_URL = /^https:\/\/fonts\.googleapis\.com\/css2\?[^"'()\s]+$/;
 for (const p of family.projects) {
-  const names = Object.keys(p.colors);
-  if (!names.length && !p.display) continue;
-  for (const n of names) if (!ACCENT_TOKENS.includes(n)) throw new Error(`${p.slug}: may override only ${ACCENT_TOKENS.join(", ")}, not ${n}`);
-  const pick = (v, theme) => (typeof v === "string" ? v : v[theme] ?? v[primary]);
-  const decl = (theme) => names.map((n) => `  ${cssName(n)}: ${pick(p.colors[n], theme)};`);
-  const pl = [`/* ${p.host}: accent of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */`, ""];
-  pl.push(`:root, [data-theme="${primary}"] {`, ...decl(primary));
-  if (p.display) pl.push(`  --font-display: ${p.display};`);
-  pl.push("}");
-  for (const theme of others) {
-    if (!names.length) break;
-    pl.push("", `@media (prefers-color-scheme: ${theme}) {`, `  :root:not([data-theme="${primary}"]) {`, ...decl(theme).map((l) => "  " + l), "  }", "}");
-    pl.push(`[data-theme="${theme}"] {`, ...decl(theme), "}");
-  }
+  const colors = p.colors ?? {}, shape = p.shape ?? {}, style = p.displayStyle ?? {};
+  only(p.slug, "colors", Object.keys(colors), ACCENT_TOKENS);
+  only(p.slug, "shape", Object.keys(shape), SHAPE_TOKENS);
+  only(p.slug, "displayStyle", Object.keys(style), STYLE_TOKENS);
+  const decl = [
+    ...Object.entries(colors).map(([n, v]) => `  ${cssName(n)}: ${v};`),
+    ...Object.entries(shape).map(([n, v]) => `  ${cssName(n)}: ${v};`),
+    ...(p.display ? [`  --font-display: ${p.display};`] : []),
+    ...Object.entries(style).map(([n, v]) => `  ${cssName(n)}: ${v};`),
+  ];
+  if (!decl.length) continue;
+  const pl = [`/* ${p.host}: ${p.name}, a project of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */`, ""];
+  pl.push(`:root, [data-project="${p.slug}"] {`, ...decl, "}");
   outputs.push([`css/projects/${p.slug}.css`, pl.join("\n") + "\n"]);
+  if (p.fonts) {
+    if (!FONT_URL.test(p.fonts)) throw new Error(`${p.slug}: fonts must be a fonts.googleapis.com/css2 URL`);
+    outputs.push([`css/projects/${p.slug}-fonts.css`,
+      `/* ${p.host}: display face from Google Fonts. Generated from tokens/projects.json. Prefer self-hosting in production (@fontsource). */\n@import url("${p.fonts}");\n`]);
+  }
 }
 
 for (const [path, text] of outputs) {

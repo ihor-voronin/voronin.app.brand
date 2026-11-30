@@ -2,6 +2,7 @@
 //   - components/voronin.js compiles;
 //   - every SVG is one balanced <svg> element;
 //   - every file the docs name (`assets/...`, `css/...`, `components/...`) exists;
+//   - every vo-* class used in the docs, the specimen and the React components is defined in css/components.css;
 //   - the colour pairs the brand book promises keep their WCAG contrast in every theme.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -32,12 +33,28 @@ for (const dir of ["assets/logos", "assets/icons", ...readdirSync(join(root, "as
   }
 }
 
-const docs = ["README.md", "docs/brand-book.md", ...readdirSync(join(root, "docs/components")).map((f) => "docs/components/" + f)];
+const docs = ["README.md", "docs/brand-book.md", "docs/family.md", ...readdirSync(join(root, "docs/components")).map((f) => "docs/components/" + f)];
 for (const doc of docs) {
   const text = readFileSync(join(root, doc), "utf8");
   for (const m of text.matchAll(/`((?:assets|css|components|tokens|scripts)\/[^`*\s]+)`/g)) {
     if (m[1].includes("<")) continue; // a pattern such as css/projects/<slug>.css
     if (!existsSync(join(root, m[1]))) errors.push(`${doc}: names ${m[1]}, which does not exist`);
+  }
+}
+
+// Classes: what the docs, the specimen and voronin.js write must exist in components.css (generated .vo-text-* in tokens.css).
+const styles = readFileSync(join(root, "css/components.css"), "utf8") + readFileSync(join(root, "css/tokens.css"), "utf8");
+const defined = new Set([...styles.matchAll(/\.(vo-[a-z0-9-]+)/g)].map((m) => m[1]));
+const users = [...docs, "docs/specimen.html", "components/voronin.js"];
+let classes = 0;
+for (const file of users) {
+  const text = readFileSync(join(root, file), "utf8");
+  for (const m of text.matchAll(/class(?:Name)?[=:]\s*"([^"]+)"|cx\(([^)]*)\)/g)) {
+    for (const c of (m[1] ?? m[2]).match(/vo-[a-z0-9-]+/g) ?? []) {
+      if (c.endsWith("-")) continue; // a prefix built in code, such as "vo-btn-" + variant
+      classes++;
+      if (!defined.has(c)) errors.push(`${file}: class ${c} is not defined in css/components.css`);
+    }
   }
 }
 
@@ -65,6 +82,9 @@ const pairs = [
   ...SURFACES.map((bg) => ["accent-text", bg, 4.5]),
   ["ink-muted", "accent-soft", 4.5],
   ["accent-text", "accent-soft", 4.5],
+  ...SURFACES.map((bg) => ["accent-2", bg, 4.5]),
+  ["accent-2", "accent-2-soft", 4.5],
+  ["ink", "accent-soft", 4.5], ["ink", "accent-2-soft", 4.5],
   ["on-accent", "accent", 4.5],
   ["danger", "danger-soft", 4.5], ["ok", "ok-soft", 4.5], ["warn", "warn-soft", 4.5],
   ["idp-ink", "idp-bg", 4.5],
@@ -93,4 +113,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`ok: ${checked} contrast pairs, SVGs, doc links, components compile.`);
+console.log(`ok: ${checked} contrast pairs, ${classes} class uses, SVGs, doc links, components compile.`);
