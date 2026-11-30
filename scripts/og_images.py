@@ -23,6 +23,7 @@ TAGLINES = {
     "homebrew": (None, "Свої класи, закляття й предмети для D&D 5e.", None),
     "lol": (None, "Статистика Arena для своєї компанії.", None),
     "media": (None, "Файли через Telegram-бота, перегляд у вебі.", None),
+    "home": (None, "Чи є світло вдома, графік відключень, заряд EcoFlow і тривоги.", None),
 }
 
 PAGE = """<!doctype html><html lang="uk"><head><meta charset="utf-8">

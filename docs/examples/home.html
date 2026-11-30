@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c111b">
+<title>Зараз · Дім</title>
+<!-- Example of home.voronin.app built from the brand's vo-* classes, server-rendered (no JS needed).
+     The main screen «Зараз», plus the day and week blocks of «Графік» and «Тиждень». Plan: docs/projects/home.md. -->
+<link rel="icon" href="../../assets/projects/home/favicon-32.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/projects/home.css">
+</head>
+<body>
+<header class="vo-header vo-header-sticky">
+  <a class="vo-header-brand" href="#">
+    <img src="../../assets/projects/home/icon.svg" alt="" width="28" height="28">
+    <span class="vo-header-name">home</span><span class="vo-header-domain">.voronin.app</span>
+  </a>
+  <nav class="vo-nav" aria-label="Розділи">
+    <a href="#now" aria-current="page">Зараз</a>
+    <a href="#day">Графік</a>
+    <a href="#week">Тиждень</a>
+    <a href="#alerts">Тривоги</a>
+  </nav>
+  <div class="vo-header-end"><span class="vo-avatar" role="img" aria-label="Ігор">І</span></div>
+</header>
+
+<main class="vo-page vo-stack-lg vo-stack" style="max-width:720px">
+  <!-- 1. The answer: is there light, since when, what's next -->
+  <section class="vo-state vo-state-on" id="now" aria-labelledby="state-h" aria-live="polite">
+    <h1 class="vo-state-word" id="state-h">Світло є</h1>
+    <p class="vo-state-since">з 14:20, вже 3 год 05 хв</p>
+    <div class="vo-state-next">
+      <span class="vo-countdown-label">вимкнуть о 18:00, за графіком</span>
+      <span class="vo-countdown vo-countdown-lg">через 1 год 20 хв</span>
+    </div>
+  </section>
+
+  <!-- Other states, as they look (only one is on the page at a time) -->
+  <section class="vo-state vo-state-soon" aria-label="Приклад стану: скоро вимкнуть">
+    <p class="vo-state-word">Скоро вимкнуть</p>
+    <p class="vo-state-since">о 18:00, за графіком. Зарядити телефон, не сідати в ліфт.</p>
+    <div class="vo-state-next"><span class="vo-countdown-label">залишилось</span><span class="vo-countdown vo-countdown-lg">14 хв</span></div>
+  </section>
+  <section class="vo-state vo-state-off" aria-label="Приклад стану: світла нема">
+    <p class="vo-state-word">Світла нема</p>
+    <p class="vo-state-since">з 18:02, вже 1 год 40 хв</p>
+    <div class="vo-state-next"><span class="vo-countdown-label">дадуть о 21:00, за графіком</span><span class="vo-countdown vo-countdown-lg">через 1 год 18 хв</span></div>
+  </section>
+  <section class="vo-state vo-state-off" aria-label="Приклад стану: аварійне">
+    <p class="vo-state-word">Світла нема</p>
+    <p class="vo-state-since">з 09:12, графіка нема: аварійне відключення. Коли дадуть, невідомо.</p>
+  </section>
+  <section class="vo-state vo-state-alert" aria-label="Приклад стану: тривога">
+    <p class="vo-state-word">Тривога</p>
+    <p class="vo-state-since">Дніпро, з 20:31. Йди в укриття.</p>
+  </section>
+  <section class="vo-state vo-state-unknown" aria-label="Приклад стану: невідомо">
+    <p class="vo-state-word">Не знаємо</p>
+    <p class="vo-state-since">Датчик удома мовчить з 13:50. Останнє, що бачили: світло було.</p>
+  </section>
+
+  <!-- 2. EcoFlow (owner sees numbers; others see the sentence) -->
+  <section class="vo-card vo-stack" aria-labelledby="eco-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="eco-h">EcoFlow</h2><span class="vo-status vo-status-ok">на зв'язку</span></div>
+    <div class="vo-meter vo-meter-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Заряд EcoFlow" style="--value: 72%">
+      <div class="vo-meter-bar"></div>
+      <div class="vo-meter-text"><span><strong>72 %</strong> заряд</span><span>вистачить до <strong>23:40</strong>, світло дадуть о 21:00</span></div>
+    </div>
+    <dl class="vo-stats">
+      <div class="vo-stat"><dt class="vo-stat-label">споживання</dt><dd class="vo-stat-value">180 Вт</dd></div>
+      <div class="vo-stat"><dt class="vo-stat-label">роботи лишилось</dt><dd class="vo-stat-value">4 год 10 хв</dd></div>
+      <div class="vo-stat"><dt class="vo-stat-label">заряджання</dt><dd class="vo-stat-value">—</dd></div>
+    </dl>
+  </section>
+
+  <!-- 3. Today -->
+  <section class="vo-card vo-stack" id="day" aria-labelledby="day-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="day-h">Сьогодні</h2><span class="vo-tag vo-tag-quiet">черга 3.1</span></div>
+    <figure class="vo-timeline vo-timeline-today" style="--now: 16.67">
+      <figcaption class="vo-sr">Понеділок, 30 листопада: за графіком без світла 06:00–09:00 і 18:00–21:00; насправді без світла 06:04–09:20; тривога 20:31–21:10.</figcaption>
+      <div class="vo-timeline-row"><span class="vo-timeline-label">Графік</span>
+        <div class="vo-timeline-track"><span class="vo-span vo-span-plan" style="--from: 6; --to: 9" title="За графіком без світла 06:00–09:00"></span><span class="vo-span vo-span-plan" style="--from: 18; --to: 21" title="За графіком без світла 18:00–21:00"></span></div></div>
+      <div class="vo-timeline-row"><span class="vo-timeline-label">Насправді</span>
+        <div class="vo-timeline-track"><span class="vo-span vo-span-on" style="--from: 0; --to: 6.07"></span><span class="vo-span vo-span-off" style="--from: 6.07; --to: 9.33" title="Без світла 06:04–09:20"></span><span class="vo-span vo-span-on" style="--from: 9.33; --to: 16.67"></span></div></div>
+      <div class="vo-timeline-row"><span class="vo-timeline-label">Тривоги</span>
+        <div class="vo-timeline-track"><span class="vo-span vo-span-alert" style="--from: 1.2; --to: 2.05" title="Тривога 01:12–02:03"></span></div></div>
+      <div class="vo-timeline-axis"><span></span><ol aria-hidden="true"><li>0</li><li>3</li><li>6</li><li>9</li><li>12</li><li>15</li><li>18</li><li>21</li><li>24</li></ol></div>
+    </figure>
+    <ul class="vo-legend">
+      <li><span class="vo-span vo-span-on"></span>світло є</li>
+      <li><span class="vo-span vo-span-off"></span>світла нема</li>
+      <li><span class="vo-span vo-span-plan"></span>вимкнення за графіком</li>
+      <li><span class="vo-span vo-span-alert"></span>тривога</li>
+    </ul>
+  </section>
+
+  <!-- 4. Week: fact vs plan -->
+  <section class="vo-card vo-stack" id="week" aria-labelledby="week-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="week-h">Цей тиждень без світла</h2></div>
+    <dl class="vo-stats">
+      <div class="vo-stat"><dt class="vo-stat-label">насправді</dt><dd class="vo-stat-value">31 год</dd></div>
+      <div class="vo-stat"><dt class="vo-stat-label">за графіком</dt><dd class="vo-stat-value">27 год</dd></div>
+      <div class="vo-stat"><dt class="vo-stat-label">понад графік</dt><dd class="vo-stat-value">+4 год</dd></div>
+    </dl>
+    <figure class="vo-bars" style="--max: 12">
+      <figcaption class="vo-sr">Години без світла по днях, насправді й за графіком: Пн 6,3 і 6; Вт 4 і 4; Ср 7,5 і 6; Чт 3 і 3; Пт 5,2 і 4; Сб 5 і 4; Нд —.</figcaption>
+      <ol class="vo-bars-list" aria-hidden="true">
+        <li class="vo-bars-item" style="--plan: 6; --fact: 6.3"><span class="vo-bars-plot"><span class="vo-bar vo-bar-plan"></span><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">Пн</span><span class="vo-bars-value">6,3</span></li>
+        <li class="vo-bars-item" style="--plan: 4; --fact: 4"><span class="vo-bars-plot"><span class="vo-bar vo-bar-plan"></span><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">Вт</span><span class="vo-bars-value">4</span></li>
+        <li class="vo-bars-item" style="--plan: 6; --fact: 7.5"><span class="vo-bars-plot"><span class="vo-bar vo-bar-plan"></span><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">Ср</span><span class="vo-bars-value">7,5</span></li>
+        <li class="vo-bars-item" style="--plan: 3; --fact: 3"><span class="vo-bars-plot"><span class="vo-bar vo-bar-plan"></span><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">Чт</span><span class="vo-bars-value">3</span></li>
+        <li class="vo-bars-item" style="--plan: 4; --fact: 5.2"><span class="vo-bars-plot"><span class="vo-bar vo-bar-plan"></span><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">Пт</span><span class="vo-bars-value">5,2</span></li>
+        <li class="vo-bars-item" style="--plan: 4; --fact: 5"><span class="vo-bars-plot"><span class="vo-bar vo-bar-plan"></span><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">Сб</span><span class="vo-bars-value">5</span></li>
+        <li class="vo-bars-item" style="--plan: 0; --fact: 0"><span class="vo-bars-plot"><span class="vo-bar vo-bar-plan"></span><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">Нд</span><span class="vo-bars-value">—</span></li>
+      </ol>
+    </figure>
+    <ul class="vo-legend">
+      <li><span class="vo-span vo-span-plan"></span>за графіком</li>
+      <li><span class="vo-span" style="background: var(--ink-muted)"></span>насправді</li>
+    </ul>
+  </section>
+
+  <!-- 5. Alerts now -->
+  <section class="vo-card vo-stack" id="alerts" aria-labelledby="alerts-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="alerts-h">Тривоги</h2><span class="vo-status vo-status-ok">зараз тихо</span></div>
+    <ul class="vo-rows" aria-label="Сьогодні">
+      <li class="vo-row"><span class="vo-row-main"><span class="vo-row-title">Дніпро</span><span class="vo-row-detail">01:12–02:03, 51 хв</span></span><span class="vo-row-end"><span class="vo-tag vo-tag-quiet">громада</span></span></li>
+      <li class="vo-row"><span class="vo-row-main"><span class="vo-row-title">Дніпропетровська область</span><span class="vo-row-detail">00:58–02:10, 1 год 12 хв</span></span><span class="vo-row-end"><span class="vo-tag vo-tag-quiet">область</span></span></li>
+    </ul>
+  </section>
+
+  <!-- 6. Owner only -->
+  <section class="vo-card vo-card-owner vo-stack" aria-labelledby="src-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="src-h">Джерела</h2><span class="vo-tag vo-tag-owner">лише власник</span></div>
+    <ul class="vo-rows" aria-label="Джерела даних">
+      <li class="vo-row"><span class="vo-row-main"><span class="vo-row-title">EcoFlow</span><span class="vo-row-detail">оновлено 12 с тому</span></span><span class="vo-row-end"><span class="vo-status vo-status-ok">працює</span></span></li>
+      <li class="vo-row"><span class="vo-row-main"><span class="vo-row-title">DTEK Дніпро</span><span class="vo-row-detail">cookies протухли 2 год тому</span></span><span class="vo-row-end"><span class="vo-status vo-status-danger">не працює</span><a class="vo-link" href="#">Вставити нові</a></span></li>
+      <li class="vo-row"><span class="vo-row-main"><span class="vo-row-title">alerts.in.ua</span><span class="vo-row-detail">оновлено 8 с тому</span></span><span class="vo-row-end"><span class="vo-status vo-status-ok">працює</span></span></li>
+    </ul>
+  </section>
+</main>
+<footer class="vo-footer vo-footer-sig"><a class="vo-footer-sig-link" href="https://voronin.app"><img src="../../assets/icons/favicon-16.svg" alt="" width="16" height="16"><span>частина voronin.app</span></a></footer>
+</body>
+</html>

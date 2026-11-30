@@ -46,6 +46,13 @@ PROJECTS = {
         "glyph16": lambda a: f'<rect x="2.75" y="3.75" width="10.5" height="8.5" fill="none" stroke="{FROST}" stroke-width="1.5"/>'
                              f'<polygon points="3.5,11.5 6.6,7.6 8.7,10 9.9,8.8 12.5,11.5" fill="{a}"/><rect x="9.6" y="5" width="1.6" height="1.6" fill="{a}"/>',
     },
+    "home": {
+        "accent": "#7aa7ff",
+        "glyph": lambda a: f'<path d="M156 362V236L256 150L356 236V362Z" fill="none" stroke="{FROST}" stroke-width="44" stroke-linejoin="miter"/>'
+                           f'<rect x="224" y="262" width="64" height="64" fill="{a}"/>',
+        "glyph16": lambda a: f'<path d="M3.25 13V8.3L8 4.2L12.75 8.3V13Z" fill="none" stroke="{FROST}" stroke-width="1.5" stroke-linejoin="miter"/>'
+                             f'<rect x="6.8" y="8.6" width="2.4" height="2.4" fill="{a}"/>',
+    },
 }
 
 

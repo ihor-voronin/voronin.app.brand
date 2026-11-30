@@ -1,0 +1,11 @@
+/* home.voronin.app: Дім, a project of the voronin.app family. Load after tokens.css. Generated from tokens/projects.json. */
+
+:root, [data-project="home"] {
+  --accent: #7aa7ff;
+  --accent-text: #7aa7ff;
+  --on-accent: #0a1a33;
+  --accent-soft: #172540;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
