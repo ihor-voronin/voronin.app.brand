@@ -36,4 +36,4 @@
 
 ## Аналітика
 
-Перегляди і події `entry_create` (`kind`), `entry_publish` (`kind`), `library_add`. Питання: що створюють найчастіше і чи доходять до публікації. Google Analytics 4 лише після згоди: `consent.js` і «Налаштування cookies» у футері (`docs/components/Consent.md`); помилки — Sentry.
+Перегляди (каталог — `/catalog` «Каталог», без фільтрів і запиту) і події `entry_create` (`kind`), `entry_publish` (`kind`), `library_add`, `catalog_search` (лише `kind`, без тексту пошуку). Питання: що створюють найчастіше, чи доходять до публікації і які типи шукають у каталозі. Google Analytics 4 лише після згоди: `consent.js` і «Налаштування cookies» у футері (`docs/components/Consent.md`); помилки — Sentry.
