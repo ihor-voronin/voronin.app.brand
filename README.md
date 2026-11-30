@@ -25,6 +25,7 @@
 | `assets/logos/` | логотип, напис, одноколірна монограма (SVG; варіанти `-light` лише для друку й чужого світлого тла) |
 | `assets/icons/` | іконка IV (voronin.app, id), favicon 16/32, PNG 192/512/180, аватар Telegram 640×640 і маска обрізання, `site.webmanifest` |
 | `assets/projects/<slug>/` | те саме для кожного проєкту: `icon.svg`, `icon-square.svg`, favicon 16/32, PNG 192/512/180, аватар Telegram, превʼю посилань `og.png` 1200×630 |
+| `assets/icons/service*.svg` | нейтральний знак сервісу, якого ще немає в `tokens/projects.json` |
 | `assets/providers/` | офіційні знаки Google, Telegram, Discord для входу й сторінки акаунта |
 | `scripts/og_images.py` | малює `og.png` (`assets/icons/` і кожного проєкту) з токенів і знака через headless Edge/Chromium |
 

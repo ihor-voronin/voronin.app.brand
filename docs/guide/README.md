@@ -12,7 +12,7 @@
 | [seo.md](seo.md) | індексація, заголовки, описи, превʼю посилань, sitemap, структуровані дані |
 | [analytics.md](analytics.md) | що міряємо, чим, що не збираємо ніколи, назви подій |
 
-Окремо для кожного сервісу — `docs/projects/`: [voronin.app](../projects/voronin.md), [id](../projects/id.md), [dnd](../projects/dnd.md), [homebrew](../projects/homebrew.md), [lol](../projects/lol.md), [media](../projects/media.md), [home](../projects/home.md). Там тон, фон, свої елементи, SEO й аналітика саме цього сервісу.
+Окремо для кожного сервісу — `docs/projects/`: [voronin.app](../projects/voronin.md), [id](../projects/id.md), [dnd](../projects/dnd.md), [homebrew](../projects/homebrew.md), [lol](../projects/lol.md), [media](../projects/media.md), [home](../projects/home.md), [stats](../projects/stats.md). Там тон, фон, свої елементи, SEO й аналітика саме цього сервісу.
 
 ## Десять загальних правил
 
