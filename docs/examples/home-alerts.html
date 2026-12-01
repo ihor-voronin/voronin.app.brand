@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c111b">
+<title>Тривоги · Дім</title>
+<!-- Example of the «Тривоги» page of home.voronin.app during an alert (owner's view), from the brand's vo-* classes.
+     Server-rendered; the 20 s fragment refresh replaces the state card. Plan: docs/projects/home.md, «Тривоги». -->
+<link rel="icon" href="../../assets/projects/home/favicon-32.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/projects/home.css">
+</head>
+<body>
+<header class="vo-header vo-header-sticky">
+  <a class="vo-header-brand" href="#">
+    <img src="../../assets/projects/home/icon.svg" alt="" width="28" height="28">
+    <span class="vo-header-name">home</span><span class="vo-header-domain">.voronin.app</span>
+  </a>
+  <nav class="vo-nav" aria-label="Розділи">
+    <a href="home.html">Зараз</a>
+    <a href="home.html#day">Графік</a>
+    <a href="#" aria-current="page">Тривоги</a>
+    <a href="home.html#week">Тиждень</a>
+  </nav>
+  <div class="vo-header-end"><span class="vo-avatar" role="img" aria-label="Ігор">І</span></div>
+</header>
+
+<main class="vo-page vo-stack-lg vo-stack" style="max-width:720px">
+  <!-- 1. Country-wide signals: only while one is active -->
+  <ul class="vo-tags" aria-label="По країні">
+    <li class="vo-tags-label" aria-hidden="true">По країні</li>
+    <li><span class="vo-tag vo-tag-warn">Зліт МіГ-31К</span></li>
+    <li><span class="vo-tag vo-tag-warn">Загроза балістики</span></li>
+  </ul>
+
+  <!-- 2. State: the alert in Dnipro -->
+  <section class="vo-state vo-state-alert" aria-labelledby="state-h" aria-live="polite">
+    <h1 class="vo-state-word" id="state-h">Тривога</h1>
+    <p class="vo-state-since">у Дніпрі з 13:56. Йди в укриття.</p>
+    <ul class="vo-tags">
+      <li><span class="vo-tag vo-tag-danger">Ракетна загроза · червоний рівень</span></li>
+      <li><span class="vo-tag vo-tag-quiet">увесь район</span></li>
+    </ul>
+    <div class="vo-state-next"><span class="vo-countdown-label">триває</span><span class="vo-countdown vo-countdown-lg">25 хв</span></div>
+    <div class="vo-meter vo-meter-danger" role="meter" aria-valuemin="0" aria-valuemax="96" aria-valuenow="25" aria-valuetext="25 хв; зазвичай 31 хв" aria-label="Тривалість тривоги" style="--value: 26%">
+      <div class="vo-meter-bar"><span class="vo-meter-mark" style="--at: 32%"></span><span class="vo-meter-mark" style="--at: 67%"></span></div>
+      <div class="vo-meter-text"><span>зазвичай <strong>~31 хв</strong>, кожна четверта — довше <strong>1 год 4 хв</strong></span><span>за 90 днів · оновлено о 14:14</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Day: yesterday and today on one scale -->
+  <section class="vo-card vo-stack" aria-labelledby="day-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="day-h">Доба</h2></div>
+    <figure class="vo-timeline vo-timeline-today" style="--now: 14.25">
+      <figcaption class="vo-sr">Вчора тривоги 01:12–02:03 і 19:40–21:05; сьогодні 06:30–07:42 і з 13:56 досі.</figcaption>
+      <div class="vo-timeline-row vo-timeline-past"><span class="vo-timeline-label">Вчора</span>
+        <div class="vo-timeline-track"><span class="vo-span vo-span-alert" style="--from: 1.2; --to: 2.05" title="Тривога 01:12–02:03"></span><span class="vo-span vo-span-alert" style="--from: 19.67; --to: 21.08" title="Тривога 19:40–21:05"></span></div></div>
+      <div class="vo-timeline-row"><span class="vo-timeline-label">Сьогодні</span>
+        <div class="vo-timeline-track"><span class="vo-span vo-span-alert" style="--from: 6.5; --to: 7.7" title="Тривога 06:30–07:42"></span><span class="vo-span vo-span-alert" style="--from: 13.93; --to: 14.25" title="Тривога з 13:56"></span></div></div>
+      <div class="vo-timeline-axis"><span></span><ol aria-hidden="true"><li>0</li><li>6</li><li>12</li><li>18</li><li>24</li></ol></div>
+    </figure>
+  </section>
+
+  <!-- 4. Numbers (owner and mom) -->
+  <section class="vo-card vo-stack" aria-labelledby="sum-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="sum-h">Скільки часу під тривогою</h2></div>
+    <div class="vo-table-wrap">
+      <table class="vo-table">
+        <thead><tr><th>Період</th><th class="vo-num">Частка</th><th class="vo-num">Разом</th><th class="vo-num">Тривог</th><th class="vo-num">Найдовша</th><th class="vo-num">Середня</th></tr></thead>
+        <tbody>
+          <tr><td>Сьогодні</td><td class="vo-num"><strong>10,1 %</strong></td><td class="vo-num">1 год 37 хв</td><td class="vo-num">2</td><td class="vo-num">1 год 12 хв</td><td class="vo-num">49 хв</td></tr>
+          <tr><td>24 год</td><td class="vo-num"><strong>11,3 %</strong></td><td class="vo-num">2 год 42 хв</td><td class="vo-num">3</td><td class="vo-num">1 год 25 хв</td><td class="vo-num">54 хв</td></tr>
+          <tr><td>7 днів</td><td class="vo-num"><strong>11,4 %</strong></td><td class="vo-num">19 год 11 хв</td><td class="vo-num">33</td><td class="vo-num">2 год 28 хв</td><td class="vo-num">35 хв</td></tr>
+          <tr><td>Листопад</td><td class="vo-num"><strong>10,3 %</strong></td><td class="vo-num">3 дн 2 год</td><td class="vo-num">96</td><td class="vo-num">4 год 2 хв</td><td class="vo-num">46 хв</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="vo-bars vo-bars-month" style="--max: 11; --avg: 2.62">
+      <div class="vo-bars-head"><span class="vo-bars-cap">Листопад</span><span class="vo-bars-note">30.11 · 1 год 18 хв · 2 тривоги</span></div>
+      <figcaption class="vo-sr">Години під тривогою по днях листопада: 1 — 10 год 9 хв; 2 — 4 год 12 хв; 3 — 4 год 36 хв; 4 — 3 год 30 хв; 5 — 2 год; 6 — 2 год 36 хв; 7 — 5 год 30 хв; 8 — 1 год 54 хв; 9 — 1 год 54 хв; 10 — 2 год 36 хв; 11 — 2 год 24 хв; 12 — 2 год 12 хв; 13 — 1 год 24 хв; 14 — 1 год 12 хв; 15 — 2 год 24 хв; 16 — 3 год; 17 — 1 год 36 хв; 18 — 2 год; 19 — 3 год 48 хв; 20 — 4 год 24 хв; 21 — 1 год 48 хв; 22 — 2 год 12 хв; 23 — 1 год 54 хв; 24 — 1 год 36 хв; 25 — 1 год 48 хв; 26 — 1 год; 27 — 30 хв; 28 — 2 год 24 хв; 29 — 36 хв; 30 — 1 год 18 хв. У середньому 2 год 37 хв на день.</figcaption>
+      <ol class="vo-bars-list" aria-hidden="true">
+        <li class="vo-bars-item vo-bars-long" style="--fact: 10.15"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">1</span></li>
+        <li class="vo-bars-item" style="--fact: 4.2"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">2</span></li>
+        <li class="vo-bars-item" style="--fact: 4.6"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">3</span></li>
+        <li class="vo-bars-item" style="--fact: 3.5"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">4</span></li>
+        <li class="vo-bars-item" style="--fact: 2.0"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">5</span></li>
+        <li class="vo-bars-item" style="--fact: 2.6"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">6</span></li>
+        <li class="vo-bars-item vo-bars-long" style="--fact: 5.5"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">7</span></li>
+        <li class="vo-bars-item" style="--fact: 1.9"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">8</span></li>
+        <li class="vo-bars-item" style="--fact: 1.9"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">9</span></li>
+        <li class="vo-bars-item" style="--fact: 2.6"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">10</span></li>
+        <li class="vo-bars-item" style="--fact: 2.4"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">11</span></li>
+        <li class="vo-bars-item" style="--fact: 2.2"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">12</span></li>
+        <li class="vo-bars-item" style="--fact: 1.4"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">13</span></li>
+        <li class="vo-bars-item" style="--fact: 1.2"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">14</span></li>
+        <li class="vo-bars-item" style="--fact: 2.4"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">15</span></li>
+        <li class="vo-bars-item" style="--fact: 3.0"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">16</span></li>
+        <li class="vo-bars-item vo-bars-long" style="--fact: 1.6"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">17</span></li>
+        <li class="vo-bars-item" style="--fact: 2.0"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">18</span></li>
+        <li class="vo-bars-item" style="--fact: 3.8"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">19</span></li>
+        <li class="vo-bars-item vo-bars-long" style="--fact: 4.4"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">20</span></li>
+        <li class="vo-bars-item" style="--fact: 1.8"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">21</span></li>
+        <li class="vo-bars-item vo-bars-long" style="--fact: 2.2"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">22</span></li>
+        <li class="vo-bars-item vo-bars-long" style="--fact: 1.9"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">23</span></li>
+        <li class="vo-bars-item" style="--fact: 1.6"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">24</span></li>
+        <li class="vo-bars-item" style="--fact: 1.8"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">25</span></li>
+        <li class="vo-bars-item" style="--fact: 1.0"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">26</span></li>
+        <li class="vo-bars-item" style="--fact: 0.5"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">27</span></li>
+        <li class="vo-bars-item vo-bars-long" style="--fact: 2.4"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">28</span></li>
+        <li class="vo-bars-item" style="--fact: 0.6"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">29</span></li>
+        <li class="vo-bars-item" aria-current="date" style="--fact: 1.3"><span class="vo-bars-plot"><span class="vo-bar vo-bar-fact"></span></span><span class="vo-bars-label">30</span></li>
+      </ol>
+    </figure>
+    <ul class="vo-legend">
+      <li><span class="vo-span" style="background: var(--ink-muted)"></span>годин під тривогою</li>
+      <li><span class="vo-span" style="background: var(--ink)"></span>день з тривогою, довшою за звичайну</li>
+      <li><span class="vo-span" style="background: none; height: 0; border-top: 1px dashed var(--ink-muted)"></span>у середньому 2 год 37 хв на день</li>
+    </ul>
+  </section>
+
+  <!-- 5. Today's list -->
+  <section class="vo-card vo-stack" aria-labelledby="list-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="list-h">Сьогодні</h2></div>
+    <ul class="vo-rows">
+      <li class="vo-row"><span class="vo-row-main"><span class="vo-row-title">з 13:56, досі</span><span class="vo-row-detail">ракетна загроза, увесь район</span></span><span class="vo-row-end"><span class="vo-status vo-status-danger">триває</span></span></li>
+      <li class="vo-row"><span class="vo-row-main"><span class="vo-row-title">06:30–07:42, 1 год 12 хв</span><span class="vo-row-detail">загроза авіаційних засобів, лише громада</span></span></li>
+    </ul>
+  </section>
+</main>
+<footer class="vo-footer vo-footer-sig"><a class="vo-footer-sig-link" href="https://voronin.app"><img src="../../assets/icons/favicon-16.svg" alt="" width="16" height="16"><span>частина voronin.app</span></a></footer>
+</body>
+</html>

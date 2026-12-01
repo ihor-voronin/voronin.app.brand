@@ -307,7 +307,7 @@ button.vo-row { width: 100%; border: 0; background: none; text-align: left; font
 .vo-table td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); vertical-align: middle; }
 .vo-table tr:last-child td { border-bottom: 0; }
 .vo-table tbody tr:hover { background: var(--surface-raised); }
-.vo-table .vo-num { text-align: right; font-variant-numeric: tabular-nums; }
+.vo-table .vo-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vo-table caption { caption-side: top; text-align: left; padding: var(--space-3) var(--space-4) 0; color: var(--ink-muted); font-size: 14px; }
 
 /* Dialog: native <dialog>, opened with showModal() */
@@ -415,7 +415,7 @@ button.vo-avatar { padding: 0; border: 0; cursor: pointer; }
 .vo-meter-warn .vo-meter-bar::before { background: var(--warn); }
 .vo-meter-danger .vo-meter-bar::before { background: var(--danger); }
 .vo-meter-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
-.vo-meter-text strong { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.vo-meter-text strong { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Timeline: one day, 24 h, several rows of spans (plan, fact, alerts) on the same hours.
  * Spans: style="--from: 6; --to: 9.5" in hours. .vo-timeline-today draws «now» at --now. */
@@ -433,6 +433,7 @@ button.vo-avatar { padding: 0; border: 0; cursor: pointer; }
 .vo-timeline-axis ol { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; font: 400 11px/14px var(--font-mono); color: var(--ink-muted); }
 .vo-timeline-today .vo-timeline-track::after { content: ""; position: absolute; top: -2px; bottom: -2px; width: 2px; left: calc(var(--now) / 24 * 100% - 1px);
   background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.vo-timeline-today .vo-timeline-past .vo-timeline-track::after { content: none; }
 @media (max-width: 480px) {
   .vo-timeline-row, .vo-timeline-axis { grid-template-columns: 1fr; gap: var(--space-1); }
   .vo-timeline-axis > :first-child { display: none; }
@@ -454,6 +455,28 @@ button.vo-avatar { padding: 0; border: 0; cursor: pointer; }
 .vo-bar-fact { height: calc(var(--fact) / var(--max) * 100%); background: var(--ink-muted); }
 .vo-bars-label { font: 500 13px/18px var(--font-sans); color: var(--ink); }
 .vo-bars-value { font: 400 12px/16px var(--font-mono); color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Meter marks: reference values on the same scale (usual alert length: median, every fourth longer).
+ * <span class="vo-meter-mark" style="--at: 40%"> inside .vo-meter-bar; the text under the bar says what they are. */
+.vo-meter-mark { position: absolute; top: 0; bottom: 0; left: calc(var(--at) - 1px); width: 2px; background: var(--ink); opacity: .7; }
+
+/* Tags row with a quiet lead label («По країні») */
+.vo-tags-label { display: inline-flex; align-items: center; height: 24px; margin-right: var(--space-1); font-size: 13px; color: var(--ink-muted); }
+
+/* Bars, month: one thin bar per day (fact only), labels on days 1, 8, 15, 22 and today, dashed average line (--avg),
+ * today outlined (aria-current="date"), .vo-bars-long = a day with an unusually long event (brighter bar) */
+.vo-bars-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.vo-bars-note { font: 400 13px/18px var(--font-mono); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.vo-bars-month .vo-bars-list { gap: 2px; }
+.vo-bars-month .vo-bars-plot { position: relative; height: 96px; }
+.vo-bars-month .vo-bars-plot::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: calc(var(--avg) / var(--max) * 100%);
+  border-top: 1px dashed var(--ink-muted); opacity: .6; pointer-events: none; }
+.vo-bars-month .vo-bar { width: 100%; }
+.vo-bars-month .vo-bars-label { font: 400 11px/14px var(--font-mono); color: var(--ink-muted); visibility: hidden; }
+.vo-bars-month .vo-bars-item:is(:nth-child(1), :nth-child(8), :nth-child(15), :nth-child(22)) .vo-bars-label, .vo-bars-month .vo-bars-item[aria-current="date"] .vo-bars-label { visibility: visible; }
+.vo-bars-month .vo-bars-item[aria-current="date"] .vo-bars-plot { outline: 1px solid var(--ink); outline-offset: 1px; border-radius: 2px; }
+.vo-bars-month .vo-bars-item[aria-current="date"] .vo-bars-label { color: var(--ink); }
+.vo-bars-long .vo-bar-fact { background: var(--ink); }
 
 /* Visually hidden, read by screen readers (the table behind a chart) */
 .vo-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
