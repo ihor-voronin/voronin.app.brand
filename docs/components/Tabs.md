@@ -5,6 +5,7 @@
 - Tabs (`vo-tabs`, `vo-tab`, `vo-tabpanel`): різні набори тих самих даних («Мої», «Спільні», «Архів»). Обрана — `aria-selected="true"`, текст `ink`, риска `accent` знизу. Число поруч — `vo-tab-count`. Стрілки ←/→, Home, End переходять між вкладками (React-компонент робить це сам; у HTML додайте обробник).
 - Для розділів однієї сторінки беріть не вкладки, а SectionNav (`vo-toc`), для сторінок сайту — меню шапки (`vo-nav`).
 - Segmented (`vo-seg`): 2–4 короткі варіанти одного налаштування («Список» / «Таблиця»). Обраний — `aria-pressed="true"`, тло `surface-raised` і риска `accent` знизу.
+- Segmented з посилань: коли вибір міняє адресу сторінки (фільтр періоду «Тиждень / Місяць / Усе»), сегменти — `a` з `href`, обраний — `aria-current="true"` (чи `"page"`). Працює без JS, і пошуковик проходить кожен варіант.
 
 ```html
 <div class="vo-tabs" role="tablist" aria-label="Персонажі">
@@ -16,6 +17,12 @@
 <div class="vo-seg" role="group" aria-label="Вигляд">
   <button type="button" aria-pressed="true">Список</button>
   <button type="button" aria-pressed="false">Таблиця</button>
+</div>
+
+<div class="vo-seg" role="group" aria-label="Період">
+  <a href="?period=week" aria-current="true">Тиждень</a>
+  <a href="?period=month">Місяць</a>
+  <a href="?period=all">Усе</a>
 </div>
 ```
 

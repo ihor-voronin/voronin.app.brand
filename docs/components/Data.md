@@ -37,6 +37,28 @@
 
 `<dl class="vo-stats">` з `vo-stat`: велике значення (`dd.vo-stat-value`, 28 px) і короткий підпис (`dt.vo-stat-label`). Одиниці в значенні: «180 Вт», «4 год 10 хв», «+4 год».
 
+`vo-stats-lg` — коли числа й є головне на екрані (статистика гри): значення шрифтом заголовків проєкту, 32 px (на телефоні 28); чотири числа на телефоні стають 2 × 2. Клас на `dl`, не `vo-h1` всередині значення.
+
+```html
+<dl class="vo-stats vo-stats-lg">
+  <div class="vo-stat"><dt class="vo-stat-label">Ігри</dt><dd class="vo-stat-value">48</dd></div>
+  <div class="vo-stat"><dt class="vo-stat-label">Сер. місце</dt><dd class="vo-stat-value">2,4</dd></div>
+</dl>
+```
+
+Картки, які порівнюють поруч (три пари), — у `div.vo-cards`: рівні колонки від 280 px, на телефоні одна; `vo-stats` у них — 2 × 2.
+
+## Distribution — як кількість ділиться
+
+Скільки разів кожне значення з кількох (місця 1–6): `vo-dist`, у рядку `vo-dist-label`, `vo-meter-bar` з `--value` — частка від усіх (`aria-hidden`, бо число поруч) і `vo-dist-value`. До 8 рядків; більше — це таблиця.
+
+```html
+<figure class="vo-dist" aria-label="Місця за іграми">
+  <span class="vo-dist-label">1 місце</span><span class="vo-meter-bar" style="--value: 25%" aria-hidden="true"></span><span class="vo-dist-value">12</span>
+  <span class="vo-dist-label">2 місце</span><span class="vo-meter-bar" style="--value: 19%" aria-hidden="true"></span><span class="vo-dist-value">9</span>
+</figure>
+```
+
 ## Meter
 
 Рівень: заряд батареї, зайняте місце. `role="meter"` з `aria-valuemin/max/now` і `aria-label`, заповнення через `style="--value: 72%"`. Колір за рівнем: `vo-meter-ok` (від 30 %), `vo-meter-warn` (15–30 %), `vo-meter-danger` (до 15 %). Під смугою `vo-meter-text`: число й що воно означає («вистачить до 23:40»).

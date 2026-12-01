@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c111b">
+<title>Трійка · Арена</title>
+<!-- Example of lol.voronin.app «Трійка» and «Пари» blocks from the brand's vo-* classes: segments as links, big stats,
+     place distribution, cards side by side, a table that fits a phone. Plan: docs/projects/lol.md. Grey squares stand in
+     for Riot icons, which the brand repo does not store. -->
+<link rel="icon" href="../../assets/projects/lol/favicon-32.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/projects/lol-fonts.css">
+<link rel="stylesheet" href="../../css/projects/lol.css">
+</head>
+<body class="vo-glow">
+<header class="vo-header vo-header-sticky vo-header-stack">
+  <a class="vo-header-brand" href="#">
+    <img src="../../assets/projects/lol/icon.svg" alt="" width="28" height="28">
+    <span class="vo-header-name">lol</span><span class="vo-header-domain">.voronin.app</span>
+  </a>
+  <nav class="vo-nav" aria-label="Розділи сайту">
+    <a href="#" aria-current="page">Трійка</a>
+    <a href="#pairs">Пари</a>
+    <a href="#">Ігор</a>
+    <a href="#">Слава</a>
+  </nav>
+</header>
+<main class="vo-page vo-stack-lg vo-stack" style="max-width:960px">
+  <div class="vo-cluster">
+    <div class="vo-seg" role="group" aria-label="Період">
+      <a href="?period=week" aria-current="true">Тиждень</a>
+      <a href="?period=month">Місяць</a>
+      <a href="?period=all">Усе</a>
+    </div>
+  </div>
+
+  <section class="vo-section" aria-labelledby="trio-h">
+    <div class="vo-section-head">
+      <h2 class="vo-h2" id="trio-h">Трійка</h2>
+      <p class="vo-lead">Ігри всіх трьох разом за тиждень. Сер. місце — чим менше, тим краще.</p>
+    </div>
+    <div class="vo-card vo-stack">
+      <dl class="vo-stats vo-stats-lg">
+        <div class="vo-stat"><dt class="vo-stat-label">Ігри</dt><dd class="vo-stat-value">48</dd></div>
+        <div class="vo-stat"><dt class="vo-stat-label">Сер. місце</dt><dd class="vo-stat-value">2,4</dd></div>
+        <div class="vo-stat"><dt class="vo-stat-label">Топ-1</dt><dd class="vo-stat-value">25 %</dd></div>
+        <div class="vo-stat"><dt class="vo-stat-label">Топ-3</dt><dd class="vo-stat-value">71 %</dd></div>
+      </dl>
+      <figure class="vo-dist" aria-label="Місця за іграми">
+        <span class="vo-dist-label">1 місце</span><span class="vo-meter-bar" style="--value: 25%" aria-hidden="true"></span><span class="vo-dist-value">12</span>
+        <span class="vo-dist-label">2 місце</span><span class="vo-meter-bar" style="--value: 27%" aria-hidden="true"></span><span class="vo-dist-value">13</span>
+        <span class="vo-dist-label">3 місце</span><span class="vo-meter-bar" style="--value: 19%" aria-hidden="true"></span><span class="vo-dist-value">9</span>
+        <span class="vo-dist-label">4 місце</span><span class="vo-meter-bar" style="--value: 15%" aria-hidden="true"></span><span class="vo-dist-value">7</span>
+        <span class="vo-dist-label">5 місце</span><span class="vo-meter-bar" style="--value: 8%" aria-hidden="true"></span><span class="vo-dist-value">4</span>
+        <span class="vo-dist-label">6 місце</span><span class="vo-meter-bar" style="--value: 6%" aria-hidden="true"></span><span class="vo-dist-value">3</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="vo-section" id="pairs" aria-labelledby="pairs-h">
+    <div class="vo-section-head">
+      <h2 class="vo-h2" id="pairs-h">Пари</h2>
+      <p class="vo-lead">Ігри, де пара грала разом, з третім чи без.</p>
+    </div>
+    <div class="vo-cluster">
+      <div class="vo-seg" role="group" aria-label="Третій">
+        <a href="?third=with" aria-current="true">З третім</a>
+        <a href="?third=without">Без третього</a>
+      </div>
+    </div>
+    <div class="vo-cards">
+      <div class="vo-card vo-stack"><h3 class="vo-h3">Ігор і Аня</h3>
+        <dl class="vo-stats vo-stats-lg">
+          <div class="vo-stat"><dt class="vo-stat-label">Ігри</dt><dd class="vo-stat-value">31</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Сер. місце</dt><dd class="vo-stat-value">2,1</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Топ-1</dt><dd class="vo-stat-value">29 %</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Топ-3</dt><dd class="vo-stat-value">77 %</dd></div>
+        </dl></div>
+      <div class="vo-card vo-stack"><h3 class="vo-h3">Ігор і Макс</h3>
+        <dl class="vo-stats vo-stats-lg">
+          <div class="vo-stat"><dt class="vo-stat-label">Ігри</dt><dd class="vo-stat-value">22</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Сер. місце</dt><dd class="vo-stat-value">2,6</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Топ-1</dt><dd class="vo-stat-value">18 %</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Топ-3</dt><dd class="vo-stat-value">64 %</dd></div>
+        </dl></div>
+      <div class="vo-card vo-stack"><h3 class="vo-h3">Аня і Макс</h3>
+        <dl class="vo-stats vo-stats-lg">
+          <div class="vo-stat"><dt class="vo-stat-label">Ігри</dt><dd class="vo-stat-value">19</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Сер. місце</dt><dd class="vo-stat-value">2,9</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Топ-1</dt><dd class="vo-stat-value">16 %</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">Топ-3</dt><dd class="vo-stat-value">58 %</dd></div>
+        </dl></div>
+    </div>
+  </section>
+
+  <section class="vo-section" aria-labelledby="builds-h">
+    <div class="vo-section-head">
+      <h2 class="vo-h2" id="builds-h">Кращі білди</h2>
+      <p class="vo-lead">Чемпіон і два завершені предмети, без чобіт. Від 3 ігор.</p>
+    </div>
+    <div class="vo-table-wrap">
+      <table class="vo-table vo-table-fit">
+        <thead><tr><th>Білд</th><th class="vo-num">Ігри</th><th class="vo-num">Сер. місце</th><th class="vo-num vo-hide-sm">Топ-1</th><th class="vo-num">Топ-3</th></tr></thead>
+        <tbody>
+          <tr><td><span class="vo-thumb-label"><span class="vo-thumbs"><span class="vo-thumb" role="img" aria-label="Джинкс"></span><span class="vo-thumb" role="img" aria-label="Нескінченне лезо"></span><span class="vo-thumb" role="img" aria-label="Швидкострільна гармата"></span></span><span class="vo-hide-sm">Джинкс</span></span></td><td class="vo-num">6</td><td class="vo-num">1,8</td><td class="vo-num vo-hide-sm">50 %</td><td class="vo-num">83 %</td></tr>
+          <tr><td><span class="vo-thumb-label"><span class="vo-thumbs"><span class="vo-thumb" role="img" aria-label="Леона"></span><span class="vo-thumb" role="img" aria-label="Сонячна полум'яна накидка"></span><span class="vo-thumb" role="img" aria-label="Броня Терновника"></span></span><span class="vo-hide-sm">Леона</span></span></td><td class="vo-num">4</td><td class="vo-num">2,3</td><td class="vo-num vo-hide-sm">25 %</td><td class="vo-num">75 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="vo-section" aria-labelledby="opp-h">
+    <div class="vo-section-head">
+      <h2 class="vo-h2" id="opp-h">Найважчі суперники</h2>
+      <p class="vo-lead">Раунди проти них: скільки програли й скільки виграли, від 3 зустрічей.</p>
+    </div>
+    <div class="vo-table-wrap">
+      <table class="vo-table vo-table-fit">
+        <thead><tr><th>Чемпіон</th><th class="vo-num">Програли</th><th class="vo-num">Виграли</th><th class="vo-num vo-hide-sm">Програш</th></tr></thead>
+        <tbody>
+          <tr><td><span class="vo-thumb-label"><span class="vo-thumb" aria-hidden="true"></span><span>Мордекайзер</span></span></td><td class="vo-num">7</td><td class="vo-num">2</td><td class="vo-num vo-hide-sm">78 %</td></tr>
+          <tr><td><span class="vo-thumb-label"><span class="vo-thumb" aria-hidden="true"></span><span>Твістед Фейт</span></span></td><td class="vo-num">5</td><td class="vo-num">2</td><td class="vo-num vo-hide-sm">71 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="vo-footer vo-footer-sig"><a class="vo-footer-sig-link" href="https://voronin.app"><img src="../../assets/icons/favicon-16.svg" alt="" width="16" height="16"><span>частина voronin.app</span></a></footer>
+</body>
+</html>
