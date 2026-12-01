@@ -48,12 +48,12 @@
 </div>
 ```
 
-Позначки на шкалі (`vo-meter-mark`, `style="--at: 32%"` усередині `vo-meter-bar`) — опорні значення тієї самої величини: «зазвичай» і «кожна четверта довше» для тривалості тривоги. Що вони означають, каже `vo-meter-text`; без підпису позначок не ставимо.
+Позначки на шкалі (`vo-meter-mark`, `style="--at: 32%"` усередині `vo-meter-bar`) — опорні значення тієї самої величини: межі «зазвичай» (медіана й 75-й процентиль) для тривалості тривоги. Що вони означають, каже `vo-meter-text`; без підпису позначок не ставимо.
 
 ```html
 <div class="vo-meter vo-meter-danger" role="meter" aria-valuemin="0" aria-valuemax="96" aria-valuenow="25" aria-valuetext="25 хв; зазвичай 31 хв" aria-label="Тривалість тривоги" style="--value: 26%">
   <div class="vo-meter-bar"><span class="vo-meter-mark" style="--at: 32%"></span><span class="vo-meter-mark" style="--at: 67%"></span></div>
-  <div class="vo-meter-text"><span>зазвичай <strong>~31 хв</strong>, кожна четверта — довше <strong>1 год 4 хв</strong></span><span>за 90 днів</span></div>
+  <div class="vo-meter-text"><span>зазвичай минає за <strong>20–40 хв</strong></span><span>за 90 днів</span></div>
 </div>
 ```
 
