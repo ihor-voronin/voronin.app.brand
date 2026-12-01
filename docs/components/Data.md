@@ -95,6 +95,25 @@
 
 Ряд сигналів з тихим підписом попереду — `vo-tags` з першим `li.vo-tags-label` («По країні»). Підпис `aria-hidden`, а сам список має `aria-label` з тим самим текстом.
 
+## Reading — одне велике значення
+
+Виміряна величина зараз — температура, потужність: `vo-reading` з `vo-reading-value` (40 px, на телефоні 34) і `vo-reading-text` поруч на тій самій лінії — що ще треба знати одним реченням. Не для відліку часу (це `vo-countdown`) і не для кількох рівноправних чисел (це `vo-stats`).
+
+```html
+<p class="vo-reading"><span class="vo-reading-value">−5°</span><span class="vo-reading-text">відчувається <strong>−10°</strong> · ясно · вітер 2 м/с, пориви до 5</span></p>
+```
+
+## Hourly — кілька точок часу
+
+Прогноз на решту дня рядком: `ol.vo-hourly` з `li` — `vo-hourly-time` над `vo-hourly-value`, за потреби `vo-hourly-note` (опади «сніг 60 %»). 3–8 точок; на телефоні ряд переноситься сам.
+
+```html
+<ol class="vo-hourly" aria-label="Сьогодні по годинах">
+  <li><span class="vo-hourly-time">12:00</span><span class="vo-hourly-value">−4°</span></li>
+  <li><span class="vo-hourly-time">15:00</span><span class="vo-hourly-value">−3°</span><span class="vo-hourly-note">сніг 60 %</span></li>
+</ol>
+```
+
 ## Legend і vo-sr
 
 `vo-legend` — список зразків (`vo-span` 16×12) з підписами. `vo-sr` — візуально прихований текст для читачів екрана.
