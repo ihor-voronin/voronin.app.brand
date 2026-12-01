@@ -48,6 +48,15 @@
 </div>
 ```
 
+Позначки на шкалі (`vo-meter-mark`, `style="--at: 32%"` усередині `vo-meter-bar`) — опорні значення тієї самої величини: «зазвичай» і «кожна четверта довше» для тривалості тривоги. Що вони означають, каже `vo-meter-text`; без підпису позначок не ставимо.
+
+```html
+<div class="vo-meter vo-meter-danger" role="meter" aria-valuemin="0" aria-valuemax="96" aria-valuenow="25" aria-valuetext="25 хв; зазвичай 31 хв" aria-label="Тривалість тривоги" style="--value: 26%">
+  <div class="vo-meter-bar"><span class="vo-meter-mark" style="--at: 32%"></span><span class="vo-meter-mark" style="--at: 67%"></span></div>
+  <div class="vo-meter-text"><span>зазвичай <strong>~31 хв</strong>, кожна четверта — довше <strong>1 год 4 хв</strong></span><span>за 90 днів</span></div>
+</div>
+```
+
 ## Timeline — доба
 
 24 години, кілька рядів на одній шкалі: план, факт, події. Відрізок — `vo-span` з `style="--from: 6; --to: 9.5"` у годинах.
@@ -60,7 +69,7 @@
 | `vo-span-alert` | тривога (суцільний `danger`) |
 | без відрізка | даних нема (доріжка `surface-raised`) |
 
-`vo-timeline-today` з `style="--now: 16.67"` малює «зараз» вертикальною лінією `ink`. Вісь годин — `vo-timeline-axis`. Під графіком — `vo-legend`. Для читачів екрана — опис інтервалів словами в `figcaption class="vo-sr"`, кожен відрізок має `title`. На телефоні (до 480 px) підписи рядів стають над доріжкою.
+`vo-timeline-today` з `style="--now: 16.67"` малює «зараз» вертикальною лінією `ink`; ряд минулої доби в тому самому графіку («Вчора») — `vo-timeline-row vo-timeline-past`, без лінії. Вісь годин — `vo-timeline-axis`. Під графіком — `vo-legend`. Для читачів екрана — опис інтервалів словами в `figcaption class="vo-sr"`, кожен відрізок має `title`. На телефоні (до 480 px) підписи рядів стають над доріжкою.
 
 ```html
 <figure class="vo-timeline vo-timeline-today" style="--now: 16.67">
@@ -76,6 +85,14 @@
 ## Bars — план і факт по днях
 
 `vo-bars` з `style="--max: 12"`, у кожного `vo-bars-item` — `--plan` і `--fact` у тих самих одиницях. План — штрихування `warn`, факт — суцільний `ink-muted`. Під стовпчиками день і значення факту. Опис словами — у `figcaption class="vo-sr"`, сам графік `aria-hidden`.
+
+### Місяць
+
+`vo-bars vo-bars-month` з `style="--max: 11; --avg: 2.62"`: тонкий стовпчик на день, лише факт (`vo-bar-fact`). Підписи — 1, 8, 15, 22 і сьогодні; сьогодні — `aria-current="date"` на `vo-bars-item`, обведено `ink`. Пунктир — середнє (`--avg`). `vo-bars-long` — день з подією, довшою за звичайну: стовпчик `ink` замість `ink-muted`. Штрих тут не вживаємо: у сім'ї штрих означає «за планом». Над графіком `vo-bars-head`: назва (`vo-bars-cap`) і праворуч `vo-bars-note` — день під курсором чи дотиком, типово сьогодні: «30.11 · 1 год 18 хв · 2 тривоги». Під графіком — `vo-legend`. Приклад: `docs/examples/home-alerts.html`.
+
+## Tags з підписом
+
+Ряд сигналів з тихим підписом попереду — `vo-tags` з першим `li.vo-tags-label` («По країні»). Підпис `aria-hidden`, а сам список має `aria-label` з тим самим текстом.
 
 ## Legend і vo-sr
 
