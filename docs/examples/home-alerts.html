@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../../css/projects/home.css">
 </head>
 <body>
-<header class="vo-header vo-header-sticky">
+<header class="vo-header vo-header-sticky vo-header-stack">
   <a class="vo-header-brand" href="#">
     <img src="../../assets/projects/home/icon.svg" alt="" width="28" height="28">
     <span class="vo-header-name">home</span><span class="vo-header-domain">.voronin.app</span>
@@ -25,7 +25,15 @@
     <a href="#" aria-current="page">Тривоги</a>
     <a href="home.html#week">Тиждень</a>
   </nav>
-  <div class="vo-header-end"><span class="vo-avatar" role="img" aria-label="Ігор">І</span></div>
+  <div class="vo-header-end">
+    <button class="vo-avatar" type="button" popovertarget="account-menu" aria-label="Меню акаунта: Ігор">І</button>
+    <ul class="vo-menu vo-header-menu" id="account-menu" popover>
+      <li><a class="vo-menu-item" href="#">Мої сповіщення</a></li>
+      <li><a class="vo-menu-item" href="#">Джерела</a></li>
+      <li><hr class="vo-menu-sep"></li>
+      <li><button class="vo-menu-item" type="button">Вийти</button></li>
+    </ul>
+  </div>
 </header>
 
 <main class="vo-page vo-stack-lg vo-stack" style="max-width:720px">
