@@ -439,8 +439,9 @@ button.vo-avatar { padding: 0; border: 0; cursor: pointer; }
 .vo-span-off { background: var(--bg); box-shadow: inset 0 0 0 1px var(--field-line); }
 .vo-span-plan { background: repeating-linear-gradient(135deg, var(--warn) 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px var(--warn); }
 .vo-span-alert { background: var(--danger); }
-/* Alert at the yellow threat level: still an alert (red family), lighter fill + red outline; the level is said in the legend and title */
-.vo-span-alert-yellow { background: color-mix(in srgb, var(--danger) 40%, transparent); box-shadow: inset 0 0 0 1px var(--danger); }
+/* Alert at the yellow threat level: «be ready», not «go to the shelter» (no message, no siren) — solid warn.
+ * Solid, so it never reads as the hatched «за графіком»; the level is also said in the legend and title. */
+.vo-span-alert-yellow { background: var(--warn); }
 .vo-timeline-axis { display: grid; grid-template-columns: 80px 1fr; gap: var(--space-3); }
 .vo-timeline-axis ol { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; font: 400 11px/14px var(--font-mono); color: var(--ink-muted); }
 .vo-timeline-today .vo-timeline-track::after { content: ""; position: absolute; top: -2px; bottom: -2px; width: 2px; left: calc(var(--now) / 24 * 100% - 1px);
@@ -489,6 +490,13 @@ button.vo-avatar { padding: 0; border: 0; cursor: pointer; }
 .vo-bars-month .vo-bars-item[aria-current="date"] .vo-bars-plot { outline: 1px solid var(--ink); outline-offset: 1px; border-radius: 2px; }
 .vo-bars-month .vo-bars-item[aria-current="date"] .vo-bars-label { color: var(--ink); }
 .vo-bars-long .vo-bar-fact { background: var(--ink); }
+/* Split bar: one day's total (--fact) in two parts, bottom --red, top --yellow (threat levels), muted so history stays quieter than «now».
+ * <span class="vo-bar vo-bar-split"><span class="vo-bar-part vo-bar-yellow"></span><span class="vo-bar-part vo-bar-red"></span></span> */
+.vo-bar-split { display: flex; flex-direction: column; height: calc(var(--fact) / var(--max) * 100%); }
+.vo-bar-part { flex: none; }
+.vo-bar-red { height: calc(var(--red) / var(--fact) * 100%); background: color-mix(in srgb, var(--danger) 60%, var(--surface)); }
+.vo-bar-yellow { height: calc(var(--yellow) / var(--fact) * 100%); background: color-mix(in srgb, var(--warn) 60%, var(--surface)); }
+.vo-bars-long .vo-bar-split { box-shadow: 0 -3px 0 var(--ink); }
 
 /* Visually hidden, read by screen readers (the table behind a chart) */
 .vo-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
