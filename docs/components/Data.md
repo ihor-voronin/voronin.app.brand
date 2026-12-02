@@ -1,4 +1,4 @@
-# State, Countdown, Stats, Meter, Timeline, Bars
+# State, Countdown, Stats, Meter, Timeline, Bars, Chart, Cells
 
 Живий стан і дані в часі. Уперше для home.voronin.app (світло, графік, EcoFlow, тривоги), але загальні: стан сервісу на stats, ліміти media теж сюди. Живий приклад: `docs/examples/home.html`.
 
@@ -133,6 +133,46 @@
 <ol class="vo-hourly" aria-label="Сьогодні по годинах">
   <li><span class="vo-hourly-time">12:00</span><span class="vo-hourly-value">−4°</span></li>
   <li><span class="vo-hourly-time">15:00</span><span class="vo-hourly-value">−3°</span><span class="vo-hourly-note">сніг 60 %</span></li>
+</ol>
+```
+
+## Chart — значення за останні години
+
+Одна-дві величини в часі (заряд за 2 години, вхід і вихід у ватах): `figure.vo-chart`. Сервер малює SVG сам — `viewBox="0 0 W 100"` (W — хвилини вікна, `preserveAspectRatio="none"`), y = 100 − частка від шкали. Лінії й сітка мають `vector-effect: non-scaling-stroke`, тож не розтягуються. Підписи, крапки й перехрестя — HTML навколо SVG.
+
+- `figcaption.vo-chart-head`: назва `vo-chart-cap` («Заряд», «Потужність, Вт»), праворуч `vo-chart-note` — останнє значення «зараз **72 %**», і `vo-sr` — що видно на графіку одним-двома реченнями.
+- Дві величини — `ul.vo-chart-keys` (легенда з поточними значеннями, рядком під назвою): `li.vo-chart-ok` з `span.vo-chart-key` і «заряджання **0 Вт**». Одна величина — без легенди: назва вже каже, що це.
+- `div.vo-chart-plot` (`aria-hidden`): `ol.vo-chart-y` — 3 підписи шкали (`style="--at: 50%"`); `div.vo-chart-canvas` з SVG (`path.vo-chart-grid` — горизонталі шкали, `path.vo-chart-area` — легка заливка під лінією, лише коли величина одна; `path.vo-chart-line`); `ol.vo-chart-x` — час: кругла година й пів, останній — «зараз», підпис ближче 15 хв до «зараз» не ставимо.
+- Кольори: перша величина — колір проєкту, друга — `vo-chart-ok` (зелений «є живлення»). Обидва — на крок темніші за токени (OKLCH L 0.66), щоб лінії не сліпили. Третьої величини на одному графіку нема, і другої шкали теж: різні одиниці — різні графіки. `danger` на графіках нема.
+- `span.vo-chart-dot` з `style="--x: 100%; --y: 72%"` — остання точка (для кожної лінії).
+- Даних нема (станція мовчала) — розрив лінії (нове `M` у шляху) і `span.vo-chart-gap` з `--from`/`--to` у відсотках ширини та `title` «Не на зв'язку 18:40–18:46». Ще нема жодної точки — `p.vo-chart-empty` у полотні.
+- Висота — `--chart-h` на полотні (типово 140 px; на телефоні × 0,85).
+- Перехрестя (за бажанням, JS): `data-start`, `data-y="0,100"`, `data-unit` і `data-points` (`[[хвилина, значення, …], …]`) на `figure`. Палець чи курсор на полотні — `vo-chart-cross` і крапки на найближчій точці, у `vo-chart-note` — «18:31 · **88 %**», у легенді — значення в цю хвилину; ← / → з клавіатури (полотно має `tabindex="0"`). Скрипт — у `docs/examples/home-ecoflow.html`. Без JS видно останнє значення.
+
+```html
+<figure class="vo-chart">
+  <figcaption class="vo-chart-head"><span class="vo-chart-cap">Заряд</span><span class="vo-chart-note">зараз <strong>72 %</strong></span>
+    <span class="vo-sr">За 2 години заряд упав з 96 % до 72 %.</span></figcaption>
+  <div class="vo-chart-plot" aria-hidden="true">
+    <ol class="vo-chart-y"><li style="--at: 100%">100 %</li><li style="--at: 50%">50 %</li><li style="--at: 0%">0</li></ol>
+    <div class="vo-chart-canvas">
+      <svg class="vo-chart-svg" viewBox="0 0 120 100" preserveAspectRatio="none"><path class="vo-chart-grid" d="M0 0H120M0 50H120M0 100H120"/>
+        <path class="vo-chart-area" d="M0 100 L0 4 … L120 28 L120 100Z"/><path class="vo-chart-line" d="M0 4 … L120 28"/></svg>
+      <span class="vo-chart-dot" style="--x: 100%; --y: 72%"></span>
+    </div>
+    <ol class="vo-chart-x"><li style="--at: 13.33%">18:00</li><li style="--at: 63.33%">19:00</li><li style="--at: 100%">зараз</li></ol>
+  </div>
+</figure>
+```
+
+## Cells — багато однакових частин
+
+Значення кожної з багатьох рівних частин одного цілого (16 комірок батареї): `ol.vo-cells` (типово 4 в ряд, `--cols`), у `li.vo-cell` — `vo-cell-n` (номер) над `vo-cell-value`. Найнижча й найвища — `vo-cell-min` / `vo-cell-max`: обведені, у номері «· мін» / «· макс». Під сіткою — різниця словами («Різниця 14 мВ»). Кольору за значенням нема.
+
+```html
+<ol class="vo-cells" aria-label="Напруга комірок, мВ">
+  <li class="vo-cell"><span class="vo-cell-n">1</span><span class="vo-cell-value">3256</span></li>
+  <li class="vo-cell vo-cell-min"><span class="vo-cell-n">7 · мін</span><span class="vo-cell-value">3251</span></li>
 </ol>
 ```
 

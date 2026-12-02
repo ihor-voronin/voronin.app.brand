@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c111b">
+<title>EcoFlow · Дім</title>
+<!-- Example of home.voronin.app /ecoflow (owner's view): everything the station reports, the last 2 hours kept in memory.
+     Server-rendered; the script at the end only adds the crosshair. Plan: docs/projects/home.md («EcoFlow»). -->
+<link rel="icon" href="../../assets/projects/home/favicon-32.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/projects/home.css">
+</head>
+<body>
+<header class="vo-header vo-header-sticky vo-header-stack">
+  <a class="vo-header-brand" href="home.html">
+    <img src="../../assets/projects/home/icon.svg" alt="" width="28" height="28">
+    <span class="vo-header-name">home</span><span class="vo-header-domain">.voronin.app</span>
+  </a>
+  <nav class="vo-nav" aria-label="Розділи">
+    <a href="home.html" aria-current="true">Зараз</a>
+    <a href="home.html#day">Графік</a>
+    <a href="home-alerts.html">Тривоги</a>
+    <a href="home.html#week">Тиждень</a>
+  </nav>
+  <div class="vo-header-end">
+    <button class="vo-avatar" type="button" popovertarget="account-menu" aria-label="Меню акаунта: Ігор">І</button>
+    <ul class="vo-menu vo-header-menu" id="account-menu" popover>
+      <li><a class="vo-menu-item" href="#">Мої сповіщення</a></li>
+      <li><a class="vo-menu-item" href="#">Джерела</a></li>
+      <li><hr class="vo-menu-sep"></li>
+      <li><button class="vo-menu-item" type="button">Вийти</button></li>
+    </ul>
+  </div>
+</header>
+
+<main class="vo-page vo-stack-lg vo-stack" style="max-width:960px">
+  <div class="vo-page-head" style="margin-bottom:0">
+    <ol class="vo-crumbs" aria-label="Шлях"><li><a href="home.html">Зараз</a></li><li><span aria-current="page">EcoFlow</span></li></ol>
+    <div class="vo-cluster"><h1 class="vo-h1">EcoFlow</h1><span class="vo-status vo-status-ok">на зв'язку · оновлено 12 с тому</span></div>
+  </div>
+
+  <!-- Only while a battery reports an error code ≠ 0 -->
+  <div class="vo-notice vo-notice-warn" role="status">
+    <svg class="vo-notice-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2.5L18 17H2z" fill="none" stroke-width="1.75" stroke-linejoin="round"/><path d="M10 7v4M10 13.8v.1" fill="none" stroke-width="1.75"/></svg>
+    <div class="vo-notice-body"><p class="vo-notice-title">EcoFlow повідомляє про помилку</p><div class="vo-notice-text"><p>Додаткова батарея, код 37. Що він означає — у застосунку EcoFlow.</p></div></div>
+  </div>
+
+  <section class="vo-card vo-stack" aria-labelledby="now-h">
+    <div class="vo-card-head"><h2 class="vo-h3" id="now-h">Зараз</h2><span class="vo-tag vo-tag-quiet">світла нема з 18:02</span></div>
+    <div class="vo-meter vo-meter-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" aria-label="Заряд EcoFlow" style="--value: 82%">
+      <div class="vo-meter-bar"></div>
+      <div class="vo-meter-text"><span><strong>82 %</strong> заряд</span><span>вистачить до <strong>07:10</strong>, світло дадуть о 21:00</span></div>
+    </div>
+    <dl class="vo-stats">
+      <div class="vo-stat"><dt class="vo-stat-label">споживання</dt><dd class="vo-stat-value">147 Вт</dd></div>
+      <div class="vo-stat"><dt class="vo-stat-label">роботи лишилось</dt><dd class="vo-stat-value">11 год 25 хв</dd></div>
+      <div class="vo-stat"><dt class="vo-stat-label">заряджання</dt><dd class="vo-stat-value">—</dd></div>
+      <div class="vo-stat"><dt class="vo-stat-label">напруга в мережі</dt><dd class="vo-stat-value">—</dd></div>
+    </dl>
+    <div class="vo-stack-sm">
+      <p class="vo-label">Куди йде</p>
+      <figure class="vo-dist" aria-label="Споживання за виходами">
+        <span class="vo-dist-label">розетки (AC)</span><span class="vo-meter-bar" style="--value: 86%" aria-hidden="true"></span><span class="vo-dist-value">117 Вт</span>
+        <span class="vo-dist-label">USB-C</span><span class="vo-meter-bar" style="--value: 12%" aria-hidden="true"></span><span class="vo-dist-value">25 Вт</span>
+        <span class="vo-dist-label">USB-A</span><span class="vo-meter-bar" style="--value: 2%" aria-hidden="true"></span><span class="vo-dist-value">5 Вт</span>
+        <span class="vo-dist-label">12 В</span><span class="vo-meter-bar" style="--value: 0%" aria-hidden="true"></span><span class="vo-dist-value">0 Вт</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="vo-section" aria-labelledby="hist-h">
+    <div class="vo-section-head">
+      <h2 class="vo-h2" id="hist-h">Останні 2 години</h2>
+      <p class="vo-lead">Точка щохвилини. Після перезапуску сервісу графік починається знову.</p>
+    </div>
+    <div class="vo-card vo-stack-lg vo-stack">
+      <figure class="vo-chart" data-start="17:44" data-y="0,100" data-unit=" %" data-points='[[0,93],[1,93],[2,93],[3,94],[4,94],[5,94],[6,94],[7,94],[8,94],[9,94],[10,94],[11,95],[12,95],[13,95],[14,95],[15,95],[16,95],[17,95],[18,95],[19,95],[20,95],[21,95],[22,95],[23,95],[24,94],[25,94],[26,94],[27,94],[28,94],[29,94],[30,94],[31,94],[32,94],[33,93],[34,93],[35,93],[36,93],[37,93],[38,93],[39,93],[40,93],[41,92],[42,92],[43,92],[44,92],[45,92],[46,92],[47,92],[48,92],[49,91],[50,91],[51,91],[52,91],[53,91],[54,91],[55,91],[62,90],[63,90],[64,90],[65,90],[66,89],[67,89],[68,89],[69,89],[70,88],[71,88],[72,88],[73,88],[74,88],[75,87],[76,87],[77,87],[78,87],[79,87],[80,86],[81,86],[82,86],[83,86],[84,86],[85,86],[86,86],[87,86],[88,86],[89,85],[90,85],[91,85],[92,85],[93,85],[94,85],[95,85],[96,85],[97,84],[98,84],[99,84],[100,84],[101,84],[102,84],[103,84],[104,84],[105,83],[106,83],[107,83],[108,83],[109,83],[110,83],[111,83],[112,83],[113,82],[114,82],[115,82],[116,82],[117,82],[118,82],[119,82],[120,82]]'>
+        <figcaption class="vo-chart-head">
+          <span class="vo-chart-cap">Заряд</span>
+          <span class="vo-chart-note" data-note>зараз <strong>82 %</strong></span>
+          <span class="vo-sr">За 2 години заряд піднявся до 95 %, а після 18:02, коли зникло світло, упав до 82 %. 18:40–18:46 станція не була на зв'язку.</span>
+        </figcaption>
+        <div class="vo-chart-plot" aria-hidden="true">
+          <ol class="vo-chart-y"><li style="--at: 100%">100 %</li><li style="--at: 50%">50 %</li><li style="--at: 0%">0</li></ol>
+          <div class="vo-chart-canvas" tabindex="0" aria-label="Заряд за 2 години: стрілки ← → по точках">
+            <span class="vo-chart-gap" style="--from: 46.67%; --to: 51.67%" title="Не на зв'язку 18:40–18:46"></span>
+            <svg class="vo-chart-svg" viewBox="0 0 120 100" preserveAspectRatio="none"><path class="vo-chart-grid" d="M0 0H120M0 50H120M0 100H120"/><path class="vo-chart-area" d="M0 100 L0 7 L1 7 L2 7 L3 6 L4 6 L5 6 L6 6 L7 6 L8 6 L9 6 L10 6 L11 5 L12 5 L13 5 L14 5 L15 5 L16 5 L17 5 L18 5 L19 5 L20 5 L21 5 L22 5 L23 5 L24 6 L25 6 L26 6 L27 6 L28 6 L29 6 L30 6 L31 6 L32 6 L33 7 L34 7 L35 7 L36 7 L37 7 L38 7 L39 7 L40 7 L41 8 L42 8 L43 8 L44 8 L45 8 L46 8 L47 8 L48 8 L49 9 L50 9 L51 9 L52 9 L53 9 L54 9 L55 9 L55 100Z M62 100 L62 10 L63 10 L64 10 L65 10 L66 11 L67 11 L68 11 L69 11 L70 12 L71 12 L72 12 L73 12 L74 12 L75 13 L76 13 L77 13 L78 13 L79 13 L80 14 L81 14 L82 14 L83 14 L84 14 L85 14 L86 14 L87 14 L88 14 L89 15 L90 15 L91 15 L92 15 L93 15 L94 15 L95 15 L96 15 L97 16 L98 16 L99 16 L100 16 L101 16 L102 16 L103 16 L104 16 L105 17 L106 17 L107 17 L108 17 L109 17 L110 17 L111 17 L112 17 L113 18 L114 18 L115 18 L116 18 L117 18 L118 18 L119 18 L120 18 L120 100Z"/><path class="vo-chart-line" d="M0 7 L1 7 L2 7 L3 6 L4 6 L5 6 L6 6 L7 6 L8 6 L9 6 L10 6 L11 5 L12 5 L13 5 L14 5 L15 5 L16 5 L17 5 L18 5 L19 5 L20 5 L21 5 L22 5 L23 5 L24 6 L25 6 L26 6 L27 6 L28 6 L29 6 L30 6 L31 6 L32 6 L33 7 L34 7 L35 7 L36 7 L37 7 L38 7 L39 7 L40 7 L41 8 L42 8 L43 8 L44 8 L45 8 L46 8 L47 8 L48 8 L49 9 L50 9 L51 9 L52 9 L53 9 L54 9 L55 9 M62 10 L63 10 L64 10 L65 10 L66 11 L67 11 L68 11 L69 11 L70 12 L71 12 L72 12 L73 12 L74 12 L75 13 L76 13 L77 13 L78 13 L79 13 L80 14 L81 14 L82 14 L83 14 L84 14 L85 14 L86 14 L87 14 L88 14 L89 15 L90 15 L91 15 L92 15 L93 15 L94 15 L95 15 L96 15 L97 16 L98 16 L99 16 L100 16 L101 16 L102 16 L103 16 L104 16 L105 17 L106 17 L107 17 L108 17 L109 17 L110 17 L111 17 L112 17 L113 18 L114 18 L115 18 L116 18 L117 18 L118 18 L119 18 L120 18"/></svg>
+            <span class="vo-chart-dot" style="--x: 100%; --y: 82%"></span>
+          </div>
+          <ol class="vo-chart-x" aria-hidden="true"><li style="--at: 13.33%">18:00</li><li style="--at: 38.33%">18:30</li><li style="--at: 63.33%">19:00</li><li style="--at: 100%">зараз</li></ol>
+        </div>
+      </figure>
+      <figure class="vo-chart" data-start="17:44" data-y="0,400" data-unit=" Вт" data-points='[[0,305,145],[1,300,140],[2,315,155],[3,297,137],[4,311,151],[5,306,146],[6,297,137],[7,310,150],[8,296,136],[9,308,148],[10,297,137],[11,298,138],[12,308,148],[13,320,160],[14,299,139],[15,302,142],[16,314,154],[17,323,163],[18,0,152],[19,0,147],[20,0,164],[21,0,136],[22,0,161],[23,0,144],[24,0,139],[25,0,139],[26,0,144],[27,0,159],[28,0,140],[29,0,152],[30,0,154],[31,0,146],[32,0,151],[33,0,137],[34,0,137],[35,0,141],[36,0,155],[37,0,148],[38,0,144],[39,0,153],[40,0,149],[41,0,144],[42,0,159],[43,0,156],[44,0,142],[45,0,152],[46,0,151],[47,0,161],[48,0,157],[49,0,144],[50,0,164],[51,0,139],[52,0,148],[53,0,158],[54,0,140],[55,0,150],[62,0,156],[63,0,153],[64,0,152],[65,0,149],[66,0,270],[67,0,273],[68,0,259],[69,0,265],[70,0,247],[71,0,266],[72,0,264],[73,0,275],[74,0,270],[75,0,254],[76,0,257],[77,0,265],[78,0,246],[79,0,149],[80,0,140],[81,0,139],[82,0,137],[83,0,158],[84,0,139],[85,0,142],[86,0,147],[87,0,161],[88,0,137],[89,0,148],[90,0,151],[91,0,162],[92,0,160],[93,0,161],[94,0,143],[95,0,147],[96,0,146],[97,0,162],[98,0,164],[99,0,140],[100,0,140],[101,0,142],[102,0,142],[103,0,150],[104,0,153],[105,0,143],[106,0,135],[107,0,148],[108,0,146],[109,0,152],[110,0,164],[111,0,156],[112,0,150],[113,0,154],[114,0,155],[115,0,137],[116,0,162],[117,0,158],[118,0,161],[119,0,159],[120,0,147]]'>
+        <figcaption class="vo-chart-head">
+          <span class="vo-chart-cap">Потужність, Вт</span>
+          <ul class="vo-chart-keys">
+            <li class="vo-chart-ok"><span class="vo-chart-key"></span>заряджання <strong data-key="0">0 Вт</strong></li>
+            <li><span class="vo-chart-key"></span>споживання <strong data-key="1">147 Вт</strong></li>
+          </ul>
+          <span class="vo-chart-note" data-note>зараз</span>
+          <span class="vo-sr">До 18:02 станція брала з мережі близько 305 Вт; після — нуль. Споживання — близько 150 Вт, найбільше 275 Вт о 18:57.</span>
+        </figcaption>
+        <div class="vo-chart-plot" aria-hidden="true">
+          <ol class="vo-chart-y"><li style="--at: 100%">400</li><li style="--at: 50%">200</li><li style="--at: 0%">0</li></ol>
+          <div class="vo-chart-canvas" tabindex="0" aria-label="Потужність за 2 години: стрілки ← → по точках">
+            <span class="vo-chart-gap" style="--from: 46.67%; --to: 51.67%" title="Не на зв'язку 18:40–18:46"></span>
+            <svg class="vo-chart-svg" viewBox="0 0 120 100" preserveAspectRatio="none"><path class="vo-chart-grid" d="M0 0H120M0 50H120M0 100H120"/><path class="vo-chart-line vo-chart-ok" d="M0 23.8 L1 25 L2 21.2 L3 25.8 L4 22.2 L5 23.5 L6 25.8 L7 22.5 L8 26 L9 23 L10 25.8 L11 25.5 L12 23 L13 20 L14 25.2 L15 24.5 L16 21.5 L17 19.2 L18 100 L19 100 L20 100 L21 100 L22 100 L23 100 L24 100 L25 100 L26 100 L27 100 L28 100 L29 100 L30 100 L31 100 L32 100 L33 100 L34 100 L35 100 L36 100 L37 100 L38 100 L39 100 L40 100 L41 100 L42 100 L43 100 L44 100 L45 100 L46 100 L47 100 L48 100 L49 100 L50 100 L51 100 L52 100 L53 100 L54 100 L55 100 M62 100 L63 100 L64 100 L65 100 L66 100 L67 100 L68 100 L69 100 L70 100 L71 100 L72 100 L73 100 L74 100 L75 100 L76 100 L77 100 L78 100 L79 100 L80 100 L81 100 L82 100 L83 100 L84 100 L85 100 L86 100 L87 100 L88 100 L89 100 L90 100 L91 100 L92 100 L93 100 L94 100 L95 100 L96 100 L97 100 L98 100 L99 100 L100 100 L101 100 L102 100 L103 100 L104 100 L105 100 L106 100 L107 100 L108 100 L109 100 L110 100 L111 100 L112 100 L113 100 L114 100 L115 100 L116 100 L117 100 L118 100 L119 100 L120 100"/><path class="vo-chart-line" d="M0 63.8 L1 65 L2 61.2 L3 65.8 L4 62.2 L5 63.5 L6 65.8 L7 62.5 L8 66 L9 63 L10 65.8 L11 65.5 L12 63 L13 60 L14 65.2 L15 64.5 L16 61.5 L17 59.2 L18 62 L19 63.2 L20 59 L21 66 L22 59.8 L23 64 L24 65.2 L25 65.2 L26 64 L27 60.2 L28 65 L29 62 L30 61.5 L31 63.5 L32 62.2 L33 65.8 L34 65.8 L35 64.8 L36 61.2 L37 63 L38 64 L39 61.8 L40 62.8 L41 64 L42 60.2 L43 61 L44 64.5 L45 62 L46 62.2 L47 59.8 L48 60.8 L49 64 L50 59 L51 65.2 L52 63 L53 60.5 L54 65 L55 62.5 M62 61 L63 61.8 L64 62 L65 62.8 L66 32.5 L67 31.8 L68 35.2 L69 33.8 L70 38.2 L71 33.5 L72 34 L73 31.2 L74 32.5 L75 36.5 L76 35.8 L77 33.8 L78 38.5 L79 62.8 L80 65 L81 65.2 L82 65.8 L83 60.5 L84 65.2 L85 64.5 L86 63.2 L87 59.8 L88 65.8 L89 63 L90 62.2 L91 59.5 L92 60 L93 59.8 L94 64.2 L95 63.2 L96 63.5 L97 59.5 L98 59 L99 65 L100 65 L101 64.5 L102 64.5 L103 62.5 L104 61.8 L105 64.2 L106 66.2 L107 63 L108 63.5 L109 62 L110 59 L111 61 L112 62.5 L113 61.5 L114 61.2 L115 65.8 L116 59.5 L117 60.5 L118 59.8 L119 60.2 L120 63.2"/></svg>
+            <span class="vo-chart-dot vo-chart-ok" style="--x: 100%; --y: 0%"></span>
+            <span class="vo-chart-dot" style="--x: 100%; --y: 36.75%"></span>
+          </div>
+          <ol class="vo-chart-x" aria-hidden="true"><li style="--at: 13.33%">18:00</li><li style="--at: 38.33%">18:30</li><li style="--at: 63.33%">19:00</li><li style="--at: 100%">зараз</li></ol>
+        </div>
+      </figure>
+      <figure class="vo-chart" data-start="17:44" data-y="20,30" data-unit="°" data-points='[[0,24],[1,24],[2,24],[3,24],[4,24],[5,24],[6,25],[7,25],[8,25],[9,25],[10,25],[11,25],[12,25],[13,25],[14,25],[15,26],[16,26],[17,26],[18,26],[19,26],[20,26],[21,26],[22,26],[23,26],[24,26],[25,26],[26,26],[27,26],[28,26],[29,26],[30,26],[31,26],[32,26],[33,26],[34,26],[35,26],[36,26],[37,26],[38,26],[39,26],[40,26],[41,26],[42,26],[43,26],[44,26],[45,26],[46,26],[47,26],[48,26],[49,26],[50,26],[51,26],[52,26],[53,26],[54,27],[55,27],[62,27],[63,27],[64,27],[65,27],[66,27],[67,27],[68,27],[69,27],[70,27],[71,27],[72,27],[73,27],[74,27],[75,27],[76,27],[77,27],[78,27],[79,27],[80,27],[81,27],[82,27],[83,27],[84,27],[85,27],[86,27],[87,27],[88,27],[89,27],[90,27],[91,27],[92,27],[93,27],[94,27],[95,27],[96,27],[97,27],[98,27],[99,27],[100,27],[101,27],[102,27],[103,28],[104,28],[105,28],[106,28],[107,28],[108,28],[109,28],[110,28],[111,28],[112,28],[113,28],[114,28],[115,28],[116,28],[117,28],[118,28],[119,28],[120,28]]'>
+        <figcaption class="vo-chart-head">
+          <span class="vo-chart-cap">Найтепліша батарея</span>
+          <span class="vo-chart-note" data-note>зараз <strong>28°</strong></span>
+          <span class="vo-sr">Найвища температура батарей за 2 години — від 24° до 28°.</span>
+        </figcaption>
+        <div class="vo-chart-plot" aria-hidden="true">
+          <ol class="vo-chart-y"><li style="--at: 100%">30°</li><li style="--at: 50%">25°</li><li style="--at: 0%">20°</li></ol>
+          <div class="vo-chart-canvas" tabindex="0" aria-label="Температура за 2 години: стрілки ← → по точках" style="--chart-h: 100px">
+            <span class="vo-chart-gap" style="--from: 46.67%; --to: 51.67%" title="Не на зв'язку 18:40–18:46"></span>
+            <svg class="vo-chart-svg" viewBox="0 0 120 100" preserveAspectRatio="none"><path class="vo-chart-grid" d="M0 0H120M0 50H120M0 100H120"/><path class="vo-chart-line" d="M0 60 L1 60 L2 60 L3 60 L4 60 L5 60 L6 50 L7 50 L8 50 L9 50 L10 50 L11 50 L12 50 L13 50 L14 50 L15 40 L16 40 L17 40 L18 40 L19 40 L20 40 L21 40 L22 40 L23 40 L24 40 L25 40 L26 40 L27 40 L28 40 L29 40 L30 40 L31 40 L32 40 L33 40 L34 40 L35 40 L36 40 L37 40 L38 40 L39 40 L40 40 L41 40 L42 40 L43 40 L44 40 L45 40 L46 40 L47 40 L48 40 L49 40 L50 40 L51 40 L52 40 L53 40 L54 30 L55 30 M62 30 L63 30 L64 30 L65 30 L66 30 L67 30 L68 30 L69 30 L70 30 L71 30 L72 30 L73 30 L74 30 L75 30 L76 30 L77 30 L78 30 L79 30 L80 30 L81 30 L82 30 L83 30 L84 30 L85 30 L86 30 L87 30 L88 30 L89 30 L90 30 L91 30 L92 30 L93 30 L94 30 L95 30 L96 30 L97 30 L98 30 L99 30 L100 30 L101 30 L102 30 L103 20 L104 20 L105 20 L106 20 L107 20 L108 20 L109 20 L110 20 L111 20 L112 20 L113 20 L114 20 L115 20 L116 20 L117 20 L118 20 L119 20 L120 20"/></svg>
+            <span class="vo-chart-dot" style="--x: 100%; --y: 80%"></span>
+          </div>
+          <ol class="vo-chart-x" aria-hidden="true"><li style="--at: 13.33%">18:00</li><li style="--at: 38.33%">18:30</li><li style="--at: 63.33%">19:00</li><li style="--at: 100%">зараз</li></ol>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Right after a restart: the plot is empty, the head says so -->
+  <figure class="vo-chart" aria-label="Приклад: графік після перезапуску">
+    <figcaption class="vo-chart-head"><span class="vo-chart-cap">Заряд</span><span class="vo-chart-note">зараз <strong>82 %</strong></span></figcaption>
+    <div class="vo-chart-plot" aria-hidden="true">
+      <ol class="vo-chart-y"><li style="--at: 100%">100 %</li><li style="--at: 50%">50 %</li><li style="--at: 0%">0</li></ol>
+      <div class="vo-chart-canvas" style="--chart-h: 100px"><svg class="vo-chart-svg" viewBox="0 0 120 100" preserveAspectRatio="none"><path class="vo-chart-grid" d="M0 0H120M0 50H120M0 100H120"/></svg><p class="vo-chart-empty">Графік наповнюється: перша точка за хвилину</p></div>
+    </div>
+  </figure>
+
+  <section class="vo-section" aria-labelledby="bat-h">
+    <div class="vo-section-head">
+      <h2 class="vo-h2" id="bat-h">Батареї</h2>
+      <p class="vo-lead">Здоров'я — скільки ємності лишилось від нової батареї.</p>
+    </div>
+    <div class="vo-cards">
+      <section class="vo-card vo-stack" aria-labelledby="b1-h">
+        <div class="vo-card-head"><h3 class="vo-h3" id="b1-h">Основна</h3><span class="vo-status vo-status-ok">помилок нема</span></div>
+        <div class="vo-meter vo-meter-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-label="Заряд: основна батарея" style="--value: 80%">
+          <div class="vo-meter-bar"></div>
+          <div class="vo-meter-text"><span><strong>80 %</strong> заряд</span><span><strong>−2,1 А</strong> розряд</span></div>
+        </div>
+        <dl class="vo-stats">
+          <div class="vo-stat"><dt class="vo-stat-label">здоров'я</dt><dd class="vo-stat-value">98 %</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">цикли</dt><dd class="vo-stat-value">142</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">ємність з 1,02 кВт·год</dt><dd class="vo-stat-value">1,00</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">напруга</dt><dd class="vo-stat-value">52,1 В</dd></div>
+        </dl>
+        <p class="vo-hint">Здоров'я за роками — 99 %, за циклами — 98 %.</p>
+        <div class="vo-stack-sm">
+          <p class="vo-label">Комірки, мВ</p>
+          <ol class="vo-cells" aria-label="Напруга комірок, мВ"><li class="vo-cell"><span class="vo-cell-n">1</span><span class="vo-cell-value">3256</span></li><li class="vo-cell"><span class="vo-cell-n">2</span><span class="vo-cell-value">3262</span></li><li class="vo-cell"><span class="vo-cell-n">3</span><span class="vo-cell-value">3261</span></li><li class="vo-cell"><span class="vo-cell-n">4</span><span class="vo-cell-value">3255</span></li><li class="vo-cell"><span class="vo-cell-n">5</span><span class="vo-cell-value">3258</span></li><li class="vo-cell"><span class="vo-cell-n">6</span><span class="vo-cell-value">3262</span></li><li class="vo-cell vo-cell-min"><span class="vo-cell-n">7 · мін</span><span class="vo-cell-value">3251</span></li><li class="vo-cell"><span class="vo-cell-n">8</span><span class="vo-cell-value">3263</span></li><li class="vo-cell"><span class="vo-cell-n">9</span><span class="vo-cell-value">3262</span></li><li class="vo-cell"><span class="vo-cell-n">10</span><span class="vo-cell-value">3254</span></li><li class="vo-cell"><span class="vo-cell-n">11</span><span class="vo-cell-value">3262</span></li><li class="vo-cell vo-cell-max"><span class="vo-cell-n">12 · макс</span><span class="vo-cell-value">3265</span></li><li class="vo-cell"><span class="vo-cell-n">13</span><span class="vo-cell-value">3260</span></li><li class="vo-cell"><span class="vo-cell-n">14</span><span class="vo-cell-value">3257</span></li><li class="vo-cell"><span class="vo-cell-n">15</span><span class="vo-cell-value">3261</span></li><li class="vo-cell"><span class="vo-cell-n">16</span><span class="vo-cell-value">3256</span></li></ol>
+          <p class="vo-meter-text"><span>Різниця <strong>14 мВ</strong></span></p>
+        </div>
+      </section>
+      <section class="vo-card vo-stack" aria-labelledby="b2-h">
+        <div class="vo-card-head"><h3 class="vo-h3" id="b2-h">Додаткова</h3><span class="vo-status vo-status-warn">код 37</span></div>
+        <div class="vo-meter vo-meter-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" aria-label="Заряд: додаткова батарея" style="--value: 78%">
+          <div class="vo-meter-bar"></div>
+          <div class="vo-meter-text"><span><strong>78 %</strong> заряд</span><span><strong>−2,0 А</strong> розряд</span></div>
+        </div>
+        <dl class="vo-stats">
+          <div class="vo-stat"><dt class="vo-stat-label">здоров'я</dt><dd class="vo-stat-value">97 %</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">цикли</dt><dd class="vo-stat-value">139</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">ємність з 1,02 кВт·год</dt><dd class="vo-stat-value">0,99</dd></div>
+          <div class="vo-stat"><dt class="vo-stat-label">напруга</dt><dd class="vo-stat-value">52,0 В</dd></div>
+        </dl>
+        <p class="vo-hint">Здоров'я за роками — 98 %, за циклами — 97 %.</p>
+        <div class="vo-stack-sm">
+          <p class="vo-label">Комірки, мВ</p>
+          <ol class="vo-cells" aria-label="Напруга комірок, мВ"><li class="vo-cell"><span class="vo-cell-n">1</span><span class="vo-cell-value">3252</span></li><li class="vo-cell"><span class="vo-cell-n">2</span><span class="vo-cell-value">3261</span></li><li class="vo-cell vo-cell-min"><span class="vo-cell-n">3 · мін</span><span class="vo-cell-value">3243</span></li><li class="vo-cell"><span class="vo-cell-n">4</span><span class="vo-cell-value">3263</span></li><li class="vo-cell"><span class="vo-cell-n">5</span><span class="vo-cell-value">3261</span></li><li class="vo-cell"><span class="vo-cell-n">6</span><span class="vo-cell-value">3258</span></li><li class="vo-cell"><span class="vo-cell-n">7</span><span class="vo-cell-value">3266</span></li><li class="vo-cell"><span class="vo-cell-n">8</span><span class="vo-cell-value">3250</span></li><li class="vo-cell"><span class="vo-cell-n">9</span><span class="vo-cell-value">3253</span></li><li class="vo-cell"><span class="vo-cell-n">10</span><span class="vo-cell-value">3266</span></li><li class="vo-cell"><span class="vo-cell-n">11</span><span class="vo-cell-value">3250</span></li><li class="vo-cell"><span class="vo-cell-n">12</span><span class="vo-cell-value">3262</span></li><li class="vo-cell"><span class="vo-cell-n">13</span><span class="vo-cell-value">3258</span></li><li class="vo-cell vo-cell-max"><span class="vo-cell-n">14 · макс</span><span class="vo-cell-value">3271</span></li><li class="vo-cell"><span class="vo-cell-n">15</span><span class="vo-cell-value">3267</span></li><li class="vo-cell"><span class="vo-cell-n">16</span><span class="vo-cell-value">3248</span></li></ol>
+          <p class="vo-meter-text"><span>Різниця <strong>28 мВ</strong> · балансування йде</span></p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="vo-section" aria-labelledby="st-h">
+    <div class="vo-section-head"><h2 class="vo-h2" id="st-h">Станція</h2></div>
+    <div class="vo-card vo-stack">
+      <dl class="vo-stats">
+        <div class="vo-stat"><dt class="vo-stat-label">напруга на виході</dt><dd class="vo-stat-value">230 В</dd></div>
+        <div class="vo-stat"><dt class="vo-stat-label">заряджання з мережі</dt><dd class="vo-stat-value">тихе</dd></div>
+        <div class="vo-stat"><dt class="vo-stat-label">вентилятор</dt><dd class="vo-stat-value">вимкнений</dd></div>
+      </dl>
+      <div class="vo-table-wrap">
+        <table class="vo-table vo-table-fit">
+          <caption>Температури, °C</caption>
+          <thead><tr><th>Де</th><th class="vo-num">Основна</th><th class="vo-num">Додаткова</th></tr></thead>
+          <tbody>
+            <tr><td>Комірки</td><td class="vo-num">25–27</td><td class="vo-num">24–26</td></tr>
+            <tr><td>Силові ключі (MOS)</td><td class="vo-num">29–31</td><td class="vo-num">27–29</td></tr>
+            <tr><td>Усередині</td><td class="vo-num">23</td><td class="vo-num">23</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vo-table-wrap">
+        <table class="vo-table vo-table-fit">
+          <thead><tr><th>Інвертор</th><th class="vo-num">°C</th></tr></thead>
+          <tbody>
+            <tr><td>Змінний струм (AC)</td><td class="vo-num">38</td></tr>
+            <tr><td>Постійний струм (DC)</td><td class="vo-num">35</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="vo-section" aria-labelledby="all-h">
+    <div class="vo-section-head"><h2 class="vo-h2" id="all-h">За весь час</h2></div>
+    <div class="vo-table-wrap">
+      <table class="vo-table vo-table-fit">
+        <caption>Енергія, кВт·год</caption>
+        <thead><tr><th>Батарея</th><th class="vo-num">Заряджено</th><th class="vo-num">Віддано</th><th class="vo-num vo-hide-sm">Цикли</th></tr></thead>
+        <tbody>
+          <tr><td>Основна</td><td class="vo-num">168,4</td><td class="vo-num">159,2</td><td class="vo-num vo-hide-sm">142</td></tr>
+          <tr><td>Додаткова</td><td class="vo-num">161,0</td><td class="vo-num">152,7</td><td class="vo-num vo-hide-sm">139</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="vo-footer vo-footer-sig"><a class="vo-footer-sig-link" href="https://voronin.app"><img src="../../assets/icons/favicon-16.svg" alt="" width="16" height="16"><span>частина voronin.app</span></a></footer>
+<script>
+/* Optional: crosshair + readout in the head while a finger or the pointer is on the chart, ←/→ from the keyboard.
+   Without JS the head shows the latest value. data-points: [[minute from data-start, value, value2…], …] */
+document.querySelectorAll('.vo-chart[data-points]').forEach(fig => {
+  const pts = JSON.parse(fig.dataset.points), [lo, hi] = fig.dataset.y.split(',').map(Number), unit = fig.dataset.unit;
+  const [h0, m0] = fig.dataset.start.split(':').map(Number), canvas = fig.querySelector('.vo-chart-canvas');
+  const note = fig.querySelector('[data-note]'), keys = fig.querySelectorAll('[data-key]'), dots = canvas.querySelectorAll('.vo-chart-dot');
+  const idle = { note: note.innerHTML, keys: [...keys].map(k => k.textContent), dots: [...dots].map(d => d.getAttribute('style')) };
+  const cross = document.createElement('span'); cross.className = 'vo-chart-cross'; cross.hidden = true; canvas.append(cross);
+  const fmt = v => String(v).replace('.', ',') + unit, clock = t => { const m = h0 * 60 + m0 + t; return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  let at = pts.length - 1;
+  const show = i => {
+    at = i; const p = pts[i], x = p[0] / 120 * 100 + '%';
+    cross.hidden = false; cross.style.setProperty('--x', x);
+    dots.forEach((d, k) => { d.style.setProperty('--x', x); d.style.setProperty('--y', (p[k + 1] - lo) / (hi - lo) * 100 + '%'); });
+    if (keys.length) { keys.forEach((k, j) => k.textContent = fmt(p[j + 1])); note.textContent = clock(p[0]); }
+    else note.innerHTML = clock(p[0]) + ' · <strong>' + fmt(p[1]) + '</strong>';
+  };
+  const reset = () => { cross.hidden = true; note.innerHTML = idle.note; keys.forEach((k, j) => k.textContent = idle.keys[j]); dots.forEach((d, j) => d.setAttribute('style', idle.dots[j])); at = pts.length - 1; };
+  const nearest = e => { const r = canvas.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * 120;
+    let best = 0; pts.forEach((p, i) => { if (Math.abs(p[0] - t) < Math.abs(pts[best][0] - t)) best = i; }); return best; };
+  canvas.addEventListener('pointermove', e => show(nearest(e)));
+  canvas.addEventListener('pointerdown', e => show(nearest(e)));
+  canvas.addEventListener('pointerleave', reset);
+  canvas.addEventListener('blur', reset);
+  canvas.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { show(Math.max(0, at - 1)); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { show(Math.min(pts.length - 1, at + 1)); e.preventDefault(); }
+    else if (e.key === 'Escape') reset();
+  });
+});
+</script>
+</body>
+</html>
