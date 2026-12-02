@@ -430,6 +430,8 @@ button.vo-avatar { padding: 0; border: 0; cursor: pointer; }
 .vo-stat { display: grid; gap: 2px; margin: 0; min-width: 0; }
 .vo-stat-value { order: 1; margin: 0; font: 600 28px/34px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--ink); }
 .vo-stat-label { order: 2; margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+/* Phones: two numbers a row, not one; a long value («215 год 27 хв») wraps by words */
+@media (max-width: 480px) { .vo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Big stats: the numbers are the point of the screen; value in the project's display face */
 .vo-stats-lg { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
