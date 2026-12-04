@@ -309,6 +309,15 @@ a.vo-tab { display: inline-flex; align-items: center; text-decoration: none; whi
 a.vo-row { color: inherit; text-decoration: none; }
 a.vo-row:hover, button.vo-row:hover { background: var(--surface-raised); }
 button.vo-row { width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+/* Row link: the whole row opens one thing, yet it holds other links or buttons (author, «До бібліотеки»).
+   The title is the link; its ::after covers the row. Every other control inside sits above that layer. */
+.vo-row-link { position: relative; }
+.vo-row-link:hover { background: var(--surface-raised); }
+.vo-row-link :is(a.vo-row-title, .vo-row-title > a) { color: inherit; text-decoration: none; outline: none; }
+.vo-row-link :is(a.vo-row-title, .vo-row-title > a)::after { content: ""; position: absolute; inset: 0; }
+.vo-row-link :is(a.vo-row-title, .vo-row-title > a):focus-visible::after { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.vo-row-link :is(a, button, input, select, textarea, summary, [tabindex]):not(a.vo-row-title, .vo-row-title > a) { position: relative; z-index: 1; }
+.vo-row-link :is(.vo-row-text, .vo-row-detail) a { padding-block: 6px; }
 .vo-row[aria-current="true"], .vo-row[aria-selected="true"] { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
 @media (max-width: 520px) {
   .vo-row { flex-wrap: wrap; }

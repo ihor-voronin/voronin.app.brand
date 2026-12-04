@@ -1,6 +1,6 @@
 {
   "name": "voronin.app.brand",
-  "version": "0.17.1",
+  "version": "0.18.0",
   "private": true,
   "description": "Personal brand of voronin.app: IV mark, tokens, CSS and sign-in components for the shared modules.",
   "type": "module",

@@ -9,6 +9,7 @@
 - Значки: Google, Telegram, Discord — лише їхні офіційні знаки. Ключі доступу — ключ, двофакторна автентифікація — щит, пароль — замок (Lucide, штрих 1.75). Сервіс — його favicon з `assets/projects/<slug>/favicon-32.svg`.
 - Ролі: назва рядка — назва сервісу, `vo-row-detail` — його адреса, у `vo-row-end` — `vo-tags` з `vo-tag`. Без ролей: `vo-tag-quiet` «Звичайний користувач». Ключі ролей з сервісу (`gm`, `player`) показуйте людською назвою, якщо вона є; інакше ключ у `vo-tag vo-tag-quiet` моноширинним.
 - Рядок-посилання: `<a class="vo-row">` усередині `<li>`; обраний: `aria-current="true"` (тло `accent-soft`, риска `accent` зліва).
+- Рядок-посилання з іншими діями всередині (`vo-row-link` на `li.vo-row`): коли весь рядок відкриває одне (картку в каталозі), а в ньому є ще посилання чи кнопка (автор, «До бібліотеки»). `a` не можна вкладати в `a`, тому посилання — сама назва: `<a class="vo-row-title" href>` (чи `a` всередині `vo-row-title`, якщо назва — заголовок). Його накладка вкриває весь рядок: натиск будь-де відкриває картку, кільце фокусу обводить увесь рядок, під курсором тло `surface-raised`. Будь-які інші `a`, `button`, поля всередині лежать над накладкою й натискаються окремо; посилання в `vo-row-text` / `vo-row-detail` мають вищу ціль (по 6 px згори й знизу). Читач екрана чує одне посилання — назву, тож у назві мусить бути все, що потрібно, щоб зрозуміти, куди воно веде. Обраний — так само `aria-current="true"` на `li`.
 - На вузькому екрані (до 520 px) `vo-row-end` переходить на другий рядок під назвою.
 
 ```html
@@ -35,4 +36,16 @@
 </ul>
 ```
 
-React: `Rows` (`label`) і `Row` (`title`, `text`, `detail`, `lead`, `end`, `href`, `current`).
+```html
+<ul class="vo-rows" aria-label="Чари">
+  <li class="vo-row vo-row-link">
+    <span class="vo-row-main">
+      <a class="vo-row-title" href="/spells/fire-arrow">Вогняна стріла</a>
+      <span class="vo-row-text">Чар 1 рівня · автор <a class="vo-link" href="/u/elira">Еліра</a></span>
+    </span>
+    <span class="vo-row-end"><button class="vo-btn vo-btn-sm vo-btn-secondary" type="button">До бібліотеки</button></span>
+  </li>
+</ul>
+```
+
+React: `Rows` (`label`) і `Row` (`title`, `text`, `detail`, `lead`, `end`, `href`, `current`, `stretch`). `href` без `stretch` — увесь рядок `<a>` (у `end` тоді не має бути посилань і кнопок); `href` зі `stretch` — `vo-row-link`, посиланням стає назва, а `end` і `text` можуть мати свої дії.

@@ -300,12 +300,15 @@
     var body = [
       props.lead ? h("span", { key: "l", className: "vo-row-lead", "aria-hidden": true }, props.lead) : null,
       h("span", { key: "m", className: "vo-row-main" },
-        h("span", { className: "vo-row-title" }, props.title),
+        props.href && props.stretch
+          ? h("a", { className: "vo-row-title", href: props.href }, props.title)
+          : h("span", { className: "vo-row-title" }, props.title),
         props.text ? h("span", { className: "vo-row-text" }, props.text) : null,
         props.detail ? h("span", { className: "vo-row-detail" }, props.detail) : null),
       props.end ? h("span", { key: "e", className: "vo-row-end" }, props.end) : null
     ];
     var cur = props.current ? "true" : undefined;
+    if (props.href && props.stretch) return h("li", { className: cx("vo-row vo-row-link", props.className), "aria-current": cur }, body);
     if (props.href) return h("li", null, h("a", { className: cx("vo-row", props.className), href: props.href, "aria-current": cur }, body));
     return h("li", { className: cx("vo-row", props.className), "aria-current": cur }, body);
   }
