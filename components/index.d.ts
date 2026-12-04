@@ -34,7 +34,7 @@ export declare function Tag(props: { tone?: Tone; children?: React.ReactNode; cl
 export declare function OwnerTag(props: { children?: React.ReactNode; className?: string }): React.ReactElement;
 export declare function Status(props: { tone?: 'ok' | 'warn' | 'danger' | 'off'; children?: React.ReactNode; className?: string }): React.ReactElement;
 export declare function Rows(props: { label?: string; children?: React.ReactNode; className?: string }): React.ReactElement;
-export interface RowProps { title: React.ReactNode; text?: React.ReactNode; detail?: React.ReactNode; lead?: React.ReactNode; end?: React.ReactNode; href?: string; current?: boolean; className?: string }
+export interface RowProps { title: React.ReactNode; text?: React.ReactNode; detail?: React.ReactNode; lead?: React.ReactNode; end?: React.ReactNode; href?: string; current?: boolean; /** With href: only the title is the link, stretched over the row, so end/text may hold their own links and buttons */ stretch?: boolean; className?: string }
 export declare function Row(props: RowProps): React.ReactElement;
 export declare function Card(props: { title?: React.ReactNode; aside?: React.ReactNode; owner?: boolean; children?: React.ReactNode; className?: string }): React.ReactElement;
 export interface TabsProps { tabs: Array<{ id: string; label: React.ReactNode; count?: number; content?: React.ReactNode }>; value?: string; onChange?: (id: string) => void; label?: string; id?: string; className?: string }
