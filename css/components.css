@@ -199,6 +199,11 @@ a.vo-tab { display: inline-flex; align-items: center; text-decoration: none; whi
 .vo-btn-icon.vo-btn-sm { width: var(--control-height-sm); }
 .vo-btn svg { width: 20px; height: 20px; flex: none; }
 .vo-btn-sm svg { width: 16px; height: 16px; }
+/* Under a finger the small controls keep a 44 px target; with a mouse they stay compact */
+@media (pointer: coarse) {
+  .vo-btn-sm, .vo-seg button, .vo-seg a { min-height: 44px; }
+  .vo-btn-icon.vo-btn-sm { min-width: 44px; }
+}
 .vo-btn[aria-busy="true"] { position: relative; color: transparent !important; pointer-events: none; }
 .vo-btn[aria-busy="true"]::after { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%;
   border: 2px solid var(--line); border-top-color: var(--ink); animation: vo-spin .8s linear infinite; }
@@ -337,6 +342,25 @@ button.vo-row { width: 100%; border: 0; background: none; text-align: left; font
 .vo-table tr:last-child td { border-bottom: 0; }
 .vo-table tbody tr:hover { background: var(--surface-raised); }
 .vo-table .vo-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Stacked table: rows that hold form fields become cards below 720 px, so a name field keeps its width.
+   Each td carries data-label (the column head, shown above the value); the first cell is the card's title.
+   .vo-td-wide takes the whole card width, .vo-td-inline puts a switch or checkbox on one line with its label. */
+@media (max-width: 720px) {
+  .vo-table-stack { contain: none; overflow: visible; border: 0; border-radius: 0; background: none; }
+  .vo-table-stack .vo-table, .vo-table-stack tbody { display: block; }
+  .vo-table-stack thead { display: none; }
+  .vo-table-stack .vo-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3);
+    padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+  .vo-table-stack .vo-table tr + tr { margin-top: var(--space-3); }
+  .vo-table-stack .vo-table tbody tr:hover { background: var(--surface); }
+  .vo-table-stack .vo-table td { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0;
+    padding: 0; border: 0; text-align: left; white-space: normal; }
+  .vo-table-stack .vo-table td[data-label]::before { content: attr(data-label); font: 500 13px/18px var(--font-sans); color: var(--ink-muted); }
+  .vo-table-stack .vo-table td:first-child, .vo-table-stack .vo-table td.vo-td-wide { grid-column: 1 / -1; }
+  .vo-table-stack .vo-table td.vo-td-inline { grid-column: 1 / -1; flex-direction: row; align-items: center;
+    justify-content: space-between; min-height: 44px; }
+  .vo-table-stack .vo-table :is(.vo-input, .vo-select) { width: 100%; min-width: 0; min-height: 44px; }
+}
 .vo-table caption { caption-side: top; text-align: left; padding: var(--space-3) var(--space-4) 0; color: var(--ink-muted); font-size: 14px; }
 /* Fit: a table that has to fit a phone. Tighter cells and 14 px under 480 px; .vo-hide-sm (end of file) drops a secondary column */
 @media (max-width: 480px) {
